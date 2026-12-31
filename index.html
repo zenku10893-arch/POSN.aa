@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ใบไม้สอวน. — Calm POSN Biology Study Companion</title>
+  <meta name="description" content="เพื่อนคู่ใจเตรียมสอบ สอวน.ชีววิทยา สำหรับเด็กหอใน ปูพื้นฐาน 65 หัวข้อ รักษา Streak ไม่เป็นศูนย์ พร้อม AI Automation และเชื่อมต่อ Obsidian" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F2;
+      --bg-soft: #F0EFE6;
+      --card: #FFFFFF;
+      --card-hover: #FCFBF8;
+      --border: #E5E3D8;
+      --border-strong: #D5D2C3;
+      --text: #1F2A24;
+      --text-muted: #5C6B62;
+      --text-soft: #7E8C84;
+      --primary: #2F6F4E;
+      --primary-hover: #24593E;
+      --primary-soft: #E6F1EB;
+      --primary-softer: #F1F7F4;
+      --amber: #D9822B;
+      --amber-soft: #FDF3E7;
+      --danger: #C54B4B;
+      --danger-soft: #FBEAEA;
+      --info: #3A6B8C;
+      --info-soft: #EAF2F7;
+      --shadow-sm: 0 1px 3px rgba(31, 42, 36, 0.05), 0 1px 2px rgba(31, 42, 36, 0.03);
+      --shadow-md: 0 6px 20px rgba(31, 42, 36, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --heat-0: #ECEAE0;
+      --heat-1: #CFE5D7;
+      --heat-2: #7FB896;
+      --heat-3: #2F6F4E;
+      --sidebar-w: 256px;
+      --bottom-nav-h: 68px;
+      --font: 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Sarabun', 'Thonburi', system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121815;
+      --bg-soft: #18201C;
+      --card: #1A231E;
+      --card-hover: #202B25;
+      --border: #27352D;
+      --border-strong: #35473D;
+      --text: #EDEBE2;
+      --text-muted: #A6B5AC;
+      --text-soft: #7B8D82;
+      --primary: #4FA375;
+      --primary-hover: #62B888;
+      --primary-soft: #1D3528;
+      --primary-softer: #182B21;
+      --amber: #E89B4C;
+      --amber-soft: #362819;
+      --danger: #E07070;
+      --danger-soft: #362020;
+      --info: #6EA5C9;
+      --info-soft: #1B2D38;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --heat-0: #222D27;
+      --heat-1: #264A37;
+      --heat-2: #3A7A58;
+      --heat-3: #59B382;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      display: none;
+      width: var(--sidebar-w);
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 14px;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-bottom: calc(var(--bottom-nav-h) + 24px);
+    }
+
+    .main-content {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Bottom Navigation (Mobile) */
+    .bottom-nav {
+      position: fixed;
+      inset: auto 0 0 0;
+      height: var(--bottom-nav-h);
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      z-index: 40;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 10px;
+      position: relative;
+      padding: 4px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .bottom-nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .bottom-dot {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    @media (min-width: 900px) {
+      .sidebar { display: flex; }
+      .mobile-header { display: none; }
+      .bottom-nav { display: none; }
+      .main-wrap {
+        margin-left: var(--sidebar-w);
+        padding-bottom: 36px;
+      }
+      .main-content {
+        padding: 28px 32px 48px;
+      }
+    }
+
+    /* Typography & Common UI */
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .page-sub {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-soft {
+      background: var(--primary-softer);
+      border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .card-amber {
+      background: var(--amber-soft);
+      border: 1px solid color-mix(in srgb, var(--amber) 25%, var(--border));
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .card { padding: 20px; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      min-height: 42px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-soft:hover:not(:disabled) { filter: brightness(0.96); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { filter: brightness(0.95); }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-soft); }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      padding: 8px 12px;
+      min-height: 36px;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-soft); color: var(--text); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) { filter: brightness(0.95); }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+      min-height: 34px;
+      border-radius: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+    }
+    .icon-btn:hover { color: var(--text); background: var(--border); }
+
+    /* Form Controls */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .hint { font-size: 12px; color: var(--text-muted); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+
+    /* Chips & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+    .pill-green { background: var(--primary-soft); color: var(--primary); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-info { background: var(--info-soft); color: var(--info); }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .chip-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .chip-btn.selected-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: relative;
+      height: 12px;
+      background: var(--bg-soft);
+      border-radius: 99px;
+      overflow: visible;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+      transition: width 0.35s ease;
+      max-width: 100%;
+    }
+    .progress-marker {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    /* Energy Mode Cards */
+    .energy-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .energy-card:hover { border-color: var(--primary); background: var(--card-hover); }
+    .energy-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-softer);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+    }
+    .energy-card.selected-survival {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 14%, transparent);
+    }
+
+    /* Timer Circle */
+    .timer-ring-wrap {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      margin: 8px auto 14px;
+      display: grid;
+      place-items: center;
+    }
+    .timer-ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .timer-display {
+      text-align: center;
+      z-index: 2;
+    }
+    .timer-digits {
+      font-size: 44px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    /* Cute Walking Dorm Study Buddy */
+    .buddy-strip {
+      position: relative;
+      overflow: hidden;
+      background: var(--primary-softer);
+      border: 1px solid color-mix(in srgb, var(--primary) 15%, var(--border));
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+    }
+    .buddy-stage {
+      position: relative;
+      width: 68px;
+      height: 44px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .buddy-walker {
+      position: absolute;
+      bottom: 2px;
+      left: 4px;
+      animation: buddyPatrol 7s ease-in-out infinite alternate;
+    }
+    .buddy-bob {
+      animation: buddyHop 0.75s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    @keyframes buddyPatrol {
+      0% { transform: translateX(0px) scaleX(1); }
+      48% { transform: translateX(26px) scaleX(1); }
+      52% { transform: translateX(26px) scaleX(-1); }
+      100% { transform: translateX(0px) scaleX(-1); }
+    }
+    @keyframes buddyHop {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-4px); }
+    }
+
+    /* Accordion & Syllabus */
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .unit-header {
+      width: 100%;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: var(--card);
+    }
+    .unit-header:hover { background: var(--card-hover); }
+    .topic-row {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 2px;
+      align-items: center;
+    }
+    .star-btn {
+      padding: 2px;
+      color: var(--border-strong);
+      font-size: 17px;
+      line-height: 1;
+    }
+    .star-btn.filled { color: var(--amber); }
+
+    /* Flashcard Quiz */
+    .flashcard-box {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 520px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: var(--heat-0);
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+    .heat-cell:hover { transform: scale(1.1); border-color: var(--text-muted); }
+    .heat-cell.selected { border-color: var(--text); box-shadow: 0 0 0 2px var(--primary); }
+    .heat-cell[data-level="1"] { background: var(--heat-1); }
+    .heat-cell[data-level="2"] { background: var(--heat-2); }
+    .heat-cell[data-level="3"] { background: var(--heat-3); }
+
+    /* Subtabs */
+    .subtabs {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .subtab {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .subtab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 24, 21, 0.52);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 400px);
+      pointer-events: none;
+    }
+    @media (min-width: 900px) {
+      .toast-wrap {
+        bottom: 24px;
+        left: auto;
+        right: 24px;
+        transform: none;
+      }
+    }
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.22s ease;
+    }
+    .toast.toast-error { background: var(--danger); color: #FFF; }
+    .toast.toast-amber { background: var(--amber); color: #FFF; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .mono-pre {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border-radius: 16px;
+      border: 1px dashed var(--border-strong);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-icon" id="brand-leaf-desktop"></div>
+        <div>
+          <div class="brand-title">ใบไม้สอวน.</div>
+          <div class="brand-sub">POSN Biology Companion</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="desktop-nav"></nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm" id="desktop-theme-btn" style="width:100%;justify-content:flex-start;"></button>
+        <div class="hint" id="sidebar-ai-status" style="padding:2px 4px;"></div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <div class="row" style="gap:9px;">
+          <div class="brand-icon" style="width:34px;height:34px;border-radius:10px;" id="brand-leaf-mobile"></div>
+          <div>
+            <div style="font-weight:700;font-size:15px;line-height:1.15;">ใบไม้สอวน.</div>
+            <div style="font-size:11px;color:var(--text-muted);" id="mobile-header-sub">เตรียมสอบ สอวน.ชีววิทยา</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button class="icon-btn" id="mobile-theme-btn" title="สลับโหมดสี" aria-label="สลับโหมดสี"></button>
+        </div>
+      </header>
+
+      <main class="main-content" id="app-root"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="mobile-nav" aria-label="แถบนำทางด้านล่าง"></nav>
+  </div>
+
+  <!-- Modal & Toast Containers -->
+  <div id="modal-root"></div>
+  <div class="toast-wrap" id="toast-root" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       1. CONSTANTS, ICONS & SEED DATA (65 POSN TOPICS IN 6 UNITS)
+       ============================================================ */
+    const STORAGE_KEYS = {
+      settings: 'posn_bio_v1_settings',
+      dailyLogs: 'posn_bio_v1_dailyLogs',
+      topics: 'posn_bio_v1_topics',
+      cards: 'posn_bio_v1_cards',
+      aiState: 'posn_bio_v1_aiState'
+    };
+
+    const BLOCKER_TAGS = [
+      'โซเชียล',
+      'เพื่อนหอใน',
+      'การบ้านเยอะ',
+      'เด็กกิจกรรม',
+      'หมดแรง/ง่วง',
+      'อื่นๆ'
+    ];
+
+    const ENERGY_MODES = {
+      peak: {
+        id: 'peak',
+        label: 'Peak Flow',
+        thLabel: 'พลังเต็ม',
+        durationText: '60–90 นาที',
+        defaultMinutes: 60,
+        desc: 'Deep Work / บทที่ยาก / ทำโจทย์จับเวลา',
+        colorClass: 'pill-green'
+      },
+      standard: {
+        id: 'standard',
+        label: 'Standard',
+        thLabel: 'ปกติ / การบ้านเยอะ',
+        durationText: '30–45 นาที',
+        defaultMinutes: 30,
+        desc: 'เก็บ 1 หัวข้อย่อย + สรุปจากความจำ',
+        colorClass: 'pill-info'
+      },
+      survival: {
+        id: 'survival',
+        label: 'Survival Mode',
+        thLabel: 'ร่างพัง / หมดแรง',
+        durationText: '5–15 นาที',
+        defaultMinutes: 10,
+        desc: 'รักษา Streak ด้วย Flashcard 3 ข้อ หรือแก้โจทย์ 1 ข้อ',
+        colorClass: 'pill-amber'
+      }
+    };
+
+    const STATUS_META = {
+      not_started: { label: 'ยังไม่เริ่ม', pill: 'pill' },
+      learning: { label: 'กำลังปูพื้น', pill: 'pill-info' },
+      solid: { label: 'เข้าใจแล้ว', pill: 'pill-green' },
+      review: { label: 'ต้องทวนซ้ำ', pill: 'pill-amber' }
+    };
+
+    const FOCUS_TIPS = [
+      'ใส่หูฟังเปิดเสียง White Noise เบาๆ เพื่อกันเสียงเพื่อนหอในคุยกัน',
+      'เอามือถือไปวางนอกระยะเอื้อมมือ หรือคว่ำหน้าจอไว้บนเตียงอีกฝั่ง',
+      'ไม่ต้องรีบเก่งในวันเดียว แค่เริ่มให้ครบ 2 นาที สมองก็จะไหลต่อเอง',
+      'เปิดโหมดห้ามรบกวน (DND) แค่ 25 นาที โลกโซเชียลยังไม่หนีไปไหน',
+      'ถ้าอ่านแล้วง่วง ลองลุกยืนสรุปปากเปล่า 2 นาที หรือสลับมาทำโจทย์ 2 ข้อ',
+      'บอกเพื่อนหอในตรงๆ ว่า "ขออ่านแป๊บ 25 นาที เดี๋ยวค่อยคุยกันนะ"'
+    ];
+
+    const RESOURCE_PIPELINE = [
+      { step: '01 Main', name: 'ศุภนัฐ (ปลาหมึก/เต่าทอง)', role: 'ปูพื้นรอบแรกให้เห็นภาพรวม' },
+      { step: '02 Support', name: '360 Biology', role: 'อ่านเสริมมุมมองที่ยังไม่เคลียร์' },
+      { step: '03 Deep Dive', name: 'Campbell / MIT / NCBI', role: 'เจาะลึกกลไกระดับ สอวน.' },
+      { step: '04 Apply', name: 'ข้อสอบเก่า สอวน. / Problem Book', role: 'ฝึกวิเคราะห์และจับจุดพลาด' }
+    ];
+
+    const UNITS = [
+      'เซลล์และชีวเคมี',
+      'พันธุศาสตร์และอณูชีววิทยา',
+      'พฤกษศาสตร์',
+      'สัตววิทยาและสรีรวิทยา',
+      'นิเวศวิทยา วิวัฒนาการ และความหลากหลาย',
+      'กระบวนการทางวิทยาศาสตร์และตะลุยโจทย์เก่า'
+    ];
+
+    // 65 POSN Biology Topics mapped across the 6 units
+    const SEED_TOPICS = [
+      // Unit 1: เซลล์และชีวเคมี (18 topics)
+      { id: 't01', unit: UNITS[0], title: 'น้ำ ค่า pH และบัฟเฟอร์', enTitle: 'Water, pH & buffers', relatedIds: ['t07', 't42', 't47'] },
+      { id: 't02', unit: UNITS[0], title: 'คาร์โบไฮเดรต', enTitle: 'Carbohydrates', relatedIds: ['t16', 't17', 't38'] },
+      { id: 't03', unit: UNITS[0], title: 'ลิพิด', enTitle: 'Lipids', relatedIds: ['t11', 't38', 't44'] },
+      { id: 't04', unit: UNITS[0], title: 'โปรตีนและกรดอะมิโน', enTitle: 'Proteins & amino acids', relatedIds: ['t06', 't07', 't25'] },
+      { id: 't05', unit: UNITS[0], title: 'กรดนิวคลีอิก', enTitle: 'Nucleic acids', relatedIds: ['t24', 't25', 't08'] },
+      { id: 't06', unit: UNITS[0], title: 'โครงสร้างของโปรตีน', enTitle: 'Protein structure', relatedIds: ['t04', 't07', 't27'] },
+      { id: 't07', unit: UNITS[0], title: 'เอนไซม์และจลนพลศาสตร์', enTitle: 'Enzymes & kinetics', relatedIds: ['t01', 't06', 't08', 't16'] },
+      { id: 't08', unit: UNITS[0], title: 'ATP และเมแทบอลิซึม', enTitle: 'ATP & metabolism', relatedIds: ['t07', 't16', 't17'] },
+      { id: 't09', unit: UNITS[0], title: 'เซลล์โพรแคริโอตและยูแคริโอต', enTitle: 'Prokaryote & eukaryote', relatedIds: ['t10', 't26', 't48'] },
+      { id: 't10', unit: UNITS[0], title: 'ออร์แกเนลล์ภายในเซลล์', enTitle: 'Organelles', relatedIds: ['t09', 't16', 't17'] },
+      { id: 't11', unit: UNITS[0], title: 'เยื่อหุ้มเซลล์และการลำเลียงสาร', enTitle: 'Membranes & transport', relatedIds: ['t03', 't12', 't43'] },
+      { id: 't12', unit: UNITS[0], title: 'ออสโมซิสและสมดุลน้ำของเซลล์', enTitle: 'Osmosis', relatedIds: ['t11', 't31', 't42'] },
+      { id: 't13', unit: UNITS[0], title: 'การสื่อสารระหว่างเซลล์', enTitle: 'Cell signalling', relatedIds: ['t35', 't43', 't44'] },
+      { id: 't14', unit: UNITS[0], title: 'ไซโทสเกเลตันและรอยต่อเซลล์', enTitle: 'Cytoskeleton & junctions', relatedIds: ['t15', 't45'] },
+      { id: 't15', unit: UNITS[0], title: 'วัฏจักรเซลล์และการแบ่งเซลล์', enTitle: 'Cell cycle', relatedIds: ['t14', 't21', 't24'] },
+      { id: 't16', unit: UNITS[0], title: 'การหายใจระดับเซลล์', enTitle: 'Cellular respiration', relatedIds: ['t02', 't07', 't08', 't17'] },
+      { id: 't17', unit: UNITS[0], title: 'การสังเคราะห์ด้วยแสง', enTitle: 'Photosynthesis', relatedIds: ['t10', 't16', 't18', 't29'] },
+      { id: 't18', unit: UNITS[0], title: 'พืช C3 / C4 / CAM', enTitle: 'C3 / C4 / CAM', relatedIds: ['t17', 't29', 't32'] },
+
+      // Unit 2: พันธุศาสตร์และอณูชีววิทยา (10 topics)
+      { id: 't19', unit: UNITS[1], title: 'พันธุศาสตร์เมนเดลและส่วนขยาย', enTitle: 'Mendelian genetics', relatedIds: ['t20', 't21', 't22'] },
+      { id: 't20', unit: UNITS[1], title: 'ความน่าจะเป็นและพงศาวลี', enTitle: 'Probability & pedigrees', relatedIds: ['t19', 't22'] },
+      { id: 't21', unit: UNITS[1], title: 'การแบ่งเซลล์แบบไมโอซิส', enTitle: 'Meiosis', relatedIds: ['t15', 't19', 't22'] },
+      { id: 't22', unit: UNITS[1], title: 'ลิงเกจและรีคอมบิเนชัน', enTitle: 'Linkage & recombination', relatedIds: ['t21', 't23'] },
+      { id: 't23', unit: UNITS[1], title: 'การทำแผนที่ยีน', enTitle: 'Gene mapping', relatedIds: ['t22'] },
+      { id: 't24', unit: UNITS[1], title: 'การจำลองดีเอ็นเอ (DNA Replication)', enTitle: 'DNA replication', relatedIds: ['t05', 't15', 't27'] },
+      { id: 't25', unit: UNITS[1], title: 'การถอดรหัสและการแปลรหัส', enTitle: 'Transcription & translation', relatedIds: ['t04', 't05', 't26'] },
+      { id: 't26', unit: UNITS[1], title: 'การควบคุมการแสดงออกของยีน', enTitle: 'Gene regulation', relatedIds: ['t09', 't25', 't28'] },
+      { id: 't27', unit: UNITS[1], title: 'การกลายพันธุ์และการซ่อมแซมดีเอ็นเอ', enTitle: 'Mutation & DNA repair', relatedIds: ['t06', 't24', 't50'] },
+      { id: 't28', unit: UNITS[1], title: 'การแสดงออกของยีนและเทคโนโลยีชีวภาพ', enTitle: 'Gene expression & biotechnology', relatedIds: ['t26', 't59'] },
+
+      // Unit 3: พฤกษศาสตร์ (9 topics)
+      { id: 't29', unit: UNITS[2], title: 'เนื้อเยื่อและโครงสร้าง ราก ลำต้น ใบ', enTitle: 'Root, stem & leaf', relatedIds: ['t17', 't18', 't30'] },
+      { id: 't30', unit: UNITS[2], title: 'การลำเลียงใน Xylem และ Phloem', enTitle: 'Xylem & phloem', relatedIds: ['t29', 't31', 't32'] },
+      { id: 't31', unit: UNITS[2], title: 'ชลศักย์ของพืช (Water Potential)', enTitle: 'Water potential', relatedIds: ['t12', 't30', 't32'] },
+      { id: 't32', unit: UNITS[2], title: 'การคายน้ำและกลไกปากใบ', enTitle: 'Transpiration', relatedIds: ['t18', 't30', 't31'] },
+      { id: 't33', unit: UNITS[2], title: 'การสืบพันธุ์ของพืชดอก', enTitle: 'Plant reproduction', relatedIds: ['t34', 't37'] },
+      { id: 't34', unit: UNITS[2], title: 'วงจรชีวิตแบบสลับ', enTitle: 'Alternation of generations', relatedIds: ['t21', 't33', 't37'] },
+      { id: 't35', unit: UNITS[2], title: 'ฮอร์โมนพืช', enTitle: 'Plant hormones', relatedIds: ['t13', 't36'] },
+      { id: 't36', unit: UNITS[2], title: 'การตอบสนองต่อสิ่งเร้าและช่วงแสง', enTitle: 'Tropism & photoperiodism', relatedIds: ['t35'] },
+      { id: 't37', unit: UNITS[2], title: 'ความหลากหลายของพืช', enTitle: 'Plant diversity', relatedIds: ['t34', 't48', 't49'] },
+
+      // Unit 4: สัตววิทยาและสรีรวิทยา (10 topics)
+      { id: 't38', unit: UNITS[3], title: 'ระบบย่อยอาหารและการดูดซึม', enTitle: 'Digestion & absorption', relatedIds: ['t02', 't03', 't07'] },
+      { id: 't39', unit: UNITS[3], title: 'การแลกเปลี่ยนแก๊สและระบบหายใจ', enTitle: 'Gas exchange', relatedIds: ['t01', 't40'] },
+      { id: 't40', unit: UNITS[3], title: 'ระบบหมุนเวียนเลือด', enTitle: 'Circulation', relatedIds: ['t39', 't41', 't42'] },
+      { id: 't41', unit: UNITS[3], title: 'ระบบภูมิคุ้มกันโดยกำเนิดและจำเพาะ', enTitle: 'Innate & adaptive immunity', relatedIds: ['t40', 't13'] },
+      { id: 't42', unit: UNITS[3], title: 'ไตและการรักษาสมดุลน้ำ-เกลือแร่', enTitle: 'Kidney & osmoregulation', relatedIds: ['t01', 't12', 't44', 't47'] },
+      { id: 't43', unit: UNITS[3], title: 'ระบบประสาทและอวัยวะรับสัมผัส', enTitle: 'Nervous system', relatedIds: ['t11', 't13', 't44', 't45'] },
+      { id: 't44', unit: UNITS[3], title: 'ระบบต่อมไร้ท่อและฮอร์โมนสัตว์', enTitle: 'Endocrine system', relatedIds: ['t13', 't42', 't43', 't47'] },
+      { id: 't45', unit: UNITS[3], title: 'การหดตัวของกล้ามเนื้อ', enTitle: 'Muscle contraction', relatedIds: ['t08', 't14', 't43'] },
+      { id: 't46', unit: UNITS[3], title: 'การสืบพันธุ์และการเจริญเติบโตของสัตว์', enTitle: 'Reproduction & development', relatedIds: ['t21', 't44'] },
+      { id: 't47', unit: UNITS[3], title: 'การรักษาดุลยภาพของร่างกาย', enTitle: 'Homeostasis', relatedIds: ['t01', 't42', 't44'] },
+
+      // Unit 5: นิเวศวิทยา วิวัฒนาการ และความหลากหลาย (10 topics)
+      { id: 't48', unit: UNITS[4], title: 'การจำแนกสิ่งมีชีวิตและโดเมน', enTitle: 'Classification & domains', relatedIds: ['t09', 't37', 't49'] },
+      { id: 't49', unit: UNITS[4], title: 'แผนภูมิต้นไม้วิวัฒนาการ (Phylogeny)', enTitle: 'Phylogenetic trees', relatedIds: ['t48', 't52'] },
+      { id: 't50', unit: UNITS[4], title: 'การคัดเลือกโดยธรรมชาติ', enTitle: 'Natural selection', relatedIds: ['t27', 't51', 't52'] },
+      { id: 't51', unit: UNITS[4], title: 'เจเนติกดริฟต์และการถ่ายเทยีน', enTitle: 'Genetic drift & gene flow', relatedIds: ['t50', 't52', 't53'] },
+      { id: 't52', unit: UNITS[4], title: 'การเกิดสปีชีส์ใหม่ (Speciation)', enTitle: 'Speciation', relatedIds: ['t49', 't50', 't51'] },
+      { id: 't53', unit: UNITS[4], title: 'นิเวศวิทยาประชากรและการเติบโต', enTitle: 'Population growth', relatedIds: ['t51', 't54'] },
+      { id: 't54', unit: UNITS[4], title: 'ปฏิสัมพันธ์ในกลุ่มสิ่งมีชีวิตและพฤติกรรม', enTitle: 'Community interactions', relatedIds: ['t53', 't55'] },
+      { id: 't55', unit: UNITS[4], title: 'สายใยอาหารและการถ่ายทอดพลังงาน', enTitle: 'Food webs & energy flow', relatedIds: ['t16', 't17', 't54'] },
+      { id: 't56', unit: UNITS[4], title: 'วัฏจักรสารอาหารในระบบนิเวศ', enTitle: 'Nutrient cycles', relatedIds: ['t55', 't57'] },
+      { id: 't57', unit: UNITS[4], title: 'ความหลากหลายทางชีวภาพและการอนุรักษ์', enTitle: 'Biodiversity & conservation', relatedIds: ['t56'] },
+
+      // Unit 6: กระบวนการทางวิทยาศาสตร์และตะลุยโจทย์เก่า (8 topics)
+      { id: 't58', unit: UNITS[5], title: 'กระบวนการทางวิทยาศาสตร์', enTitle: 'Scientific method', relatedIds: ['t59', 't61'] },
+      { id: 't59', unit: UNITS[5], title: 'การออกแบบการทดลองทางชีววิทยา', enTitle: 'Experimental design', relatedIds: ['t28', 't58', 't60'] },
+      { id: 't60', unit: UNITS[5], title: 'ตัวแปรต้น ตัวแปรตาม และชุดควบคุม', enTitle: 'Variables & controls', relatedIds: ['t59', 't64'] },
+      { id: 't61', unit: UNITS[5], title: 'การตั้งสมมติฐานและการทำนายผล', enTitle: 'Hypothesis', relatedIds: ['t58', 't65'] },
+      { id: 't62', unit: UNITS[5], title: 'การเก็บข้อมูลและสถิติเบื้องต้น', enTitle: 'Data collection', relatedIds: ['t63', 't64'] },
+      { id: 't63', unit: UNITS[5], title: 'การอ่านกราฟและตารางในข้อสอบ สอวน.', enTitle: 'Graphs & tables', relatedIds: ['t07', 't62', 't65'] },
+      { id: 't64', unit: UNITS[5], title: 'ความคลาดเคลื่อนและการตีความผลทดลอง', enTitle: 'Error & interpretation', relatedIds: ['t60', 't62', 't65'] },
+      { id: 't65', unit: UNITS[5], title: 'การให้เหตุผลเชิงทดลองและตะลุยข้อสอบเก่า', enTitle: 'Experimental reasoning & POSN papers', relatedIds: ['t61', 't63', 't64'] }
+    ].map(t => ({
+      ...t,
+      status: 'not_started',
+      confidence: 1,
+      notes: ''
+    }));
+
+    function getLocalDateStr(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + days);
+      return getLocalDateStr(dt);
+    }
+
+    function daysBetween(fromStr, toStr) {
+      const [y1, m1, d1] = fromStr.split('-').map(Number);
+      const [y2, m2, d2] = toStr.split('-').map(Number);
+      const a = new Date(y1, m1 - 1, d1);
+      const b = new Date(y2, m2 - 1, d2);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function getSeedCards() {
+      const today = getLocalDateStr();
+      return [
+        {
+          id: 'c_seed_1',
+          topicId: 't07',
+          type: 'recall',
+          question: 'Competitive inhibitor กับ Non-competitive inhibitor ส่งผลต่อค่า Km และ Vmax ของเอนไซม์ต่างกันอย่างไร?',
+          answer: '• Competitive: แย่งจับ Active site → Km เพิ่มขึ้น (ความชอบลดลง), Vmax เท่าเดิม (เติม substrate มากพอชนะได้)\n• Non-competitive: จับ Allosteric site → Vmax ลดลง, Km เท่าเดิม',
+          trapAnalysis: 'ข้อสอบ สอวน. ชอบให้กราฟ Lineweaver-Burk แล้วหลอกสลับจุดตัดแกน X (-1/Km) กับแกน Y (1/Vmax)',
+          level: 'fuzzy',
+          nextReviewDate: today,
+          reviewCount: 0,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'c_seed_2',
+          topicId: 't18',
+          type: 'recall',
+          question: 'พืช C4 และ CAM แยกขั้นตอนตรึง CO2 เพื่อลด Photorespiration ต่างกันอย่างไร?',
+          answer: '• C4 แยกตาม "พื้นที่" (Spatial): ตรึงครั้งแรกที่ Mesophyll (ใช้ PEP carboxylase) แล้วส่งไป Calvin cycle ที่ Bundle sheath\n• CAM แยกตาม "เวลา" (Temporal): เปิดปากใบตรึง CO2 กลางคืนเก็บเป็นกรดมาลิก แล้วทำ Calvin cycle กลางวันในเซลล์เดิม',
+          trapAnalysis: 'ระวังหลอกว่าพืช C4 ไม่มี RuBisCO — จริงๆ มีทั้ง PEP carboxylase และ RuBisCO แค่แยกเซลล์กัน',
+          level: 'fuzzy',
+          nextReviewDate: today,
+          reviewCount: 0,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'c_seed_3',
+          topicId: 't16',
+          type: 'error_log',
+          question: 'เคยพลาด: โจทย์ถามว่าในสภาวะไม่มี O2 กระบวนการ Glycolysis ยังเกิดต่อได้เพราะอะไร? (เคยตอบผิดว่าเพราะมี ATP พอ)',
+          answer: 'เกิดต่อได้เพราะ Fermentation ช่วยเปลี่ยน NADH กลับเป็น NAD+ เพื่อให้ขั้นตอนออกซิเดชันใน Glycolysis มี NAD+ มารับอิเล็กตรอนต่อ ไม่ใช่เพราะ ATP!',
+          trapAnalysis: 'จุดหลอกยอดฮิต: นักเรียนมักจำว่าหมักเพื่อสร้าง ATP เพิ่ม ทั้งที่การหมักไม่ได้สร้าง ATP เพิ่ม แต่สร้าง NAD+ คืนให้ Glycolysis',
+          level: 'forgot',
+          nextReviewDate: today,
+          reviewCount: 0,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'c_seed_4',
+          topicId: 't31',
+          type: 'recall',
+          question: 'สูตรชลศักย์ Ψ = Ψs + Ψp น้ำจะเคลื่อนที่จากบริเวณที่มีค่า Ψ แบบใดไปแบบใด?',
+          answer: 'น้ำจะเคลื่อนที่จากบริเวณที่มีค่า Ψ สูงกว่า (ติดลบน้อยกว่า) ไปยังบริเวณที่มีค่า Ψ ต่ำกว่า (ติดลบมากกว่า) เสมอ โดย Ψs จะ ≤ 0 เสมอ',
+          trapAnalysis: 'เช็กเครื่องหมายลบให้ดี เช่น -0.2 MPa สูงกว่า -0.8 MPa น้ำจึงไหลจาก -0.2 ไป -0.8',
+          level: 'fuzzy',
+          nextReviewDate: today,
+          reviewCount: 0,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'c_seed_5',
+          topicId: 't43',
+          type: 'error_log',
+          question: 'เคยพลาด: ช่วง Repolarization ของ Action Potential เกิดจากไอออนใดเคลื่อนที่เข้าหรือออกเซลล์ประสาท?',
+          answer: 'เกิดจาก Voltage-gated K+ channel เปิด ทำให้ K+ ไหล "ออก" นอกเซลล์ (และ Na+ channel ปิด/inactivated) ค่าศักย์ไฟฟ้าจึงลดลงกลับสู่ลบ',
+          trapAnalysis: 'อย่าสับสนกับ Na+/K+ pump ที่ทำงานตลอดเวลาเพื่อคงสมดุลระยะยาว ไม่ใช่ตัวหลักของช่วง Repolarization แบบฉับพลัน',
+          level: 'forgot',
+          nextReviewDate: addDays(today, 1),
+          reviewCount: 0,
+          createdAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    const DEFAULT_SETTINGS = {
+      examDate: '2027-08-23',
+      weeklyTargetHours: 18,
+      weeklyStretchHours: 45,
+      theme: 'light',
+      reminderWeekdayNote: 'จันทร์–ศุกร์ หลัง 20:00 น.',
+      reminderWeekendNote: 'เสาร์–อาทิตย์ สุ่มช่วงกลางวัน',
+      aiProvider: 'gemini',
+      aiApiKey: '',
+      aiModel: 'gemini-3.8-flash',
+      aiBaseUrl: 'https://api.openai.com/v1',
+      aiAutoEnabled: true,
+      aiAutoOptions: {
+        autoFlashcardSync: true,
+        autoDailyMission: true,
+        autoErrorAnalyzer: true,
+        autoBlockerCoach: true,
+        autoObsidianPlan: true
+      },
+      obsidianVaultName: '',
+      obsidianFolder: 'POSN-Biology/Daily',
+      buddyEnabled: true,
+      buddyName: 'น้องใบไม้',
+      buddyStyle: 'sprout'
+    };
+
+    const DEFAULT_AI_STATE = {
+      dailyMission: null,
+      tomorrowPlan: null,
+      blockerCoach: null,
+      activityFeed: []
+    };
+
+    /* Inline crisp SVG icons (Lucide-inspired, zero CDN needed) */
+    const ICONS = {
+      leaf: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+      home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      timer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>',
+      checkin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      map: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      cards: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="12" x="2" y="4" rx="2"/><path d="M6 20h14a2 2 0 0 0 2-2V8"/></svg>',
+      settings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+      moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      flame: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+      sparkles: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
+      play: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+      pause: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+      rotate: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+      check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+      trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+      download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+      upload: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
+      copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+      link: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      volume: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      chevron: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+    };
+
+    const BUDDY_SVGS = {
+      sprout: `<svg width="36" height="38" viewBox="0 0 36 38" fill="none"><ellipse cx="18" cy="34" rx="10" ry="3" fill="rgba(47,111,78,0.18)"/><circle cx="18" cy="22" r="11" fill="#5CB882"/><circle cx="14" cy="20" r="1.6" fill="#1F2A24"/><circle cx="22" cy="20" r="1.6" fill="#1F2A24"/><path d="M15.5 24.5c1.5 1.4 3.5 1.4 5 0" stroke="#1F2A24" stroke-width="1.6" stroke-linecap="round"/><path d="M18 11c0-4 3-7 7-7-1 4-3 7-7 7Z" fill="#2F6F4E"/><path d="M18 11c0-3.5-2.5-6-6-6 .8 3.5 2.5 6 6 6Z" fill="#3F8E65"/><circle cx="12.5" cy="23" r="1.7" fill="#F2A488" opacity="0.75"/><circle cx="23.5" cy="23" r="1.7" fill="#F2A488" opacity="0.75"/></svg>`,
+      cat: `<svg width="36" height="38" viewBox="0 0 36 38" fill="none"><ellipse cx="18" cy="34" rx="10" ry="3" fill="rgba(47,111,78,0.18)"/><path d="M9 14L12 7l5 5h2l5-5 3 7v9a9 9 0 0 1-18 0v-9Z" fill="#E6B88A"/><circle cx="14" cy="20" r="1.5" fill="#1F2A24"/><circle cx="22" cy="20" r="1.5" fill="#1F2A24"/><path d="M16.5 23c1 1 2 1 3 0" stroke="#1F2A24" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="22.5" r="1.6" fill="#F28B82" opacity="0.65"/><circle cx="24" cy="22.5" r="1.6" fill="#F28B82" opacity="0.65"/></svg>`,
+      frog: `<svg width="36" height="38" viewBox="0 0 36 38" fill="none"><ellipse cx="18" cy="34" rx="10" ry="3" fill="rgba(47,111,78,0.18)"/><circle cx="12" cy="14" r="4.5" fill="#6EC286"/><circle cx="24" cy="14" r="4.5" fill="#6EC286"/><ellipse cx="18" cy="23" rx="12" ry="9" fill="#6EC286"/><circle cx="12" cy="13.5" r="1.8" fill="#1F2A24"/><circle cx="24" cy="13.5" r="1.8" fill="#1F2A24"/><path d="M14 24c2.5 1.8 5.5 1.8 8 0" stroke="#1F2A24" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      friend: `<svg width="36" height="38" viewBox="0 0 36 38" fill="none"><ellipse cx="18" cy="34" rx="10" ry="3" fill="rgba(47,111,78,0.18)"/><rect x="10" y="21" width="16" height="11" rx="5" fill="#2F6F4E"/><circle cx="18" cy="14" r="8" fill="#F4D3B5"/><path d="M10 13c1-5 15-5 16 0-3-2-13-2-16 0Z" fill="#2E2A27"/><circle cx="15" cy="14.5" r="1.3" fill="#1F2A24"/><circle cx="21" cy="14.5" r="1.3" fill="#1F2A24"/><path d="M16 18c1.2 1 2.8 1 4 0" stroke="#1F2A24" stroke-width="1.4" stroke-linecap="round"/></svg>`
+    };
+
+    /* ============================================================
+       2. STATE MANAGEMENT & PERSISTENCE
+       ============================================================ */
+    const state = {
+      settings: null,
+      dailyLogs: [],
+      topics: [],
+      cards: [],
+      aiState: null,
+
+      // UI state
+      activeTab: 'dashboard',
+      selectedEnergy: 'standard',
+      focusTipIdx: Math.floor(Math.random() * FOCUS_TIPS.length),
+
+      // Timer state
+      timer: {
+        mode: 'custom', // 'ignition' | 'custom'
+        durationSec: 25 * 60,
+        remainingSec: 25 * 60,
+        elapsedSec: 0,
+        running: false,
+        intervalId: null,
+        distractionSocial: 0,
+        distractionDorm: 0,
+        noiseOn: false,
+        audioCtx: null,
+        noiseNode: null
+      },
+
+      // Check-in form draft
+      checkinDraft: {
+        date: getLocalDateStr(),
+        minutes: 30,
+        energyMode: 'standard',
+        studiedSummary: '',
+        blockerTags: [],
+        blockerNote: '',
+        topicIds: [],
+        distractionCount: 0,
+        topicSearch: ''
+      },
+      lastSavedLogId: null,
+      blockerRangeDays: 7,
+
+      // Roadmap UI filters
+      roadmap: {
+        search: '',
+        unitFilter: 'all',
+        statusFilter: 'all',
+        expandedUnits: { [UNITS[0]]: true },
+        editingNoteId: null
+      },
+
+      // Cards UI state
+      cardsUI: {
+        subtab: 'recall', // 'recall' | 'error_log'
+        quizActive: false,
+        quizQueue: [],
+        quizIndex: 0,
+        quizRevealed: false,
+        showAddForm: false,
+        editingCardId: null
+      },
+
+      // History UI state
+      selectedHeatDate: null,
+
+      // Busy flags for AI background runs
+      aiBusy: {
+        mission: false,
+        checkin: false,
+        errorAnalyzer: false,
+        blockerCoach: false,
+        testConn: false
+      }
+    };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveKey(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        showToast('บันทึกข้อมูลลงเครื่องไม่สำเร็จ (พื้นที่เต็มหรือโหมดไม่ระบุตัวตน)', 'error');
+      }
+    }
+
+    function initData() {
+      const loadedSettings = safeLoad(STORAGE_KEYS.settings, null);
+      state.settings = loadedSettings
+        ? {
+            ...DEFAULT_SETTINGS,
+            ...loadedSettings,
+            aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions, ...(loadedSettings.aiAutoOptions || {}) }
+          }
+        : { ...DEFAULT_SETTINGS, aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions } };
+
+      const loadedTopics = safeLoad(STORAGE_KEYS.topics, null);
+      state.topics = Array.isArray(loadedTopics) && loadedTopics.length > 0
+        ? loadedTopics
+        : SEED_TOPICS.map(t => ({ ...t }));
+
+      const loadedCards = safeLoad(STORAGE_KEYS.cards, null);
+      state.cards = Array.isArray(loadedCards)
+        ? loadedCards
+        : getSeedCards();
+
+      const loadedLogs = safeLoad(STORAGE_KEYS.dailyLogs, null);
+      state.dailyLogs = Array.isArray(loadedLogs) ? loadedLogs : [];
+
+      const loadedAi = safeLoad(STORAGE_KEYS.aiState, null);
+      state.aiState = loadedAi ? { ...DEFAULT_AI_STATE, ...loadedAi } : { ...DEFAULT_AI_STATE };
+
+      // Persist initial seed on first open
+      saveKey(STORAGE_KEYS.settings, state.settings);
+      saveKey(STORAGE_KEYS.topics, state.topics);
+      saveKey(STORAGE_KEYS.cards, state.cards);
+      saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+      saveKey(STORAGE_KEYS.aiState, state.aiState);
+
+      applyTheme(state.settings.theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+      state.settings.theme = theme === 'dark' ? 'dark' : 'light';
+      saveKey(STORAGE_KEYS.settings, state.settings);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(message, type = 'normal') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = `toast ${type === 'error' ? 'toast-error' : type === 'amber' ? 'toast-amber' : ''}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-backdrop">
+          <div class="modal-card" role="dialog" aria-modal="true">
+            ${html}
+          </div>
+        </div>`;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal();
+      });
+    }
+
+    /* ============================================================
+       3. ANALYTICS & COMPUTATION HELPERS
+       ============================================================ */
+    function getTopicById(id) {
+      return state.topics.find(t => t.id === id) || null;
+    }
+
+    function getDueCards() {
+      const today = getLocalDateStr();
+      return state.cards.filter(c => !c.nextReviewDate || c.nextReviewDate <= today);
+    }
+
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Sun, 1=Mon
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        dates.push(getLocalDateStr(d));
+      }
+      return dates;
+    }
+
+    function getMinutesByDateMap() {
+      const map = {};
+      for (const log of state.dailyLogs) {
+        if (!log.date) continue;
+        map[log.date] = (map[log.date] || 0) + (Number(log.minutes) || 0);
+      }
+      return map;
+    }
+
+    function getStreakInfo() {
+      const map = getMinutesByDateMap();
+      const today = getLocalDateStr();
+      const hasToday = (map[today] || 0) > 0;
+      let cursor = hasToday ? today : addDays(today, -1);
+      let streak = 0;
+      while ((map[cursor] || 0) > 0) {
+        streak++;
+        cursor = addDays(cursor, -1);
+      }
+      return { streak, hasToday };
+    }
+
+    function getWeeklyStats() {
+      const weekDates = getCurrentWeekDates();
+      const set = new Set(weekDates);
+      const logs = state.dailyLogs.filter(l => set.has(l.date));
+      const totalMinutes = logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+      const activeDays = new Set(logs.filter(l => (Number(l.minutes) || 0) > 0).map(l => l.date)).size;
+
+      const modeCounts = { peak: 0, standard: 0, survival: 0 };
+      const blockerCounts = {};
+      for (const l of logs) {
+        if (modeCounts[l.energyMode] !== undefined) modeCounts[l.energyMode]++;
+        for (const tag of (l.blockerTags || [])) {
+          blockerCounts[tag] = (blockerCounts[tag] || 0) + 1;
+        }
+      }
+      const topModeKey = Object.entries(modeCounts).sort((a, b) => b[1] - a[1])[0];
+      const topBlocker = Object.entries(blockerCounts).sort((a, b) => b[1] - a[1])[0];
+
+      return {
+        totalMinutes,
+        totalHours: totalMinutes / 60,
+        activeDays,
+        topMode: topModeKey && topModeKey[1] > 0 ? ENERGY_MODES[topModeKey[0]].label : 'ยังไม่มีข้อมูล',
+        topBlocker: topBlocker ? `${topBlocker[0]} (${topBlocker[1]} ครั้ง)` : 'ยังไม่พบอุปสรรค'
+      };
+    }
+
+    function getBlockerStats(days) {
+      const today = getLocalDateStr();
+      const start = addDays(today, -(days - 1));
+      const counts = {};
+      for (const t of BLOCKER_TAGS) counts[t] = 0;
+      let totalTagged = 0;
+      let totalDistractions = 0;
+
+      for (const l of state.dailyLogs) {
+        if (l.date >= start && l.date <= today) {
+          totalDistractions += Number(l.distractionCount) || 0;
+          for (const tag of (l.blockerTags || [])) {
+            counts[tag] = (counts[tag] || 0) + 1;
+            totalTagged++;
+          }
+        }
+      }
+      const ranked = Object.entries(counts)
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1]);
+      return { ranked, totalTagged, totalDistractions };
+    }
+
+    function formatHoursMin(minutes) {
+      const m = Math.max(0, Math.round(minutes || 0));
+      if (m < 60) return `${m} นาที`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem === 0 ? `${h} ชม.` : `${h} ชม. ${rem} น.`;
+    }
+
+    function formatThaiShortDate(dateStr) {
+      if (!dateStr) return '';
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${d} ${months[(m || 1) - 1]} ${(y + 543) % 100}`;
+    }
+
+    /* ============================================================
+       4. OBSIDIAN MARKDOWN & LINKED KNOWLEDGE GENERATOR
+       ============================================================ */
+    function slugifyObsidian(name) {
+      return String(name || '').replace(/[\\/:*?"<>|]/g, '-').trim();
+    }
+
+    function buildObsidianDailyMarkdown(log, tomorrowPlanText) {
+      const studiedTopics = (log.topicIds || []).map(getTopicById).filter(Boolean);
+      const relatedSet = new Map();
+      for (const t of studiedTopics) {
+        for (const rid of (t.relatedIds || [])) {
+          if (!(log.topicIds || []).includes(rid)) {
+            const rt = getTopicById(rid);
+            if (rt) relatedSet.set(rt.id, rt);
+          }
+        }
+      }
+      const relatedTopics = Array.from(relatedSet.values());
+      const modeInfo = ENERGY_MODES[log.energyMode] || ENERGY_MODES.standard;
+
+      const unitTags = Array.from(new Set(studiedTopics.map(t =>
+        '#posn/' + t.unit.replace(/\s+/g, '-')
+      )));
+
+      const topicLinks = studiedTopics.length > 0
+        ? studiedTopics.map(t => `- [[${slugifyObsidian(t.title)}]] _(${t.enTitle || t.unit})_ — สถานะ: ${STATUS_META[t.status]?.label || t.status} | ความมั่นใจ ${t.confidence}/5`).join('\n')
+        : '- (ยังไม่ได้ระบุหัวข้อจาก Roadmap)';
+
+      const relatedLinks = relatedTopics.length > 0
+        ? relatedTopics.map(t => `- [[${slugifyObsidian(t.title)}]] _(${t.unit})_`).join('\n')
+        : '- [[POSN-Biology-MOC]]';
+
+      const blockersText = (log.blockerTags && log.blockerTags.length > 0)
+        ? log.blockerTags.map(b => `#blocker/${b.replace(/\s+/g, '-')}`).join(' ')
+        : 'ไม่มีสิ่งรบกวนหลัก';
+
+      return `---
+date: ${log.date}
+type: posn-bio-study-log
+energy_mode: ${log.energyMode}
+study_minutes: ${log.minutes}
+distractions: ${log.distractionCount || 0}
+tags:
+  - posn-biology
+  - daily-study
+${unitTags.map(u => `  - ${u.replace(/^#/, '')}`).join('\n')}
+---
+
+# บันทึกอ่าน สอวน.ชีววิทยา — ${log.date}
+
+> **โหมดวันนี้:** ${modeInfo.label} (${modeInfo.thLabel}) | **เวลาอ่าน:** ${formatHoursMin(log.minutes)} | **วอกแวก:** ${log.distractionCount || 0} ครั้ง
+
+## สิ่งที่ได้เรียนวันนี้
+${log.studiedSummary || '- รักษาความสม่ำเสมอ Anti-Zero'}
+
+## หัวข้อที่เชื่อมโยง (Knowledge Graph Links)
+${topicLinks}
+
+## คอนเซปต์ที่เกี่ยวข้องและควรเชื่อมโยงต่อ
+${relatedLinks}
+
+## อุปสรรคและบันทึกชีวิตหอใน
+- **แท็กอุปสรรค:** ${blockersText}
+- **รายละเอียดเพิ่มเติม:** ${log.blockerNote || '-'}
+
+## แผนต่อยอดสำหรับวันพรุ่งนี้ (AI Tomorrow Plan)
+${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3 ข้อ และต่อยอดหัวข้อถัดไปจากที่ค้างไว้'}
+
+---
+เชื่อมกลับหน้าหลัก: [[POSN-Biology-MOC]]`;
+    }
+
+    function buildObsidianMOC() {
+      const today = getLocalDateStr();
+      const lines = [
+        '---',
+        `updated: ${today}`,
+        'type: posn-biology-moc',
+        'tags: [posn-biology, moc, syllabus]',
+        '---',
+        '',
+        '# POSN Biology — Map of Content (65 หัวข้อ)',
+        '',
+        `> อัปเดตล่าสุด: ${today} | เป้าหมายวันสอบ: ${state.settings.examDate}`,
+        ''
+      ];
+      for (const unit of UNITS) {
+        const items = state.topics.filter(t => t.unit === unit);
+        const done = items.filter(t => t.status === 'solid').length;
+        lines.push(`## ${unit} (${done}/${items.length})`);
+        for (const t of items) {
+          const check = t.status === 'solid' ? 'x' : ' ';
+          const rels = (t.relatedIds || []).map(getTopicById).filter(Boolean).map(r => `[[${slugifyObsidian(r.title)}]]`).join(', ');
+          lines.push(`- [${check}] [[${slugifyObsidian(t.title)}]] (${t.enTitle || ''}) — ${STATUS_META[t.status]?.label || ''} ★${t.confidence}/5${rels ? ` · เชื่อมกับ ${rels}` : ''}`);
+        }
+        lines.push('');
+      }
+      return lines.join('\n');
+    }
+
+    function openInObsidian(filename, content) {
+      const folder = (state.settings.obsidianFolder || 'POSN-Biology/Daily').replace(/^\/+|\/+$/g, '');
+      const fullPath = folder ? `${folder}/${filename}` : filename;
+      const params = new URLSearchParams();
+      if (state.settings.obsidianVaultName && state.settings.obsidianVaultName.trim()) {
+        params.set('vault', state.settings.obsidianVaultName.trim());
+      }
+      params.set('file', fullPath);
+      params.set('content', content);
+      const uri = `obsidian://new?${params.toString()}`;
+      window.open(uri, '_self');
+      showToast('กำลังส่งโน้ตไปยังแอป Obsidian...');
+    }
+
+    function downloadTextFile(filename, content, mime = 'text/markdown;charset=utf-8') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function copyToClipboard(text, okMsg = 'คัดลอกเรียบร้อยแล้ว!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(okMsg);
+      }
+    }
+
+    /* ============================================================
+       5. MULTI-PROVIDER AI ENGINE + ZERO-PROMPT AUTOMATIONS
+       ============================================================ */
+    function isAIConfigured() {
+      return Boolean(state.settings.aiAutoEnabled && state.settings.aiApiKey && state.settings.aiApiKey.trim().length > 6);
+    }
+
+    function extractJsonFromText(text) {
+      if (!text) throw new Error('คำตอบว่างเปล่า');
+      const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+      }
+      return JSON.parse(cleaned);
+    }
+
+    async function callAIJson(systemPrompt, userPrompt) {
+      const { aiProvider, aiApiKey, aiModel, aiBaseUrl } = state.settings;
+      const key = (aiApiKey || '').trim();
+      if (!key) throw new Error('ยังไม่ได้ใส่ API Key');
+
+      if (aiProvider === 'gemini') {
+        const model = (aiModel || 'gemini-3.8-flash').trim();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.4,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 140)}`);
+        }
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        return extractJsonFromText(rawText);
+      } else {
+        const base = (aiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
+        const model = (aiModel || 'gpt-4o-mini').trim();
+        const res = await fetch(`${base}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.4,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ]
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`API HTTP ${res.status}: ${errText.slice(0, 140)}`);
+        }
+        const data = await res.json();
+        const rawText = data?.choices?.[0]?.message?.content || '';
+        return extractJsonFromText(rawText);
+      }
+    }
+
+    function pushAiActivity(title, detail) {
+      state.aiState.activityFeed = [
+        { id: uid('act'), at: new Date().toISOString(), title, detail },
+        ...(state.aiState.activityFeed || [])
+      ].slice(0, 10);
+      saveKey(STORAGE_KEYS.aiState, state.aiState);
+    }
+
+    /* Local Smart Fallbacks (so every automation works immediately even without API key) */
+    function buildLocalDailyMission(energyMode) {
+      const today = getLocalDateStr();
+      const due = getDueCards();
+      const reviewTopics = state.topics.filter(t => t.status === 'review');
+      const learningTopics = state.topics.filter(t => t.status === 'learning');
+      const notStarted = state.topics.filter(t => t.status === 'not_started');
+      const focusTopic = reviewTopics[0] || learningTopics[0] || notStarted[0] || state.topics[0];
+      const nextTopic = learningTopics[1] || notStarted[0] || state.topics[1];
+
+      if (energyMode === 'survival') {
+        return {
+          date: today,
+          energyMode,
+          title: 'ภารกิจรักษาไฟไม่ให้เป็นศูนย์ (5–15 นาที)',
+          steps: [
+            due.length > 0 ? `ทวน Flashcard ที่ถึงกำหนดแค่ ${Math.min(3, due.length)} ข้อ` : `เปิดอ่านโน้ตสั้นๆ เรื่อง "${focusTopic.title}" แค่ 5 นาที`,
+            'เช็กอินบันทึกวันนี้ในโหมด Survival เพื่อรักษา Streak ต่อเนื่อง'
+          ],
+          encouragement: 'วันที่เหนื่อยมาก แค่ไม่ปล่อยให้เป็นศูนย์ก็ชนะใจตัวเองแล้ว พักผ่อนให้เต็มที่นะ',
+          recommendedTopicIds: [focusTopic.id],
+          generatedBy: 'local'
+        };
+      }
+      if (energyMode === 'peak') {
+        return {
+          date: today,
+          energyMode,
+          title: `Deep Work เจาะลึก: ${focusTopic.title}`,
+          steps: [
+            `อ่านและเขียนสรุปกลไกเรื่อง "${focusTopic.title}" แบบปิดหนังสือ (40 นาที)`,
+            `เชื่อมโยงต่อยอดไปยัง "${nextTopic.title}" หรือทำโจทย์เก่า 5–8 ข้อ (30 นาที)`,
+            due.length > 0 ? `ปิดท้ายด้วยทวนการ์ดที่ค้าง ${Math.min(5, due.length)} ข้อ` : 'จดจุดที่เกือบพลาดลง Error Log อย่างน้อย 1 ข้อ'
+          ],
+          encouragement: 'วันนี้พลังมาเต็ม ใช้จังหวะนี้เก็บหัวข้อหลักให้แน่นแบบอธิบายได้เองเลย!',
+          recommendedTopicIds: [focusTopic.id, nextTopic.id],
+          generatedBy: 'local'
+        };
+      }
+      return {
+        date: today,
+        energyMode,
+        title: `เก็บทีละก้าว: ${focusTopic.title}`,
+        steps: [
+          `เริ่มกฎ 2 นาที แล้วอ่านปูพื้น "${focusTopic.title}" (20–25 นาที)`,
+          'เขียนสรุป 3 บรรทัดจากความจำลงโน้ตบทเรียน (5 นาที)',
+          due.length > 0 ? `ทวนการ์ดความจำ ${Math.min(3, due.length)} ข้อ` : 'สร้าง Flashcard จากสิ่งที่เพิ่งอ่าน 1 ใบ'
+        ],
+        encouragement: 'ไม่ต้องรอวันว่างทั้งวัน แค่ 30–45 นาทีที่มีสมาธิก็พาไปถึงค่าย สอวน. ได้จริง',
+        recommendedTopicIds: [focusTopic.id],
+        generatedBy: 'local'
+      };
+    }
+
+    async function runAutoDailyMission(energyMode, forceRefresh = false) {
+      const today = getLocalDateStr();
+      const existing = state.aiState.dailyMission;
+      if (!forceRefresh && existing && existing.date === today && existing.energyMode === energyMode && existing.generatedBy === 'ai') {
+        return;
+      }
+
+      // Immediately show local mission for zero latency
+      state.aiState.dailyMission = buildLocalDailyMission(energyMode);
+      saveKey(STORAGE_KEYS.aiState, state.aiState);
+      render();
+
+      if (!isAIConfigured() || !state.settings.aiAutoOptions.autoDailyMission) return;
+
+      state.aiBusy.mission = true;
+      render();
+      try {
+        const dueCards = getDueCards().slice(0, 5).map(c => c.question);
+        const learning = state.topics.filter(t => t.status === 'learning' || t.status === 'review').slice(0, 6).map(t => `${t.id}:${t.title}(★${t.confidence})`);
+        const nextNew = state.topics.filter(t => t.status === 'not_started').slice(0, 4).map(t => `${t.id}:${t.title}`);
+        const yesterdayPlan = state.aiState.tomorrowPlan?.forDate === today ? state.aiState.tomorrowPlan.summary : 'ไม่มี';
+
+        const sys = 'คุณคือโค้ชเตรียมสอบ สอวน.ชีววิทยา ที่อ่อนโยน ไม่กดดัน ตอบเป็น JSON ภาษาไทยเท่านั้น โครงสร้าง: {"title":"ชื่อภารกิจสั้นๆ","steps":["ขั้นตอน1","ขั้นตอน2","ขั้นตอน3"],"encouragement":"ข้อความให้กำลังใจ 1 ประโยค","recommendedTopicIds":["t01"]}';
+        const prompt = `โหมดพลังงานวันนี้: ${energyMode} (${ENERGY_MODES[energyMode].durationText})\nแผนที่วางไว้สำหรับวันนี้: ${yesterdayPlan}\nบทที่กำลังเรียน/ต้องทวน: ${learning.join(', ') || 'ยังไม่มี'}\nบทถัดไปที่ยังไม่เริ่ม: ${nextNew.join(', ')}\nการ์ดที่ถึงกำหนดทวนวันนี้ (${dueCards.length} ข้อ): ${dueCards.join(' | ') || 'ไม่มี'}\nช่วยจัดภารกิจวันนี้ที่ทำได้จริงสำหรับเด็กหอใน 2-3 ขั้นตอนสั้นๆ`;
+
+        const res = await callAIJson(sys, prompt);
+        if (res && res.title && Array.isArray(res.steps)) {
+          state.aiState.dailyMission = {
+            date: today,
+            energyMode,
+            title: String(res.title),
+            steps: res.steps.slice(0, 3).map(String),
+            encouragement: String(res.encouragement || 'ค่อยๆ ไปทีละก้าวนะ'),
+            recommendedTopicIds: Array.isArray(res.recommendedTopicIds) ? res.recommendedTopicIds.filter(id => getTopicById(id)) : [],
+            generatedBy: 'ai'
+          };
+          pushAiActivity('Smart Daily Mission', `จัดภารกิจโหมด ${ENERGY_MODES[energyMode].label} ให้อัตโนมัติ`);
+        }
+      } catch (err) {
+        showToast(`AI จัดภารกิจไม่สำเร็จ ใช้แผนอัตโนมัติในเครื่องแทน (${err.message.slice(0, 50)})`, 'amber');
+      } finally {
+        state.aiBusy.mission = false;
+        saveKey(STORAGE_KEYS.aiState, state.aiState);
+        render();
+      }
+    }
+
+    async function runPostCheckinAutomations(log) {
+      const studiedTopics = (log.topicIds || []).map(getTopicById).filter(Boolean);
+      const tomorrowDate = addDays(log.date, 1);
+
+      // Local immediate tomorrow plan + Obsidian markdown
+      const relatedCandidates = [];
+      for (const t of studiedTopics) {
+        for (const rid of (t.relatedIds || [])) {
+          const rt = getTopicById(rid);
+          if (rt && rt.status !== 'solid') relatedCandidates.push(rt);
+        }
+      }
+      const nextFallback = relatedCandidates[0] || state.topics.find(t => t.status === 'learning') || state.topics.find(t => t.status === 'not_started') || state.topics[0];
+
+      const localTomorrowSteps = [
+        studiedTopics[0] ? `ทวนสรุปเรื่อง "${studiedTopics[0].title}" แบบปิดหนังสือ 5 นาที` : 'ทวน Flashcard ที่ถึงกำหนด 2–3 ข้อ',
+        nextFallback ? `ต่อยอดเชื่อมโยงไปยังบท "${nextFallback.title}" (20–30 นาที)` : 'ฝึกทำโจทย์เก่า สอวน. 3 ข้อ',
+        (log.blockerTags || []).includes('โซเชียล') ? 'วางมือถือนอกระยะเอื้อมมือก่อนกดเริ่มจับเวลา 2 นาที' : 'เริ่มด้วยกฎ 2 นาทีหลังเสร็จภารกิจหอใน'
+      ];
+      const localPlanText = localTomorrowSteps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+
+      // Auto-advance "not_started" studied topics to "learning" right away
+      let syncedCount = 0;
+      for (const t of studiedTopics) {
+        if (t.status === 'not_started') {
+          t.status = 'learning';
+          syncedCount++;
+        }
+      }
+      if (syncedCount > 0) saveKey(STORAGE_KEYS.topics, state.topics);
+
+      log.tomorrowPlan = localPlanText;
+      log.obsidianMarkdown = buildObsidianDailyMarkdown(log, localPlanText);
+      state.aiState.tomorrowPlan = {
+        forDate: tomorrowDate,
+        sourceDate: log.date,
+        summary: localTomorrowSteps[1],
+        planSteps: localTomorrowSteps,
+        obsidianNoteMd: log.obsidianMarkdown,
+        generatedBy: 'local'
+      };
+      saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+      saveKey(STORAGE_KEYS.aiState, state.aiState);
+
+      const needAiSync = isAIConfigured() && (state.settings.aiAutoOptions.autoFlashcardSync || state.settings.aiAutoOptions.autoObsidianPlan);
+      if (!needAiSync) {
+        if (syncedCount > 0) pushAiActivity('Roadmap Auto-Sync', `อัปเดต ${syncedCount} หัวข้อเป็น "กำลังปูพื้น" + สร้างโน้ต Obsidian แล้ว`);
+        render();
+        return;
+      }
+
+      state.aiBusy.checkin = true;
+      render();
+      try {
+        const studiedNames = studiedTopics.map(t => `${t.id}:${t.title} (${t.enTitle})`).join(', ') || 'ไม่ได้เลือกหัวข้อ';
+        const relatedNames = relatedCandidates.slice(0, 5).map(t => `${t.id}:${t.title}`).join(', ') || 'ดูจากหัวข้อถัดไป';
+        const sys = `คุณคือระบบ AI Automation สำหรับนักเรียนเตรียมสอบ สอวน.ชีววิทยา ที่บันทึกความรู้ลง Obsidian
+ตอบเป็น JSON ภาษาไทยเท่านั้น โครงสร้าง:
+{
+  "tomorrowSummary": "สรุปโฟกัสหลักของพรุ่งนี้ 1 ประโยค",
+  "tomorrowSteps": ["ขั้นตอนพรุ่งนี้ 1", "ขั้นตอนพรุ่งนี้ 2", "ขั้นตอนพรุ่งนี้ 3"],
+  "obsidianSynthesis": "สรุปเชื่อมโยงคอนเซปต์สั้นๆ 2-3 บรรทัด พร้อม [[ชื่อหัวข้อ]] เพื่อเก็บใน Obsidian",
+  "flashcards": [{"topicId":"t01","type":"recall","question":"คำถามทวนความจำ สอวน.","answer":"คำตอบสั้นกระชับ"}]
+}
+สร้าง flashcards 1-2 ใบเฉพาะเมื่อผู้ใช้มีเนื้อหาที่อ่านชัดเจน`;
+
+        const prompt = `บันทึกวันนี้ (${log.date}):
+- เวลาอ่าน: ${log.minutes} นาที (โหมด ${log.energyMode})
+- สิ่งที่อ่าน: ${log.studiedSummary || 'ไม่ระบุ'}
+- หัวข้อที่เลือก: ${studiedNames}
+- หัวข้อที่เชื่อมโยงต่อได้: ${relatedNames}
+- อุปสรรควันนี้: ${(log.blockerTags || []).join(', ') || 'ไม่มี'} ${log.blockerNote || ''}
+ช่วยสรุปเชื่อมโยงสำหรับ Obsidian วางแผนสำหรับวันพรุ่งนี้ต่อจากที่ได้วันนี้ และสร้างการ์ดทวนความจำ 1-2 ข้อ`;
+
+        const res = await callAIJson(sys, prompt);
+        const steps = Array.isArray(res.tomorrowSteps) && res.tomorrowSteps.length > 0
+          ? res.tomorrowSteps.slice(0, 3).map(String)
+          : localTomorrowSteps;
+        const planMd = steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+        const synthesis = res.obsidianSynthesis ? `\n\n### สรุปเชื่อมโยงจาก AI\n${res.obsidianSynthesis}` : '';
+
+        log.tomorrowPlan = planMd;
+        log.obsidianMarkdown = buildObsidianDailyMarkdown(log, planMd + synthesis);
+        state.aiState.tomorrowPlan = {
+          forDate: tomorrowDate,
+          sourceDate: log.date,
+          summary: String(res.tomorrowSummary || steps[0]),
+          planSteps: steps,
+          obsidianNoteMd: log.obsidianMarkdown,
+          generatedBy: 'ai'
+        };
+
+        let createdCards = 0;
+        if (state.settings.aiAutoOptions.autoFlashcardSync && Array.isArray(res.flashcards)) {
+          for (const fc of res.flashcards.slice(0, 2)) {
+            if (fc.question && fc.answer) {
+              const validTopic = getTopicById(fc.topicId) ? fc.topicId : (studiedTopics[0]?.id || state.topics[0].id);
+              state.cards.unshift({
+                id: uid('card_ai'),
+                topicId: validTopic,
+                type: fc.type === 'error_log' ? 'error_log' : 'recall',
+                question: String(fc.question),
+                answer: String(fc.answer),
+                trapAnalysis: 'สร้างอัตโนมัติจาก Daily Check-in',
+                level: 'fuzzy',
+                nextReviewDate: tomorrowDate,
+                reviewCount: 0,
+                createdAt: new Date().toISOString()
+              });
+              createdCards++;
+            }
+          }
+          if (createdCards > 0) saveKey(STORAGE_KEYS.cards, state.cards);
+        }
+
+        saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+        saveKey(STORAGE_KEYS.aiState, state.aiState);
+        pushAiActivity('Auto-Sync & Obsidian Plan', `สร้างแผนพรุ่งนี้ + โน้ต Obsidian${createdCards > 0 ? ` + การ์ดทวน ${createdCards} ใบ` : ''}`);
+        showToast(`AI วางแผนพรุ่งนี้${createdCards > 0 ? ` และสร้างการ์ดทวน ${createdCards} ใบ` : ''} เรียบร้อย!`);
+      } catch (err) {
+        showToast(`บันทึกแล้ว (AI อัตโนมัติพักชั่วคราว: ${err.message.slice(0, 45)})`, 'amber');
+      } finally {
+        state.aiBusy.checkin = false;
+        render();
+      }
+    }
+
+    async function runAutoErrorAnalyzer(card, triggerReason = 'error_log') {
+      if (!isAIConfigured() || !state.settings.aiAutoOptions.autoErrorAnalyzer) return;
+      state.aiBusy.errorAnalyzer = true;
+      render();
+      try {
+        const topic = getTopicById(card.topicId);
+        const sys = 'คุณคือติวเตอร์ สอวน.ชีววิทยา วิเคราะห์จุดหลอกที่ข้อสอบชอบออก ตอบเป็น JSON ภาษาไทยเท่านั้น: {"trapAnalysis":"อธิบายจุดหลอก/วิธีจำสั้นๆ 1-2 ประโยค","microQuestion":"คำถามทวนย่อย 1 ข้อเพื่อกันพลาดซ้ำ","microAnswer":"คำตอบสั้นกระชับ"}';
+        const prompt = `หัวข้อ: ${topic ? topic.title : 'ชีววิทยา สอวน.'}\nสาเหตุ: ${triggerReason === 'forgot' ? 'ผู้ใช้กดลืมการ์ดใบนี้' : 'ผู้ใช้เพิ่มจุดพลาดใหม่ลง Error Log'}\nคำถาม/จุดพลาด: ${card.question}\nเฉลย: ${card.answer}`;
+        const res = await callAIJson(sys, prompt);
+        if (res && res.trapAnalysis) {
+          card.trapAnalysis = String(res.trapAnalysis);
+          if (res.microQuestion && res.microAnswer && triggerReason === 'error_log') {
+            state.cards.unshift({
+              id: uid('card_trap'),
+              topicId: card.topicId,
+              type: 'recall',
+              question: `[กันพลาด] ${String(res.microQuestion)}`,
+              answer: String(res.microAnswer),
+              trapAnalysis: 'ข้อทวนย่อยสร้างอัตโนมัติจาก Error Analyzer',
+              level: 'fuzzy',
+              nextReviewDate: addDays(getLocalDateStr(), 1),
+              reviewCount: 0,
+              createdAt: new Date().toISOString()
+            });
+          }
+          saveKey(STORAGE_KEYS.cards, state.cards);
+          pushAiActivity('Auto Error Analyzer', `วิเคราะห์จุดหลอก สอวน. ให้การ์ด "${card.question.slice(0, 28)}..."`);
+          showToast('AI วิเคราะห์จุดหลอก สอวน. เพิ่มให้ใน Error Log แล้ว!');
+        }
+      } catch (err) {
+        // Silent soft fallback
+      } finally {
+        state.aiBusy.errorAnalyzer = false;
+        render();
+      }
+    }
+
+    async function runAutoBlockerCoach(days = 7, force = false) {
+      const stats = getBlockerStats(days);
+      const localTop = stats.ranked[0]?.[0];
+      const localTips = {
+        'โซเชียล': 'ลองวางมือถือไว้นอกระยะเอื้อมมือ แล้วกดปุ่ม "เริ่มแค่ 2 นาที" ก่อนหยิบจับโทรศัพท์',
+        'เพื่อนหอใน': 'ลองใส่หูฟังเปิดเสียง White Noise ในแท็บจับเวลา จะช่วยส่งสัญญาณเบาๆ ว่ากำลังโฟกัสอยู่',
+        'การบ้านเยอะ': 'วันที่การบ้านแน่น ให้ใช้โหมด Standard 30 นาที หรือ Survival 10 นาที อย่ารอจนดึกแล้วหมดแรง',
+        'เด็กกิจกรรม': 'หลังกลับจากกิจกรรม ให้ล็อกเวลา Survival 10 นาทีทันทีหลังอาบน้ำ เพื่อรักษา Streak ไม่ให้ขาด',
+        'หมดแรง/ง่วง': 'เปลี่ยนมาทวน Flashcard แค่ 3 ข้อบนเตียงแล้วรีบนอน สมองจะจำชีวะได้ดีขึ้นตอนหลับลึก!',
+        'อื่นๆ': 'ลองจดสั้นๆ ว่าอะไรกวนใจที่สุด แล้วปรับสภาพโต๊ะอ่านหนังสือทีละอย่าง'
+      };
+
+      const localCoach = {
+        updatedAt: new Date().toISOString(),
+        rangeDays: days,
+        insight: localTop
+          ? `ในรอบ ${days} วัน อุปสรรคที่เจอบ่อยสุดคือ "${localTop}" (${stats.ranked[0][1]} ครั้ง) และวอกแวกสะสม ${stats.totalDistractions} ครั้ง`
+          : `ในรอบ ${days} วัน ยังไม่พบอุปสรรคเด่นชัด เยี่ยมมาก! ลองเช็กอินสม่ำเสมอเพื่อให้ระบบช่วยวิเคราะห์จุดอ่อนได้แม่นยำขึ้น`,
+        actionTip: localTop ? localTips[localTop] : 'รักษาจังหวะการเริ่ม 2 นาทีไว้ให้เป็นนิสัยประจำวัน',
+        generatedBy: 'local'
+      };
+
+      if (!force && state.aiState.blockerCoach && state.aiState.blockerCoach.rangeDays === days && state.aiState.blockerCoach.generatedBy === 'ai') {
+        return;
+      }
+      state.aiState.blockerCoach = localCoach;
+      saveKey(STORAGE_KEYS.aiState, state.aiState);
+
+      if (!isAIConfigured() || !state.settings.aiAutoOptions.autoBlockerCoach || stats.ranked.length === 0) {
+        render();
+        return;
+      }
+
+      state.aiBusy.blockerCoach = true;
+      render();
+      try {
+        const recentNotes = state.dailyLogs.slice(0, 7).map(l => `${l.date}: ${l.minutes}น. [${(l.blockerTags || []).join(',')}] ${l.blockerNote || ''}`).join('\n');
+        const sys = 'คุณคือโค้ชดูแลพฤติกรรมการอ่านสำหรับนักเรียนหอใน น้ำเสียงอบอุ่น ไม่ตำหนิ ตอบเป็น JSON ภาษาไทยเท่านั้น: {"insight":"สรุปแพตเทิร์นสิ่งรบกวน 1-2 ประโยค","actionTip":"คำแนะนำเล็กๆ ที่ทำได้จริงในหอใน 1-2 ประโยค"}';
+        const prompt = `สถิติรอบ ${days} วัน: ${stats.ranked.map(([k, v]) => `${k}=${v}`).join(', ')} | วอกแวกทั้งหมด ${stats.totalDistractions} ครั้ง\nบันทึกล่าสุด:\n${recentNotes}`;
+        const res = await callAIJson(sys, prompt);
+        if (res && res.insight) {
+          state.aiState.blockerCoach = {
+            updatedAt: new Date().toISOString(),
+            rangeDays: days,
+            insight: String(res.insight),
+            actionTip: String(res.actionTip || localCoach.actionTip),
+            generatedBy: 'ai'
+          };
+          pushAiActivity('Dorm Blocker Coach', `อัปเดตคำแนะนำรับมือสิ่งรบกวนรอบ ${days} วัน`);
+          saveKey(STORAGE_KEYS.aiState, state.aiState);
+        }
+      } catch (err) {
+        // Keep localCoach silently
+      } finally {
+        state.aiBusy.blockerCoach = false;
+        render();
+      }
+    }
+
+    /* ============================================================
+       6. FOCUS TIMER & WEB AUDIO WHITE NOISE
+       ============================================================ */
+    function toggleWhiteNoise() {
+      const t = state.timer;
+      if (t.noiseOn) {
+        stopWhiteNoise();
+        render();
+        return;
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const bufferSize = 2 * ctx.sampleRate;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = buffer.getChannelData(0);
+        // Gentle warm brown/pink noise (calmer than harsh white noise for dorms)
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.03 * white)) / 1.03;
+          lastOut = output[i];
+          output[i] *= 1.8;
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.14;
+        source.connect(gain);
+        gain.connect(ctx.destination);
+        source.start();
+
+        t.audioCtx = ctx;
+        t.noiseNode = source;
+        t.noiseOn = true;
+        showToast('เปิดเสียงฝนเบาๆ (Calm Noise) กันเสียงหอในแล้ว');
+      } catch (e) {
+        showToast('เบราว์เซอร์ไม่รองรับเสียงพื้นหลัง', 'amber');
+      }
+      render();
+    }
+
+    function stopWhiteNoise() {
+      const t = state.timer;
+      try {
+        if (t.noiseNode) t.noiseNode.stop();
+        if (t.audioCtx) t.audioCtx.close();
+      } catch (e) {}
+      t.noiseNode = null;
+      t.audioCtx = null;
+      t.noiseOn = false;
+    }
+
+    function setTimerPreset(minutes, mode = 'custom') {
+      pauseTimer();
+      state.timer.mode = mode;
+      state.timer.durationSec = minutes * 60;
+      state.timer.remainingSec = minutes * 60;
+      render();
+    }
+
+    function startTwoMinuteIgnition() {
+      pauseTimer();
+      state.timer.mode = 'ignition';
+      state.timer.durationSec = 120;
+      state.timer.remainingSec = 120;
+      startTimer();
+      showToast('เริ่มกฎ 2 นาทีแล้ว! แค่เปิดหนังสืออ่านช้าๆ ก็พอ');
+    }
+
+    function startTimer() {
+      if (state.timer.running) return;
+      if (state.timer.remainingSec <= 0) {
+        state.timer.remainingSec = state.timer.durationSec;
+      }
+      state.timer.running = true;
+      state.timer.intervalId = setInterval(() => {
+        if (state.timer.remainingSec > 0) {
+          state.timer.remainingSec--;
+          state.timer.elapsedSec++;
+          updateTimerDomInPlace();
+        } else {
+          onTimerFinished();
+        }
+      }, 1000);
+      render();
+    }
+
+    function pauseTimer() {
+      state.timer.running = false;
+      if (state.timer.intervalId) {
+        clearInterval(state.timer.intervalId);
+        state.timer.intervalId = null;
+      }
+      render();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timer.remainingSec = state.timer.durationSec;
+      state.timer.elapsedSec = 0;
+      state.timer.distractionSocial = 0;
+      state.timer.distractionDorm = 0;
+      render();
+    }
+
+    function updateTimerDomInPlace() {
+      const digits = document.getElementById('timer-digits');
+      const ring = document.getElementById('timer-ring-progress');
+      const elapsedEl = document.getElementById('timer-elapsed-mins');
+      if (!digits || !ring) return;
+      const mins = Math.floor(state.timer.remainingSec / 60);
+      const secs = state.timer.remainingSec % 60;
+      digits.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (elapsedEl) {
+        elapsedEl.textContent = `สะสมรอบนี้ ${Math.floor(state.timer.elapsedSec / 60)} นาที`;
+      }
+      const pct = state.timer.durationSec > 0 ? (state.timer.durationSec - state.timer.remainingSec) / state.timer.durationSec : 0;
+      const circ = 2 * Math.PI * 98;
+      ring.style.strokeDashoffset = String(circ * (1 - pct));
+    }
+
+    function onTimerFinished() {
+      pauseTimer();
+      if (state.timer.mode === 'ignition') {
+        openModal(`
+          <div class="stack" style="text-align:center;">
+            <div style="font-size:36px;">🌱</div>
+            <h3 style="margin:0;font-size:20px;">เริ่มได้แล้ว! ก้าวแรกยากสุดผ่านไปแล้ว</h3>
+            <p class="page-sub" style="margin:0;">สมองเริ่มอุ่นเครื่องแล้ว จะไปต่ออีกกี่นาทีดี หรือพักแค่นี้ก็เก่งมากแล้วนะ</p>
+            <div class="grid-3" style="margin-top:6px;">
+              <button class="btn btn-primary" data-ignition-next="25">ไปต่อ 25 นาที</button>
+              <button class="btn btn-soft" data-ignition-next="45">ไปต่อ 45 นาที</button>
+              <button class="btn btn-outline" data-ignition-next="stop">พักและบันทึกเลย</button>
+            </div>
+          </div>
+        `);
+        document.querySelectorAll('[data-ignition-next]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-ignition-next');
+            closeModal();
+            if (val === 'stop') {
+              finishAndLogTimer();
+            } else {
+              setTimerPreset(Number(val), 'custom');
+              startTimer();
+            }
+          });
+        });
+      } else {
+        showToast('ครบเวลาโฟกัสแล้ว! เก่งมาก ไปบันทึกเช็กอินกันเลย');
+        finishAndLogTimer();
+      }
+    }
+
+    function finishAndLogTimer() {
+      pauseTimer();
+      stopWhiteNoise();
+      const mins = Math.max(1, Math.round(state.timer.elapsedSec / 60) || Math.round((state.timer.durationSec - state.timer.remainingSec) / 60) || 2);
+      const totalDist = state.timer.distractionSocial + state.timer.distractionDorm;
+      const tags = [];
+      if (state.timer.distractionSocial > 0) tags.push('โซเชียล');
+      if (state.timer.distractionDorm > 0) tags.push('เพื่อนหอใน');
+
+      state.checkinDraft = {
+        ...state.checkinDraft,
+        date: getLocalDateStr(),
+        minutes: mins,
+        energyMode: mins >= 55 ? 'peak' : mins >= 20 ? 'standard' : 'survival',
+        blockerTags: Array.from(new Set([...(state.checkinDraft.blockerTags || []), ...tags])),
+        distractionCount: totalDist
+      };
+
+      state.timer.elapsedSec = 0;
+      state.timer.distractionSocial = 0;
+      state.timer.distractionDorm = 0;
+      state.timer.remainingSec = state.timer.durationSec;
+
+      state.activeTab = 'checkin';
+      showToast(`ดึงเวลา ${mins} นาที${totalDist > 0 ? ` และจังหวะวอกแวก ${totalDist} ครั้ง` : ''} เข้าหน้าเช็กอินแล้ว`);
+      render();
+    }
+
+    /* ============================================================
+       7. NAVIGATION & SHARED RENDERING
+       ============================================================ */
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'หน้าแรก', short: 'หน้าแรก', icon: 'home' },
+      { id: 'timer', label: 'จับเวลาโฟกัส', short: 'โฟกัส', icon: 'timer' },
+      { id: 'checkin', label: 'เช็กอินรายวัน', short: 'เช็กอิน', icon: 'checkin' },
+      { id: 'roadmap', label: 'แผนการเรียน', short: 'แผนเรียน', icon: 'map' },
+      { id: 'cards', label: 'ทวนความจำ', short: 'ทวนจำ', icon: 'cards' },
+      { id: 'history', label: 'ประวัติ & ตั้งค่า', short: 'ตั้งค่า', icon: 'settings' }
+    ];
+
+    function renderNavigation() {
+      const dueCount = getDueCards().length;
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${state.activeTab === item.id ? 'active' : ''}" data-nav="${item.id}">
+          ${ICONS[item.icon]}
+          <span>${item.label}</span>
+          ${item.id === 'cards' && dueCount > 0 ? `<span class="nav-badge">${dueCount}</span>` : ''}
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => `
+        <button class="bottom-nav-item ${state.activeTab === item.id ? 'active' : ''}" data-nav="${item.id}">
+          ${ICONS[item.icon]}
+          <span>${item.short}</span>
+          ${item.id === 'cards' && dueCount > 0 ? `<span class="bottom-dot" aria-label="มีการ์ดรอทวน"></span>` : ''}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          state.activeTab = target;
+          if (target === 'checkin') {
+            runAutoBlockerCoach(state.blockerRangeDays, false);
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Theme buttons & AI indicator
+      const isDark = state.settings.theme === 'dark';
+      const desktopThemeBtn = document.getElementById('desktop-theme-btn');
+      const mobileThemeBtn = document.getElementById('mobile-theme-btn');
+      desktopThemeBtn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon}<span>${isDark ? 'โหมดกลางวัน (Light)' : 'โหมดอ่านในหอ (Dark)'}</span>`;
+      mobileThemeBtn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+
+      const aiStatusEl = document.getElementById('sidebar-ai-status');
+      aiStatusEl.innerHTML = isAIConfigured()
+        ? `<span style="color:var(--primary);font-weight:600;">● AI Auto พร้อมทำงาน</span> (${escapeHtml(state.settings.aiProvider === 'gemini' ? 'Gemini' : 'OpenAI-API')})`
+        : `<span>○ โหมดออฟไลน์ในเครื่อง</span> (ใส่ API Key ได้ที่ตั้งค่า)`;
+    }
+
+    function getBuddyGreeting(streakInfo, todayMins) {
+      const name = state.settings.buddyName || 'น้องใบไม้';
+      if (todayMins >= 60) return `${name}: โห วันนี้อ่านไปตั้ง ${formatHoursMin(todayMins)} เก่งมาก! พักดื่มน้ำบ้างนะ`;
+      if (todayMins > 0) return `${name}: เยี่ยมเลย วันนี้ไม่เป็นศูนย์แล้ว! รักษาไฟไว้แบบนี้นะ`;
+      if (streakInfo.streak > 0) return `${name}: สะสมมา ${streakInfo.streak} วันติดแล้ว วันนี้เริ่มแค่ 2 นาทีกันไหม?`;
+      return `${name}: เหนื่อยจากโรงเรียนไหม? วันนี้เลือกโหมดพลังที่ไหว แล้วค่อยๆ เริ่มไปด้วยกันนะ`;
+    }
+
+    /* ============================================================
+       8. VIEW 1: DASHBOARD (หน้าแรก)
+       ============================================================ */
+    function renderDashboard() {
+      const today = getLocalDateStr();
+      const daysLeft = Math.max(0, daysBetween(today, state.settings.examDate));
+      const weekStats = getWeeklyStats();
+      const streakInfo = getStreakInfo();
+      const dueCards = getDueCards();
+      const todayMins = getMinutesByDateMap()[today] || 0;
+
+      const targetH = Math.max(1, Number(state.settings.weeklyTargetHours) || 18);
+      const stretchH = Math.max(targetH + 1, Number(state.settings.weeklyStretchHours) || 45);
+      const targetPct = Math.round((weekStats.totalHours / targetH) * 100);
+      const barPct = Math.min(100, (weekStats.totalHours / stretchH) * 100);
+      const targetMarkerPct = Math.min(96, (targetH / stretchH) * 100);
+
+      const mission = (state.aiState.dailyMission && state.aiState.dailyMission.date === today && state.aiState.dailyMission.energyMode === state.selectedEnergy)
+        ? state.aiState.dailyMission
+        : buildLocalDailyMission(state.selectedEnergy);
+
+      const tomorrowPlanForToday = state.aiState.tomorrowPlan && state.aiState.tomorrowPlan.forDate === today
+        ? state.aiState.tomorrowPlan
+        : null;
+
+      const encouragement = daysLeft > 180
+        ? 'ยังมีเวลาปูพื้นฐานให้แน่นทีละบท ความสม่ำเสมอวันละนิดชนะการโหมอ่านตอนใกล้สอบเสมอ'
+        : daysLeft > 60
+          ? 'เข้าช่วงเก็บเนื้อหาและฝึกวิเคราะห์โจทย์ ค่อยๆ ปิดจุดอ่อนทีละเรื่องนะ'
+          : 'โค้งสุดท้ายแล้ว! โฟกัสทวน Error Log และรักษาสุขภาพการนอนให้ดีที่สุด';
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">สวัสดีวันใหม่ 🌱</h1>
+              <p class="page-sub">${formatThaiShortDate(today)} · ค่อยๆ เก็บชีวะไปทีละก้าว ไม่ต้องกดดันตัวเองนะ</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="dash-quick-2min">
+              ${ICONS.play} เริ่มแค่ 2 นาที
+            </button>
+          </div>
+
+          ${state.settings.buddyEnabled ? `
+            <div class="buddy-strip">
+              <div class="buddy-stage" aria-hidden="true">
+                <div class="buddy-walker">
+                  <span class="buddy-bob">${BUDDY_SVGS[state.settings.buddyStyle] || BUDDY_SVGS.sprout}</span>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13.5px;font-weight:500;color:var(--text);">${escapeHtml(getBuddyGreeting(streakInfo, todayMins))}</div>
+                <div class="hint" style="margin-top:2px;">เปลี่ยนชื่อเป็นชื่อเพื่อนหรือปรับตัวละครได้ที่หน้า ตั้งค่า</div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Top Row: Countdown + Streak -->
+          <div class="grid-2">
+            <div class="card-soft">
+              <div class="row-between" style="margin-bottom:8px;">
+                <span class="pill pill-green">สอวน.ชีววิทยา รอบคัดเลือก</span>
+                <span class="hint">สอบ ${formatThaiShortDate(state.settings.examDate)}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span style="font-size:40px;font-weight:700;color:var(--primary);line-height:1;font-variant-numeric:tabular-nums;">${daysLeft}</span>
+                <span style="font-size:16px;font-weight:600;color:var(--text);">วันที่เหลืออยู่</span>
+              </div>
+              <p class="hint" style="margin:8px 0 0;line-height:1.5;">${encouragement}</p>
+            </div>
+
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;">
+                <span class="pill ${streakInfo.hasToday ? 'pill-green' : 'pill-amber'}">${ICONS.flame} Anti-Zero Streak</span>
+                <span class="hint">${streakInfo.hasToday ? 'วันนี้เช็กอินแล้ว ✓' : 'รอเช็กอินวันนี้'}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span style="font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;">${streakInfo.streak}</span>
+                <span style="font-size:16px;font-weight:600;color:var(--text-muted);">วันต่อเนื่อง</span>
+              </div>
+              <p class="hint" style="margin:8px 0 0;">แม้แต่วันที่เหนื่อยจนทำได้แค่ Survival Mode 5–15 นาที ก็นับต่อเนื่องให้ทันที</p>
+            </div>
+          </div>
+
+          <!-- Weekly Progress Bar -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <div>
+                <div style="font-weight:600;font-size:15px;">ความคืบหน้าสัปดาห์นี้</div>
+                <div class="hint">อ่านไปแล้ว <strong>${weekStats.totalHours.toFixed(1)} ชม.</strong> จากเป้าหลัก ${targetH} ชม. (Stretch Goal ${stretchH} ชม.)</div>
+              </div>
+              <span class="pill ${targetPct >= 100 ? 'pill-green' : 'pill-info'}" style="font-size:13px;">${targetPct}% ของเป้าหลัก</span>
+            </div>
+            <div class="progress-track" style="margin:12px 0 8px;">
+              <div class="progress-fill" style="width:${barPct}%;"></div>
+              <div class="progress-marker" style="left:${targetMarkerPct}%;" title="เป้าหลัก ${targetH} ชม."></div>
+            </div>
+            <div class="row-between hint">
+              <span>0 ชม.</span>
+              <span style="color:var(--amber);font-weight:600;">▲ เป้าหลัก ${targetH} ชม.</span>
+              <span>Stretch ${stretchH} ชม.</span>
+            </div>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="stats-row">
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="hint">เวลาอ่านวันนี้</div>
+              <div style="font-size:20px;font-weight:700;margin-top:4px;color:var(--primary);">${formatHoursMin(todayMins)}</div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="hint">วันที่อ่านสัปดาห์นี้</div>
+              <div style="font-size:20px;font-weight:700;margin-top:4px;">${weekStats.activeDays}/7 วัน</div>
+            </div>
+            <button class="card" id="dash-due-cards-btn" style="padding:14px;text-align:center;cursor:pointer;">
+              <div class="hint">การ์ดรอทวนวันนี้</div>
+              <div style="font-size:20px;font-weight:700;margin-top:4px;color:${dueCards.length > 0 ? 'var(--amber)' : 'var(--primary)'};">${dueCards.length} ใบ</div>
+            </button>
+          </div>
+
+          ${tomorrowPlanForToday ? `
+            <div class="card-amber">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;">${ICONS.sparkles} แผนวันนี้ที่วางต่อไว้จากเมื่อวาน</span>
+                <span class="hint">เชื่อมจาก ${formatThaiShortDate(tomorrowPlanForToday.sourceDate)}</span>
+              </div>
+              <ul style="margin:6px 0 0;padding-left:20px;font-size:14px;">
+                ${(tomorrowPlanForToday.planSteps || []).map(s => `<li style="margin-bottom:4px;">${escapeHtml(s)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <!-- 3-Tier Energy Mode Selector -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <div>
+                <h2 class="section-title" style="margin:0;">วันนี้พลังเหลือแค่ไหน? (เลือกได้ตามจริง)</h2>
+                <div class="hint">เลือกแล้วระบบจะจัดภารกิจที่พอดีกับแรงวันนี้ให้ทันที</div>
+              </div>
+              ${state.aiBusy.mission ? `<span class="pill pill-green"><span class="spinner"></span> AI กำลังจัดแผน...</span>` : ''}
+            </div>
+
+            <div class="grid-3">
+              ${['peak', 'standard', 'survival'].map(key => {
+                const m = ENERGY_MODES[key];
+                const isSel = state.selectedEnergy === key;
+                const selCls = isSel ? (key === 'survival' ? 'selected-survival' : 'selected') : '';
+                return `
+                  <button class="energy-card ${selCls}" data-energy="${key}">
+                    <div class="row-between" style="width:100%;">
+                      <strong style="font-size:15px;">${m.label}</strong>
+                      <span class="pill ${m.colorClass}">${m.durationText}</span>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-muted);">${m.thLabel}</div>
+                    <div class="hint">${m.desc}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Smart Daily Mission Box -->
+            <div style="margin-top:16px;padding:16px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
+              <div class="row-between" style="margin-bottom:8px;">
+                <div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;">
+                  ${ICONS.sparkles}
+                  <span>${escapeHtml(mission.title)}</span>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <span class="pill ${mission.generatedBy === 'ai' ? 'pill-green' : ''}">${mission.generatedBy === 'ai' ? 'AI จัดให้' : 'Auto ในเครื่อง'}</span>
+                  ${isAIConfigured() ? `<button class="btn btn-ghost btn-sm" id="dash-refresh-mission" title="ให้ AI จัดใหม่">${ICONS.rotate}</button>` : ''}
+                </div>
+              </div>
+              <ol style="margin:6px 0 10px;padding-left:20px;font-size:14px;">
+                ${(mission.steps || []).map(s => `<li style="margin-bottom:5px;">${escapeHtml(s)}</li>`).join('')}
+              </ol>
+              <div class="hint" style="margin-bottom:12px;">💚 ${escapeHtml(mission.encouragement)}</div>
+              <div class="row">
+                ${state.selectedEnergy === 'survival' ? `
+                  <button class="btn btn-amber" id="dash-start-survival-quiz">${ICONS.cards} เริ่มทันที: ทวนการ์ด 3 ข้อ</button>
+                  <button class="btn btn-outline" id="dash-start-survival-log">${ICONS.checkin} บันทึก Survival 10 นาที</button>
+                ` : `
+                  <button class="btn btn-primary" id="dash-start-mission-timer">${ICONS.timer} เริ่มจับเวลา ${ENERGY_MODES[state.selectedEnergy].defaultMinutes} นาที</button>
+                  <button class="btn btn-outline" id="dash-start-ignition-btn">${ICONS.play} ลองเริ่มแค่ 2 นาทีก่อน</button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          ${todayMins === 0 ? `
+            <div class="empty-state">
+              <div style="font-weight:600;color:var(--text);margin-bottom:4px;">วันนี้ยังไม่มีบันทึกการอ่านเลย ไม่เป็นไรนะ!</div>
+              <div class="hint" style="margin-bottom:12px;">ลองกดเริ่มแค่ 2 นาที หรือทวน Flashcard สักใบเพื่อเก็บวันไม่เป็นศูนย์</div>
+              <div class="row" style="justify-content:center;">
+                <button class="btn btn-soft btn-sm" id="empty-go-timer">เริ่มแค่ 2 นาที</button>
+                <button class="btn btn-outline btn-sm" id="empty-go-checkin">เช็กอินสั้นๆ</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function bindDashboardEvents() {
+      document.getElementById('dash-quick-2min')?.addEventListener('click', () => {
+        state.activeTab = 'timer';
+        startTwoMinuteIgnition();
+      });
+      document.getElementById('dash-due-cards-btn')?.addEventListener('click', () => {
+        state.activeTab = 'cards';
+        render();
+      });
+      document.querySelectorAll('[data-energy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedEnergy = btn.getAttribute('data-energy');
+          runAutoDailyMission(state.selectedEnergy, false);
+        });
+      });
+      document.getElementById('dash-refresh-mission')?.addEventListener('click', () => {
+        runAutoDailyMission(state.selectedEnergy, true);
+      });
+      document.getElementById('dash-start-mission-timer')?.addEventListener('click', () => {
+        state.activeTab = 'timer';
+        setTimerPreset(ENERGY_MODES[state.selectedEnergy].defaultMinutes, 'custom');
+        startTimer();
+      });
+      document.getElementById('dash-start-ignition-btn')?.addEventListener('click', () => {
+        state.activeTab = 'timer';
+        startTwoMinuteIgnition();
+      });
+      document.getElementById('dash-start-survival-quiz')?.addEventListener('click', () => {
+        state.activeTab = 'cards';
+        startDailyQuiz(3);
+      });
+      document.getElementById('dash-start-survival-log')?.addEventListener('click', () => {
+        state.checkinDraft.minutes = 10;
+        state.checkinDraft.energyMode = 'survival';
+        state.activeTab = 'checkin';
+        render();
+      });
+      document.getElementById('empty-go-timer')?.addEventListener('click', () => {
+        state.activeTab = 'timer';
+        startTwoMinuteIgnition();
+      });
+      document.getElementById('empty-go-checkin')?.addEventListener('click', () => {
+        state.activeTab = 'checkin';
+        render();
+      });
+    }
+
+    /* ============================================================
+       9. VIEW 2: FOCUS & IGNITION TIMER (จับเวลาโฟกัส)
+       ============================================================ */
+    function renderTimer() {
+      const t = state.timer;
+      const mins = Math.floor(t.remainingSec / 60);
+      const secs = t.remainingSec % 60;
+      const pct = t.durationSec > 0 ? (t.durationSec - t.remainingSec) / t.durationSec : 0;
+      const circ = 2 * Math.PI * 98;
+      const offset = circ * (1 - pct);
+      const tip = FOCUS_TIPS[state.focusTipIdx % FOCUS_TIPS.length];
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">จับเวลาโฟกัส ⏱️</h1>
+              <p class="page-sub">ลดแรงต้านตอนเริ่มด้วยกฎ 2 นาที พร้อมตัวนับสิ่งรบกวนในหอใน</p>
+            </div>
+            <button class="btn ${t.noiseOn ? 'btn-primary' : 'btn-outline'} btn-sm" id="timer-noise-btn">
+              ${ICONS.volume} ${t.noiseOn ? 'ปิดเสียงฝนหอใน' : 'เปิดเสียงกันเสียงคุย'}
+            </button>
+          </div>
+
+          <!-- Dorm Focus Tip Banner -->
+          <div class="card-soft" style="padding:13px 16px;">
+            <div class="row-between">
+              <div style="font-size:13.5px;"><strong>ทริคอ่านในหอ:</strong> ${escapeHtml(tip)}</div>
+              <button class="btn btn-ghost btn-sm" id="next-tip-btn">เปลี่ยนทริค</button>
+            </div>
+          </div>
+
+          <!-- Two-Minute Ignition CTA -->
+          <div class="card-amber">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:700;font-size:15px;">ขี้เกียจเริ่มใช่ไหม? ใช้กฎ 2 นาที (Two-Minute Ignition)</div>
+                <div class="hint" style="margin-top:2px;">แค่นั่งเปิดหนังสือ 2 นาที จบแล้วค่อยตัดสินใจว่าจะไปต่อหรือพัก</div>
+              </div>
+              <button class="btn btn-amber" id="btn-ignition-2min">${ICONS.play} เริ่มแค่ 2 นาที</button>
+            </div>
+          </div>
+
+          <!-- Main Timer Card -->
+          <div class="card" style="text-align:center;">
+            <div class="row" style="justify-content:center;margin-bottom:14px;">
+              ${[15, 25, 45, 60, 90].map(m => `
+                <button class="chip-btn ${t.mode === 'custom' && t.durationSec === m * 60 ? 'selected' : ''}" data-preset="${m}">${m} นาที</button>
+              `).join('')}
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg width="224" height="224" viewBox="0 0 224 224">
+                <circle cx="112" cy="112" r="98" fill="none" stroke="var(--bg-soft)" stroke-width="11" />
+                <circle id="timer-ring-progress" cx="112" cy="112" r="98" fill="none"
+                  stroke="${t.mode === 'ignition' ? 'var(--amber)' : 'var(--primary)'}"
+                  stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+                  style="transition: stroke-dashoffset 0.35s linear;" />
+              </svg>
+              <div class="timer-display">
+                <div class="pill ${t.mode === 'ignition' ? 'pill-amber' : 'pill-green'}" style="margin-bottom:6px;">
+                  ${t.mode === 'ignition' ? 'กฎ 2 นาที' : 'โหมดโฟกัส'}
+                </div>
+                <div class="timer-digits" id="timer-digits">${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}</div>
+                <div class="hint" id="timer-elapsed-mins" style="margin-top:4px;">สะสมรอบนี้ ${Math.floor(t.elapsedSec / 60)} นาที</div>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content:center;margin-top:8px;">
+              ${t.running
+                ? `<button class="btn btn-outline" id="btn-timer-pause" style="min-width:130px;">${ICONS.pause} พักชั่วคราว</button>`
+                : `<button class="btn btn-primary" id="btn-timer-start" style="min-width:130px;">${ICONS.play} ${t.elapsedSec > 0 ? 'จับเวลาต่อ' : 'เริ่มโฟกัส'}</button>`
+              }
+              <button class="btn btn-outline" id="btn-timer-reset">${ICONS.rotate} รีเซ็ต</button>
+              <button class="btn btn-soft" id="btn-timer-finish">${ICONS.check} จบและบันทึก</button>
+            </div>
+          </div>
+
+          <!-- Dorm & Social Distraction Counter -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <div>
+                <h2 class="section-title" style="margin:0;">ตัวนับจังหวะวอกแวกในหอ (กดแบบไม่ตัดสินตัวเอง)</h2>
+                <div class="hint">กดนับทุกครั้งที่เผลออยากจับมือถือหรือโดนชวนคุย เพื่อเอาไปวิเคราะห์ตอนเช็กอิน</div>
+              </div>
+              <span class="pill pill-amber">รวม ${t.distractionSocial + t.distractionDorm} ครั้ง</span>
+            </div>
+            <div class="grid-2">
+              <button class="btn btn-outline" id="btn-dist-social" style="justify-content:space-between;padding:14px 16px;">
+                <span>📱 +1 อยากหยิบมือถือ / โซเชียล</span>
+                <span class="pill pill-amber">${t.distractionSocial}</span>
+              </button>
+              <button class="btn btn-outline" id="btn-dist-dorm" style="justify-content:space-between;padding:14px 16px;">
+                <span>🗣️ +1 เพื่อนหอในชวนคุย / โดนขัดจังหวะ</span>
+                <span class="pill pill-amber">${t.distractionDorm}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTimerEvents() {
+      document.getElementById('timer-noise-btn')?.addEventListener('click', toggleWhiteNoise);
+      document.getElementById('next-tip-btn')?.addEventListener('click', () => {
+        state.focusTipIdx = (state.focusTipIdx + 1) % FOCUS_TIPS.length;
+        render();
+      });
+      document.getElementById('btn-ignition-2min')?.addEventListener('click', startTwoMinuteIgnition);
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => setTimerPreset(Number(btn.getAttribute('data-preset')), 'custom'));
+      });
+      document.getElementById('btn-timer-start')?.addEventListener('click', startTimer);
+      document.getElementById('btn-timer-pause')?.addEventListener('click', pauseTimer);
+      document.getElementById('btn-timer-reset')?.addEventListener('click', resetTimer);
+      document.getElementById('btn-timer-finish')?.addEventListener('click', finishAndLogTimer);
+      document.getElementById('btn-dist-social')?.addEventListener('click', () => {
+        state.timer.distractionSocial++;
+        showToast('รู้ตัวทันเก่งมาก! วางมือถือแล้วกลับมาอ่านต่อเบาๆ นะ');
+        render();
+      });
+      document.getElementById('btn-dist-dorm')?.addEventListener('click', () => {
+        state.timer.distractionDorm++;
+        showToast('จดไว้แล้ว โดนขัดจังหวะในหอเป็นเรื่องปกติ กลับมาโฟกัสต่อได้นะ');
+        render();
+      });
+    }
+
+    /* ============================================================
+       10. VIEW 3: DAILY CHECK-IN & BLOCKER ANALYTICS
+       ============================================================ */
+    function renderSevenDayChart() {
+      const today = getLocalDateStr();
+      const map = getMinutesByDateMap();
+      const days = [];
+      const dayNames = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+      for (let i = 6; i >= 0; i--) {
+        const dStr = addDays(today, -i);
+        const [y, m, d] = dStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        days.push({
+          date: dStr,
+          label: dayNames[dt.getDay()],
+          hours: (map[dStr] || 0) / 60
+        });
+      }
+
+      const targetDaily = (Number(state.settings.weeklyTargetHours) || 18) / 7;
+      const maxVal = Math.max(targetDaily * 1.3, ...days.map(d => d.hours), 3);
+      const w = 520, h = 190, padL = 34, padR = 12, padT = 22, padB = 30;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const targetY = padT + plotH * (1 - targetDaily / maxVal);
+      const colW = plotW / 7;
+
+      const bars = days.map((d, idx) => {
+        const barH = Math.max(d.hours > 0 ? 4 : 0, (d.hours / maxVal) * plotH);
+        const x = padL + idx * colW + colW * 0.22;
+        const bw = colW * 0.56;
+        const y = padT + plotH - barH;
+        const isToday = d.date === today;
+        const fill = d.hours >= targetDaily ? 'var(--primary)' : d.hours > 0 ? 'var(--heat-2)' : 'var(--bg-soft)';
+        return `
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${fill}" />
+          ${d.hours > 0 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(13, y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${d.hours.toFixed(1)}</text>` : ''}
+          <text x="${(x + bw / 2).toFixed(1)}" y="${h - 9}" text-anchor="middle" font-size="12" font-weight="${isToday ? '700' : '500'}" fill="${isToday ? 'var(--primary)' : 'var(--text-muted)'}">${d.label}</text>
+        `;
+      }).join('');
+
+      return `
+        <div style="width:100%;overflow-x:auto;">
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:300px;height:auto;display:block;">
+            <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1" />
+            <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${w - padR}" y2="${targetY.toFixed(1)}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="${w - padR}" y="${(targetY - 5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="600" fill="var(--amber)">เป้าเฉลี่ย ~${targetDaily.toFixed(1)} ชม./วัน</text>
+            <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="11" fill="var(--text-soft)">${maxVal.toFixed(0)}ชม</text>
+            <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" font-size="11" fill="var(--text-soft)">0</text>
+            ${bars}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderCheckin() {
+      const d = state.checkinDraft;
+      const q = (d.topicSearch || '').trim().toLowerCase();
+      const filteredTopics = q
+        ? state.topics.filter(t => t.title.toLowerCase().includes(q) || (t.enTitle || '').toLowerCase().includes(q) || t.unit.toLowerCase().includes(q)).slice(0, 12)
+        : state.topics.filter(t => t.status === 'learning' || t.status === 'review' || (d.topicIds || []).includes(t.id)).concat(state.topics.slice(0, 8))
+            .filter((t, idx, arr) => arr.findIndex(x => x.id === t.id) === idx).slice(0, 10);
+
+      const blockerStats = getBlockerStats(state.blockerRangeDays);
+      const maxBlocker = blockerStats.ranked[0]?.[1] || 1;
+      const lastLog = state.lastSavedLogId ? state.dailyLogs.find(l => l.id === state.lastSavedLogId) : null;
+      const coach = state.aiState.blockerCoach;
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">เช็กอินรายวัน & วิเคราะห์อุปสรรค ✍️</h1>
+              <p class="page-sub">ใช้เวลาบันทึกไม่เกิน 1 นาที แล้วปล่อยให้ระบบเชื่อมลง Obsidian และวางแผนพรุ่งนี้ให้</p>
+            </div>
+          </div>
+
+          ${lastLog ? `
+            <div class="card-soft">
+              <div class="row-between" style="margin-bottom:8px;">
+                <div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;">
+                  ${ICONS.sparkles} บันทึกเช็กอินวันที่ ${formatThaiShortDate(lastLog.date)} เรียบร้อยแล้ว!
+                </div>
+                ${state.aiBusy.checkin ? `<span class="pill pill-green"><span class="spinner"></span> AI กำลังสร้างแผนพรุ่งนี้ & การ์ดทวน...</span>` : ''}
+              </div>
+              <div style="font-size:14px;margin-bottom:10px;">
+                <strong>แผนสำหรับพรุ่งนี้:</strong>
+                <div class="mono-pre" style="margin-top:6px;font-family:inherit;font-size:13.5px;">${escapeHtml(lastLog.tomorrowPlan || '')}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary btn-sm" id="post-start-quiz">${ICONS.cards} ทวน Flashcard 1–3 ข้อเลย</button>
+                <button class="btn btn-soft btn-sm" id="post-open-obsidian">${ICONS.link} ส่งเข้า Obsidian</button>
+                <button class="btn btn-outline btn-sm" id="post-copy-md">${ICONS.copy} คัดลอก Markdown</button>
+                <button class="btn btn-outline btn-sm" id="post-dl-md">${ICONS.download} ดาวน์โหลด .md</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Daily Check-in Form -->
+          <form class="card stack" id="checkin-form">
+            <div class="grid-2">
+              <div class="field">
+                <label class="label" for="ci-date">วันที่</label>
+                <input class="input" type="date" id="ci-date" value="${escapeHtml(d.date)}" required />
+              </div>
+              <div class="field">
+                <label class="label" for="ci-minutes">เวลาอ่าน (นาที)</label>
+                <div class="row" style="gap:6px;flex-wrap:nowrap;">
+                  <input class="input" type="number" id="ci-minutes" min="0" max="960" value="${Number(d.minutes) || 0}" required />
+                  <button type="button" class="btn btn-outline btn-sm" data-add-min="10">+10</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-add-min="30">+30</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-add-min="60">+60</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label">โหมดพลังงานวันนี้</label>
+              <div class="row">
+                ${['peak', 'standard', 'survival'].map(k => `
+                  <button type="button" class="chip-btn ${d.energyMode === k ? (k === 'survival' ? 'selected-amber' : 'selected') : ''}" data-ci-energy="${k}">
+                    ${ENERGY_MODES[k].label} (${ENERGY_MODES[k].thLabel})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="ci-summary">1. วันนี้อ่านอะไรไปบ้าง?</label>
+              <textarea class="textarea" id="ci-summary" placeholder="เช่น อ่านเรื่องเอนไซม์และกราฟจลนพลศาสตร์ จบถึงตัวควบคุมแบบแข่งขัน ลองทำโจทย์ไป 4 ข้อ...">${escapeHtml(d.studiedSummary)}</textarea>
+            </div>
+
+            <div class="field">
+              <label class="label" for="ci-topic-search">เชื่อมโยงบทเรียนจาก Roadmap (เพื่ออัปเดตสถานะและสร้าง [[Wikilinks]] ลง Obsidian)</label>
+              <input class="input" type="text" id="ci-topic-search" placeholder="ค้นหาชื่อบทเรียน เช่น เอนไซม์, photosynthesis, ไต..." value="${escapeHtml(d.topicSearch)}" />
+              <div class="row" style="margin-top:6px;">
+                ${filteredTopics.map(t => {
+                  const sel = (d.topicIds || []).includes(t.id);
+                  return `<button type="button" class="chip-btn ${sel ? 'selected' : ''}" data-ci-topic="${t.id}">${sel ? '✓ ' : ''}${escapeHtml(t.title)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label">2. ถ้าวันนี้อ่านได้น้อยหรือไม่ทันเป้า ติดขัดปัญหาอะไร? (เลือกได้หลายข้อ)</label>
+              <div class="row">
+                ${BLOCKER_TAGS.map(tag => {
+                  const sel = (d.blockerTags || []).includes(tag);
+                  return `<button type="button" class="chip-btn ${sel ? 'selected-amber' : ''}" data-ci-blocker="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+                }).join('')}
+              </div>
+              <input class="input" type="text" id="ci-blocker-note" style="margin-top:6px;" placeholder="อธิบายสั้นๆ (ไม่บังคับ) เช่น เพื่อนชวนคุยหลัง 4 ทุ่ม หรือการบ้านเคมีเยอะมาก" value="${escapeHtml(d.blockerNote)}" />
+            </div>
+
+            <div class="row-between" style="padding-top:4px;">
+              <div class="row" style="gap:8px;">
+                <label class="hint" for="ci-dist">วอกแวก/โดนขัดจังหวะ:</label>
+                <input class="input" type="number" id="ci-dist" min="0" max="200" value="${Number(d.distractionCount) || 0}" style="width:76px;padding:6px 10px;" />
+                <span class="hint">ครั้ง</span>
+              </div>
+              <button type="submit" class="btn btn-primary">${ICONS.check} บันทึกเช็กอิน + สร้างแผนพรุ่งนี้</button>
+            </div>
+          </form>
+
+          <!-- 7-Day Study Hours Bar Chart -->
+          <div class="card">
+            <h2 class="section-title">ชั่วโมงอ่านรายวัน (7 วันล่าสุด)</h2>
+            ${renderSevenDayChart()}
+          </div>
+
+          <!-- Blocker Analytics + Auto Dorm Blocker Coach -->
+          <div class="card stack">
+            <div class="row-between">
+              <h2 class="section-title" style="margin:0;">วิเคราะห์อุปสรรคที่ทำให้หลุดโฟกัส</h2>
+              <div class="subtabs">
+                <button class="subtab ${state.blockerRangeDays === 7 ? 'active' : ''}" data-blocker-range="7">7 วัน</button>
+                <button class="subtab ${state.blockerRangeDays === 30 ? 'active' : ''}" data-blocker-range="30">30 วัน</button>
+              </div>
+            </div>
+
+            ${blockerStats.ranked.length === 0 ? `
+              <div class="empty-state" style="padding:18px;">ยังไม่มีบันทึกอุปสรรคในช่วง ${state.blockerRangeDays} วันนี้</div>
+            ` : `
+              <div class="stack" style="gap:10px;">
+                ${blockerStats.ranked.map(([tag, count]) => `
+                  <div>
+                    <div class="row-between" style="font-size:13.5px;margin-bottom:4px;">
+                      <span style="font-weight:600;">${escapeHtml(tag)}</span>
+                      <span class="hint">${count} ครั้ง</span>
+                    </div>
+                    <div class="progress-track" style="height:10px;">
+                      <div class="progress-fill" style="width:${Math.round((count / maxBlocker) * 100)}%;background:var(--amber);"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+
+            ${coach ? `
+              <div class="card-soft" style="padding:14px 16px;">
+                <div class="row-between" style="margin-bottom:4px;">
+                  <strong style="font-size:14px;display:flex;align-items:center;gap:6px;">${ICONS.sparkles} Dorm Blocker Coach</strong>
+                  <div class="row" style="gap:6px;">
+                    ${state.aiBusy.blockerCoach ? `<span class="spinner"></span>` : ''}
+                    <span class="pill ${coach.generatedBy === 'ai' ? 'pill-green' : ''}">${coach.generatedBy === 'ai' ? 'AI วิเคราะห์' : 'สรุปอัตโนมัติ'}</span>
+                    ${isAIConfigured() ? `<button class="btn btn-ghost btn-sm" id="refresh-blocker-coach" title="วิเคราะห์ใหม่">${ICONS.rotate}</button>` : ''}
+                  </div>
+                </div>
+                <div style="font-size:13.5px;margin-bottom:4px;">${escapeHtml(coach.insight)}</div>
+                <div class="hint" style="color:var(--primary);font-weight:500;">💡 ${escapeHtml(coach.actionTip)}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCheckinEvents() {
+      const form = document.getElementById('checkin-form');
+      const syncDraftInputs = () => {
+        state.checkinDraft.date = document.getElementById('ci-date')?.value || getLocalDateStr();
+        state.checkinDraft.minutes = Number(document.getElementById('ci-minutes')?.value || 0);
+        state.checkinDraft.studiedSummary = document.getElementById('ci-summary')?.value || '';
+        state.checkinDraft.blockerNote = document.getElementById('ci-blocker-note')?.value || '';
+        state.checkinDraft.distractionCount = Number(document.getElementById('ci-dist')?.value || 0);
+      };
+      ['ci-date', 'ci-minutes', 'ci-summary', 'ci-blocker-note', 'ci-dist'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', syncDraftInputs);
+      });
+
+      document.querySelectorAll('[data-add-min]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftInputs();
+          state.checkinDraft.minutes = Math.max(0, (Number(state.checkinDraft.minutes) || 0) + Number(btn.getAttribute('data-add-min')));
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-ci-energy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftInputs();
+          state.checkinDraft.energyMode = btn.getAttribute('data-ci-energy');
+          render();
+        });
+      });
+
+      const searchEl = document.getElementById('ci-topic-search');
+      searchEl?.addEventListener('input', (e) => {
+        syncDraftInputs();
+        state.checkinDraft.topicSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById('ci-topic-search');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+
+      document.querySelectorAll('[data-ci-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftInputs();
+          const id = btn.getAttribute('data-ci-topic');
+          const set = new Set(state.checkinDraft.topicIds || []);
+          if (set.has(id)) set.delete(id); else set.add(id);
+          state.checkinDraft.topicIds = Array.from(set);
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-ci-blocker]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftInputs();
+          const tag = btn.getAttribute('data-ci-blocker');
+          const set = new Set(state.checkinDraft.blockerTags || []);
+          if (set.has(tag)) set.delete(tag); else set.add(tag);
+          state.checkinDraft.blockerTags = Array.from(set);
+          render();
+        });
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        syncDraftInputs();
+        const mins = Number(state.checkinDraft.minutes);
+        if (isNaN(mins) || mins < 0) {
+          showToast('เวลาอ่านต้องไม่ติดลบนะ ลองตรวจสอบตัวเลขอีกครั้ง', 'error');
+          return;
+        }
+        if (mins === 0 && !state.checkinDraft.studiedSummary.trim()) {
+          showToast('ใส่เวลาอ่านอย่างน้อย 1 นาที หรือสรุปสั้นๆ ว่าวันนี้ทำอะไรไปบ้างนะ', 'amber');
+          return;
+        }
+        const newLog = {
+          id: uid('log'),
+          date: state.checkinDraft.date || getLocalDateStr(),
+          minutes: Math.round(mins),
+          energyMode: state.checkinDraft.energyMode || 'standard',
+          studiedSummary: state.checkinDraft.studiedSummary.trim(),
+          blockerTags: [...(state.checkinDraft.blockerTags || [])],
+          blockerNote: state.checkinDraft.blockerNote.trim(),
+          topicIds: [...(state.checkinDraft.topicIds || [])],
+          distractionCount: Math.max(0, Math.round(Number(state.checkinDraft.distractionCount) || 0)),
+          createdAt: new Date().toISOString()
+        };
+        state.dailyLogs.unshift(newLog);
+        saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+        state.lastSavedLogId = newLog.id;
+
+        // Reset draft cleanly
+        state.checkinDraft = {
+          date: getLocalDateStr(),
+          minutes: 30,
+          energyMode: 'standard',
+          studiedSummary: '',
+          blockerTags: [],
+          blockerNote: '',
+          topicIds: [],
+          distractionCount: 0,
+          topicSearch: ''
+        };
+
+        showToast('บันทึกเช็กอินแล้ว เก่งมาก! 🌱');
+        runPostCheckinAutomations(newLog);
+        runAutoBlockerCoach(state.blockerRangeDays, false);
+      });
+
+      // Post-save Obsidian & Quiz actions
+      const lastLog = state.lastSavedLogId ? state.dailyLogs.find(l => l.id === state.lastSavedLogId) : null;
+      if (lastLog) {
+        document.getElementById('post-start-quiz')?.addEventListener('click', () => {
+          state.activeTab = 'cards';
+          startDailyQuiz(3);
+        });
+        document.getElementById('post-open-obsidian')?.addEventListener('click', () => {
+          openInObsidian(`${lastLog.date}-POSN-Biology`, lastLog.obsidianMarkdown || buildObsidianDailyMarkdown(lastLog));
+        });
+        document.getElementById('post-copy-md')?.addEventListener('click', () => {
+          copyToClipboard(lastLog.obsidianMarkdown || buildObsidianDailyMarkdown(lastLog), 'คัดลอก Markdown พร้อม [[Wikilinks]] แล้ว!');
+        });
+        document.getElementById('post-dl-md')?.addEventListener('click', () => {
+          downloadTextFile(`${lastLog.date}-POSN-Biology.md`, lastLog.obsidianMarkdown || buildObsidianDailyMarkdown(lastLog));
+          showToast('ดาวน์โหลดไฟล์ .md เรียบร้อย!');
+        });
+      }
+
+      document.querySelectorAll('[data-blocker-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.blockerRangeDays = Number(btn.getAttribute('data-blocker-range'));
+          runAutoBlockerCoach(state.blockerRangeDays, false);
+        });
+      });
+      document.getElementById('refresh-blocker-coach')?.addEventListener('click', () => {
+        runAutoBlockerCoach(state.blockerRangeDays, true);
+      });
+    }
+
+    /* ============================================================
+       11. VIEW 4: POSN BIOLOGY ROADMAP (65 TOPICS / 6 UNITS)
+       ============================================================ */
+    function renderRoadmap() {
+      const { search, unitFilter, statusFilter, expandedUnits, editingNoteId } = state.roadmap;
+      const total = state.topics.length;
+      const solidCount = state.topics.filter(t => t.status === 'solid').length;
+      const learningCount = state.topics.filter(t => t.status === 'learning').length;
+      const overallPct = total > 0 ? Math.round((solidCount / total) * 100) : 0;
+
+      const q = search.trim().toLowerCase();
+      const visibleUnits = unitFilter === 'all' ? UNITS : UNITS.filter(u => u === unitFilter);
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">แผนการเรียน สอวน.ชีววิทยา 📚</h1>
+              <p class="page-sub">ครบ ${total} หัวข้อ ใน 6 หมวดหลัก · เข้าใจแล้ว ${solidCount} · กำลังปูพื้น ${learningCount} (${overallPct}%)</p>
+            </div>
+            <div class="row">
+              <button class="btn btn-outline btn-sm" id="rm-export-moc">${ICONS.download} ส่งออก MOC เข้า Obsidian</button>
+              <button class="btn btn-primary btn-sm" id="rm-add-topic">${ICONS.plus} เพิ่มหัวข้อย่อย</button>
+            </div>
+          </div>
+
+          <!-- Resource Pipeline Strip -->
+          <div class="card" style="padding:14px 16px;">
+            <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-muted);">ลำดับสื่อการเรียนแนะนำ (Resource Pipeline)</div>
+            <div class="grid-2" style="gap:8px;">
+              ${RESOURCE_PIPELINE.map(r => `
+                <div style="display:flex;align-items:baseline;gap:8px;font-size:13px;background:var(--bg-soft);padding:8px 11px;border-radius:10px;">
+                  <span style="font-weight:700;color:var(--primary);white-space:nowrap;">${r.step}</span>
+                  <span><strong>${r.name}</strong> — <span class="hint">${r.role}</span></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="card" style="padding:14px 16px;">
+            <div class="grid-3">
+              <input class="input" type="text" id="rm-search" placeholder="ค้นหาหัวข้อ (ไทย / อังกฤษ)..." value="${escapeHtml(search)}" />
+              <select class="select" id="rm-unit-filter">
+                <option value="all" ${unitFilter === 'all' ? 'selected' : ''}>ทุกหมวด (6 หมวด)</option>
+                ${UNITS.map(u => `<option value="${escapeHtml(u)}" ${unitFilter === u ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('')}
+              </select>
+              <select class="select" id="rm-status-filter">
+                <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>ทุกสถานะ</option>
+                ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${statusFilter === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- Units Accordion -->
+          <div class="stack" style="gap:12px;">
+            ${visibleUnits.map((unit, uIdx) => {
+              const allInUnit = state.topics.filter(t => t.unit === unit);
+              const doneInUnit = allInUnit.filter(t => t.status === 'solid').length;
+              const pct = allInUnit.length > 0 ? Math.round((doneInUnit / allInUnit.length) * 100) : 0;
+
+              const filtered = allInUnit.filter(t => {
+                if (statusFilter !== 'all' && t.status !== statusFilter) return false;
+                if (q && !t.title.toLowerCase().includes(q) && !(t.enTitle || '').toLowerCase().includes(q) && !(t.notes || '').toLowerCase().includes(q)) return false;
+                return true;
+              });
+
+              const isOpen = q.length > 0 || statusFilter !== 'all' || Boolean(expandedUnits[unit]);
+
+              return `
+                <div class="unit-card">
+                  <button class="unit-header" data-toggle-unit="${escapeHtml(unit)}">
+                    <div style="flex:1;min-width:0;">
+                      <div class="row" style="gap:8px;margin-bottom:6px;">
+                        <span class="pill pill-green">หมวด ${uIdx + 1}</span>
+                        <strong style="font-size:15.5px;">${escapeHtml(unit)}</strong>
+                      </div>
+                      <div class="row" style="gap:10px;">
+                        <div class="progress-track" style="flex:1;height:8px;">
+                          <div class="progress-fill" style="width:${pct}%;"></div>
+                        </div>
+                        <span class="hint" style="white-space:nowrap;">${doneInUnit}/${allInUnit.length} (${pct}%)</span>
+                      </div>
+                    </div>
+                    <span style="transform:rotate(${isOpen ? '180deg' : '0deg'});transition:transform 0.2s;">${ICONS.chevron}</span>
+                  </button>
+
+                  ${isOpen ? (filtered.length === 0
+                    ? `<div class="topic-row hint">ไม่พบหัวข้อที่ตรงกับตัวกรองในหมวดนี้</div>`
+                    : filtered.map(t => {
+                      const isEditing = editingNoteId === t.id;
+                      const rels = (t.relatedIds || []).map(getTopicById).filter(Boolean);
+                      return `
+                        <div class="topic-row">
+                          <div class="row-between">
+                            <div style="min-width:0;flex:1;">
+                              <div style="font-weight:600;font-size:14.5px;">${escapeHtml(t.title)}</div>
+                              ${t.enTitle ? `<div class="hint">${escapeHtml(t.enTitle)}</div>` : ''}
+                            </div>
+                            <div class="row" style="gap:6px;">
+                              <select class="select" data-topic-status="${t.id}" style="width:auto;padding:5px 10px;font-size:12.5px;border-radius:99px;">
+                                ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${t.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="row-between">
+                            <div class="row" style="gap:8px;">
+                              <span class="hint">ความมั่นใจ:</span>
+                              <div class="stars" aria-label="คะแนนความมั่นใจ">
+                                ${[1, 2, 3, 4, 5].map(star => `
+                                  <button type="button" class="star-btn ${star <= (t.confidence || 1) ? 'filled' : ''}" data-topic-star="${t.id}:${star}" title="${star} ดาว">★</button>
+                                `).join('')}
+                              </div>
+                            </div>
+                            <div class="row" style="gap:4px;">
+                              <button class="btn btn-ghost btn-sm" data-topic-note-toggle="${t.id}">${t.notes ? '📝 ดู/แก้โน้ต' : '+ จดโน้ต'}</button>
+                              <button class="btn btn-ghost btn-sm" data-topic-obsidian="${t.id}" title="ส่งหัวข้อนี้เข้า Obsidian">${ICONS.link}</button>
+                              <button class="btn btn-ghost btn-sm" data-topic-edit="${t.id}" title="แก้ไขชื่อหัวข้อ">แก้</button>
+                              <button class="btn btn-ghost btn-sm" data-topic-delete="${t.id}" title="ลบหัวข้อ" style="color:var(--danger);">${ICONS.trash}</button>
+                            </div>
+                          </div>
+
+                          ${t.notes && !isEditing ? `
+                            <div style="font-size:13px;background:var(--bg-soft);padding:8px 12px;border-radius:10px;color:var(--text-muted);white-space:pre-wrap;">${escapeHtml(t.notes)}</div>
+                          ` : ''}
+
+                          ${isEditing ? `
+                            <div class="stack" style="gap:8px;background:var(--bg-soft);padding:12px;border-radius:12px;">
+                              <textarea class="textarea" id="note-ta-${t.id}" placeholder="สรุปประเด็นสำคัญหรือจุดที่ยังงงในบทนี้...">${escapeHtml(t.notes || '')}</textarea>
+                              ${rels.length > 0 ? `<div class="hint">เชื่อมโยงกับ: ${rels.map(r => `[[${escapeHtml(r.title)}]]`).join(', ')}</div>` : ''}
+                              <div class="row" style="justify-content:flex-end;">
+                                <button class="btn btn-outline btn-sm" data-note-cancel>ยกเลิก</button>
+                                <button class="btn btn-primary btn-sm" data-note-save="${t.id}">บันทึกโน้ต</button>
+                              </div>
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')
+                  ) : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openTopicFormModal(editTopic = null) {
+      openModal(`
+        <form class="stack" id="topic-modal-form">
+          <h3 style="margin:0;font-size:18px;">${editTopic ? 'แก้ไขหัวข้อบทเรียน' : 'เพิ่มหัวข้อย่อยใหม่'}</h3>
+          <div class="field">
+            <label class="label">หมวดใหญ่</label>
+            <select class="select" id="tm-unit">
+              ${UNITS.map(u => `<option value="${escapeHtml(u)}" ${editTopic?.unit === u ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">ชื่อหัวข้อ (ภาษาไทย)</label>
+            <input class="input" type="text" id="tm-title" required value="${escapeHtml(editTopic?.title || '')}" placeholder="เช่น การลำเลียงอิเล็กตรอนในไมโทคอนเดรีย" />
+          </div>
+          <div class="field">
+            <label class="label">ชื่อภาษาอังกฤษ (ไม่บังคับ)</label>
+            <input class="input" type="text" id="tm-en" value="${escapeHtml(editTopic?.enTitle || '')}" placeholder="เช่น Electron Transport Chain" />
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-top:6px;">
+            <button type="button" class="btn btn-outline" id="tm-cancel">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">${editTopic ? 'บันทึกการแก้ไข' : 'เพิ่มหัวข้อ'}</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('tm-cancel')?.addEventListener('click', closeModal);
+      document.getElementById('topic-modal-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const unit = document.getElementById('tm-unit').value;
+        const title = document.getElementById('tm-title').value.trim();
+        const enTitle = document.getElementById('tm-en').value.trim();
+        if (!title) return;
+        if (editTopic) {
+          editTopic.unit = unit;
+          editTopic.title = title;
+          editTopic.enTitle = enTitle;
+          showToast('แก้ไขหัวข้อเรียบร้อยแล้ว');
+        } else {
+          state.topics.push({
+            id: uid('t'),
+            unit,
+            title,
+            enTitle,
+            status: 'not_started',
+            confidence: 1,
+            notes: '',
+            relatedIds: []
+          });
+          state.roadmap.expandedUnits[unit] = true;
+          showToast('เพิ่มหัวข้อย่อยใหม่ลงใน Roadmap แล้ว!');
+        }
+        saveKey(STORAGE_KEYS.topics, state.topics);
+        closeModal();
+        render();
+      });
+    }
+
+    function bindRoadmapEvents() {
+      const searchEl = document.getElementById('rm-search');
+      searchEl?.addEventListener('input', (e) => {
+        state.roadmap.search = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById('rm-search');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+      document.getElementById('rm-unit-filter')?.addEventListener('change', (e) => {
+        state.roadmap.unitFilter = e.target.value;
+        render();
+      });
+      document.getElementById('rm-status-filter')?.addEventListener('change', (e) => {
+        state.roadmap.statusFilter = e.target.value;
+        render();
+      });
+      document.getElementById('rm-add-topic')?.addEventListener('click', () => openTopicFormModal(null));
+      document.getElementById('rm-export-moc')?.addEventListener('click', () => {
+        downloadTextFile('POSN-Biology-MOC.md', buildObsidianMOC());
+        showToast('ดาวน์โหลดไฟล์ POSN-Biology-MOC.md สำหรับ Obsidian แล้ว!');
+      });
+
+      document.querySelectorAll('[data-toggle-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = btn.getAttribute('data-toggle-unit');
+          state.roadmap.expandedUnits[u] = !state.roadmap.expandedUnits[u];
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-topic-status]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const t = getTopicById(sel.getAttribute('data-topic-status'));
+          if (t) {
+            t.status = sel.value;
+            saveKey(STORAGE_KEYS.topics, state.topics);
+            showToast(`อัปเดต "${t.title}" → ${STATUS_META[t.status].label}`);
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-topic-star]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [id, star] = btn.getAttribute('data-topic-star').split(':');
+          const t = getTopicById(id);
+          if (t) {
+            t.confidence = Number(star);
+            saveKey(STORAGE_KEYS.topics, state.topics);
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-topic-note-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-topic-note-toggle');
+          state.roadmap.editingNoteId = state.roadmap.editingNoteId === id ? null : id;
+          render();
+        });
+      });
+
+      document.querySelector('[data-note-cancel]')?.addEventListener('click', () => {
+        state.roadmap.editingNoteId = null;
+        render();
+      });
+
+      document.querySelector('[data-note-save]')?.addEventListener('click', (e) => {
+        const id = e.currentTarget.getAttribute('data-note-save');
+        const t = getTopicById(id);
+        const val = document.getElementById(`note-ta-${id}`)?.value || '';
+        if (t) {
+          t.notes = val.trim();
+          saveKey(STORAGE_KEYS.topics, state.topics);
+          state.roadmap.editingNoteId = null;
+          showToast('บันทึกโน้ตประจำบทแล้ว!');
+          render();
+        }
+      });
+
+      document.querySelectorAll('[data-topic-obsidian]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = getTopicById(btn.getAttribute('data-topic-obsidian'));
+          if (!t) return;
+          const rels = (t.relatedIds || []).map(getTopicById).filter(Boolean).map(r => `- [[${slugifyObsidian(r.title)}]]`).join('\n');
+          const md = `---\nunit: "${t.unit}"\nstatus: ${t.status}\nconfidence: ${t.confidence}\ntags: [posn-biology, concept]\n---\n\n# ${t.title}\n_${t.enTitle || ''}_\n\n## สรุปความเข้าใจของฉัน\n${t.notes || '- ยังไม่ได้จดสรุป'}\n\n## หัวข้อที่เชื่อมโยง\n${rels || '- [[POSN-Biology-MOC]]'}\n`;
+          openInObsidian(slugifyObsidian(t.title), md);
+        });
+      });
+
+      document.querySelectorAll('[data-topic-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = getTopicById(btn.getAttribute('data-topic-edit'));
+          if (t) openTopicFormModal(t);
+        });
+      });
+
+      document.querySelectorAll('[data-topic-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = getTopicById(btn.getAttribute('data-topic-delete'));
+          if (!t) return;
+          openModal(`
+            <div class="stack">
+              <h3 style="margin:0;">ลบหัวข้อ "${escapeHtml(t.title)}"?</h3>
+              <p class="hint" style="margin:0;">การลบจะเอาหัวข้อนี้ออกจาก Roadmap (การ์ดความจำเดิมจะยังคงอยู่)</p>
+              <div class="row" style="justify-content:flex-end;">
+                <button class="btn btn-outline" id="del-t-no">ยกเลิก</button>
+                <button class="btn btn-danger" id="del-t-yes">ยืนยันลบ</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('del-t-no')?.addEventListener('click', closeModal);
+          document.getElementById('del-t-yes')?.addEventListener('click', () => {
+            state.topics = state.topics.filter(x => x.id !== t.id);
+            saveKey(STORAGE_KEYS.topics, state.topics);
+            closeModal();
+            showToast('ลบหัวข้อเรียบร้อย');
+            render();
+          });
+        });
+      });
+    }
+
+    /* ============================================================
+       12. VIEW 5: ACTIVE RECALL FLASHCARDS & ERROR LOG
+       ============================================================ */
+    function startDailyQuiz(limit = 3) {
+      const due = getDueCards();
+      const pool = due.length > 0 ? due : [...state.cards];
+      if (pool.length === 0) {
+        showToast('ยังไม่มีการ์ดเลย ลองเพิ่มการ์ดใบแรกก่อนนะ', 'amber');
+        render();
+        return;
+      }
+      // Prioritize forgot & error_log first
+      const sorted = [...pool].sort((a, b) => {
+        const score = c => (c.level === 'forgot' ? 0 : c.level === 'fuzzy' ? 1 : 2) + (c.type === 'error_log' ? -0.5 : 0);
+        return score(a) - score(b);
+      });
+      state.cardsUI.quizQueue = sorted.slice(0, limit).map(c => c.id);
+      state.cardsUI.quizIndex = 0;
+      state.cardsUI.quizRevealed = false;
+      state.cardsUI.quizActive = true;
+      render();
+    }
+
+    function gradeQuizCard(level) {
+      const cardId = state.cardsUI.quizQueue[state.cardsUI.quizIndex];
+      const card = state.cards.find(c => c.id === cardId);
+      if (card) {
+        const today = getLocalDateStr();
+        card.level = level;
+        card.reviewCount = (card.reviewCount || 0) + 1;
+        if (level === 'forgot') {
+          card.nextReviewDate = addDays(today, 1);
+          runAutoErrorAnalyzer(card, 'forgot');
+        } else if (level === 'fuzzy') {
+          card.nextReviewDate = addDays(today, 3);
+        } else {
+          const interval = Math.min(30, 7 * Math.max(1, Math.min(4, card.reviewCount)));
+          card.nextReviewDate = addDays(today, interval);
+        }
+        saveKey(STORAGE_KEYS.cards, state.cards);
+      }
+
+      if (state.cardsUI.quizIndex + 1 < state.cardsUI.quizQueue.length) {
+        state.cardsUI.quizIndex++;
+        state.cardsUI.quizRevealed = false;
+        render();
+      } else {
+        state.cardsUI.quizActive = false;
+        showToast('ทวนครบชุดวันนี้แล้ว! สมองจำแม่นขึ้นอีกขั้น 🧠');
+        render();
+      }
+    }
+
+    function renderCards() {
+      const dueCards = getDueCards();
+      const ui = state.cardsUI;
+
+      if (ui.quizActive) {
+        const cardId = ui.quizQueue[ui.quizIndex];
+        const card = state.cards.find(c => c.id === cardId);
+        if (!card) {
+          ui.quizActive = false;
+          return renderCards();
+        }
+        const topic = getTopicById(card.topicId);
+        return `
+          <div class="stack">
+            <div class="row-between">
+              <button class="btn btn-outline btn-sm" id="quiz-exit">← ออกจากโหมดทวน</button>
+              <span class="pill pill-green">ข้อที่ ${ui.quizIndex + 1} / ${ui.quizQueue.length}</span>
+            </div>
+
+            <div class="flashcard-box">
+              <div>
+                <div class="row" style="margin-bottom:12px;">
+                  <span class="pill ${card.type === 'error_log' ? 'pill-amber' : 'pill-green'}">${card.type === 'error_log' ? 'จุดพลาดจากโจทย์ (Error Log)' : 'Flashcard ทวนความจำ'}</span>
+                  ${topic ? `<span class="pill">${escapeHtml(topic.title)}</span>` : ''}
+                </div>
+                <div style="font-size:18px;font-weight:600;line-height:1.5;white-space:pre-wrap;">${escapeHtml(card.question)}</div>
+              </div>
+
+              ${ui.quizRevealed ? `
+                <div class="stack" style="gap:10px;border-top:1px solid var(--border);padding-top:16px;">
+                  <div style="font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;">เฉลย / วิธีคิดที่ถูกต้อง</div>
+                  <div style="font-size:15px;white-space:pre-wrap;line-height:1.6;">${escapeHtml(card.answer)}</div>
+                  ${card.trapAnalysis ? `
+                    <div class="card-amber" style="padding:11px 14px;font-size:13.5px;">
+                      <strong>⚠️ จุดหลอก สอวน.:</strong> ${escapeHtml(card.trapAnalysis)}
+                    </div>
+                  ` : ''}
+                  <div class="hint" style="text-align:center;margin-top:4px;">จำได้แค่ไหน? ระบบจะคำนวณวันทวนรอบหน้าให้อัตโนมัติ</div>
+                  <div class="grid-3">
+                    <button class="btn btn-danger" data-grade="forgot">ลืม (ทวนพรุ่งนี้)</button>
+                    <button class="btn btn-amber" data-grade="fuzzy">ลังเล (+3 วัน)</button>
+                    <button class="btn btn-primary" data-grade="remembered">จำได้ (+7 วัน+)</button>
+                  </div>
+                </div>
+              ` : `
+                <button class="btn btn-primary" id="quiz-reveal" style="width:100%;margin-top:16px;">พลิกดูเฉลย</button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      const filtered = state.cards.filter(c => c.type === ui.subtab);
+      const today = getLocalDateStr();
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">ทวนความจำ & Error Log 🧠</h1>
+              <p class="page-sub">Active Recall วันละ 1–3 ข้อ ช่วยจำกลไกชีวะได้แม่นกว่าการอ่านซ้ำหลายรอบ</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="card-toggle-add">${ICONS.plus} เพิ่มการ์ดใหม่</button>
+          </div>
+
+          <!-- Daily Quiz Launcher -->
+          <div class="card-soft">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:700;font-size:16px;">โหมดทวนประจำวัน (Daily Quiz)</div>
+                <div class="hint" style="margin-top:2px;">
+                  ${dueCards.length > 0
+                    ? `มีการ์ดถึงกำหนดทวนวันนี้ <strong>${dueCards.length} ใบ</strong> กดเริ่มทวนสั้นๆ แค่ 1–3 ข้อได้เลย`
+                    : 'ทวนครบทุกใบที่ถึงกำหนดวันนี้แล้ว! แต่ยังกดสุ่มทวนเพิ่มได้เสมอ'}
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary" id="btn-quiz-3">${ICONS.play} ทวน 3 ข้อ</button>
+                ${dueCards.length > 3 ? `<button class="btn btn-outline" id="btn-quiz-all">ทวนทั้งหมด (${dueCards.length})</button>` : ''}
+              </div>
+            </div>
+            ${state.aiBusy.errorAnalyzer ? `<div class="hint" style="margin-top:8px;color:var(--primary);"><span class="spinner"></span> AI กำลังวิเคราะห์จุดหลอก สอวน. ให้...</div>` : ''}
+          </div>
+
+          <!-- Add / Edit Card Form -->
+          ${ui.showAddForm ? renderCardForm() : ''}
+
+          <!-- Subtabs -->
+          <div class="row-between">
+            <div class="subtabs">
+              <button class="subtab ${ui.subtab === 'recall' ? 'active' : ''}" data-card-subtab="recall">Flashcards (${state.cards.filter(c => c.type === 'recall').length})</button>
+              <button class="subtab ${ui.subtab === 'error_log' ? 'active' : ''}" data-card-subtab="error_log">Error Log จุดพลาด (${state.cards.filter(c => c.type === 'error_log').length})</button>
+            </div>
+          </div>
+
+          <!-- Card List -->
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div style="font-weight:600;color:var(--text);margin-bottom:4px;">ยังไม่มีการ์ดในหมวดนี้</div>
+              <div class="hint">กดปุ่ม "+ เพิ่มการ์ดใหม่" เพื่อเก็บคำถามหรือจุดที่เคยทำโจทย์พลาดไว้ทวนซ้ำ</div>
+            </div>
+          ` : `
+            <div class="stack" style="gap:10px;">
+              ${filtered.map(c => {
+                const topic = getTopicById(c.topicId);
+                const isDue = !c.nextReviewDate || c.nextReviewDate <= today;
+                const lvlLabel = c.level === 'remembered' ? 'จำได้' : c.level === 'forgot' ? 'ยังลืม' : 'ลังเล';
+                const lvlCls = c.level === 'remembered' ? 'pill-green' : c.level === 'forgot' ? 'pill-danger' : 'pill-amber';
+                return `
+                  <div class="card" style="padding:15px 18px;">
+                    <div class="row-between" style="margin-bottom:8px;">
+                      <div class="row" style="gap:6px;">
+                        ${topic ? `<span class="pill">${escapeHtml(topic.title)}</span>` : ''}
+                        <span class="pill ${lvlCls}">${lvlLabel}</span>
+                        <span class="pill ${isDue ? 'pill-amber' : ''}">${isDue ? 'ถึงกำหนดทวนวันนี้' : `ทวนอีกที ${formatThaiShortDate(c.nextReviewDate)}`}</span>
+                      </div>
+                      <div class="row" style="gap:4px;">
+                        <button class="btn btn-ghost btn-sm" data-card-edit="${c.id}">แก้</button>
+                        <button class="btn btn-ghost btn-sm" data-card-del="${c.id}" style="color:var(--danger);">${ICONS.trash}</button>
+                      </div>
+                    </div>
+                    <div style="font-weight:600;font-size:14.5px;margin-bottom:6px;white-space:pre-wrap;">${escapeHtml(c.question)}</div>
+                    <details>
+                      <summary class="hint" style="cursor:pointer;font-weight:600;color:var(--primary);">ดูเฉลย${c.trapAnalysis ? ' & จุดหลอก สอวน.' : ''}</summary>
+                      <div style="margin-top:8px;padding:10px 12px;background:var(--bg-soft);border-radius:10px;font-size:13.5px;white-space:pre-wrap;">${escapeHtml(c.answer)}</div>
+                      ${c.trapAnalysis ? `<div style="margin-top:6px;padding:9px 12px;background:var(--amber-soft);border-radius:10px;font-size:13px;"><strong>⚠️ จุดหลอก:</strong> ${escapeHtml(c.trapAnalysis)}</div>` : ''}
+                    </details>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCardForm() {
+      const edit = state.cardsUI.editingCardId ? state.cards.find(c => c.id === state.cardsUI.editingCardId) : null;
+      return `
+        <form class="card stack" id="card-form">
+          <div class="row-between">
+            <strong style="font-size:15px;">${edit ? 'แก้ไขการ์ด' : 'เพิ่มการ์ดทวนความจำ / Error Log'}</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="card-cancel-add">ปิด</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">ประเภท</label>
+              <select class="select" id="cf-type">
+                <option value="recall" ${(edit?.type || state.cardsUI.subtab) === 'recall' ? 'selected' : ''}>Flashcard ทวนความจำ</option>
+                <option value="error_log" ${(edit?.type || state.cardsUI.subtab) === 'error_log' ? 'selected' : ''}>Error Log (จุดพลาดจากโจทย์)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label">บทเรียนที่เกี่ยวข้อง</label>
+              <select class="select" id="cf-topic">
+                ${state.topics.map(t => `<option value="${t.id}" ${edit?.topicId === t.id ? 'selected' : ''}>${escapeHtml(t.title)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">คำถาม / สถานการณ์ที่เคยพลาด</label>
+            <textarea class="textarea" id="cf-question" required placeholder="เช่น ทำไมการหมักถึงช่วยให้ Glycolysis เกิดต่อได้ในสภาวะไม่มีออกซิเจน?">${escapeHtml(edit?.question || '')}</textarea>
+          </div>
+          <div class="field">
+            <label class="label">คำตอบ / วิธีคิดที่ถูกต้อง</label>
+            <textarea class="textarea" id="cf-answer" required placeholder="อธิบายสั้นๆ ให้เข้าใจง่ายตอนกลับมาทวน...">${escapeHtml(edit?.answer || '')}</textarea>
+          </div>
+          <div class="row-between">
+            <span class="hint">${isAIConfigured() ? '✨ ถ้าเลือก Error Log ระบบ AI จะช่วยวิเคราะห์จุดหลอก สอวน. ให้อัตโนมัติ' : ''}</span>
+            <button type="submit" class="btn btn-primary">${edit ? 'บันทึกการแก้ไข' : 'บันทึกการ์ด'}</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function bindCardsEvents() {
+      document.getElementById('quiz-exit')?.addEventListener('click', () => {
+        state.cardsUI.quizActive = false;
+        render();
+      });
+      document.getElementById('quiz-reveal')?.addEventListener('click', () => {
+        state.cardsUI.quizRevealed = true;
+        render();
+      });
+      document.querySelectorAll('[data-grade]').forEach(btn => {
+        btn.addEventListener('click', () => gradeQuizCard(btn.getAttribute('data-grade')));
+      });
+
+      document.getElementById('btn-quiz-3')?.addEventListener('click', () => startDailyQuiz(3));
+      document.getElementById('btn-quiz-all')?.addEventListener('click', () => startDailyQuiz(getDueCards().length));
+
+      document.getElementById('card-toggle-add')?.addEventListener('click', () => {
+        state.cardsUI.editingCardId = null;
+        state.cardsUI.showAddForm = !state.cardsUI.showAddForm;
+        render();
+      });
+      document.getElementById('card-cancel-add')?.addEventListener('click', () => {
+        state.cardsUI.showAddForm = false;
+        state.cardsUI.editingCardId = null;
+        render();
+      });
+
+      document.querySelectorAll('[data-card-subtab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cardsUI.subtab = btn.getAttribute('data-card-subtab');
+          render();
+        });
+      });
+
+      document.getElementById('card-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('cf-type').value;
+        const topicId = document.getElementById('cf-topic').value;
+        const question = document.getElementById('cf-question').value.trim();
+        const answer = document.getElementById('cf-answer').value.trim();
+        if (!question || !answer) return;
+
+        if (state.cardsUI.editingCardId) {
+          const card = state.cards.find(c => c.id === state.cardsUI.editingCardId);
+          if (card) {
+            card.type = type;
+            card.topicId = topicId;
+            card.question = question;
+            card.answer = answer;
+            saveKey(STORAGE_KEYS.cards, state.cards);
+            showToast('แก้ไขการ์ดเรียบร้อย!');
+          }
+        } else {
+          const newCard = {
+            id: uid('card'),
+            topicId,
+            type,
+            question,
+            answer,
+            trapAnalysis: '',
+            level: type === 'error_log' ? 'forgot' : 'fuzzy',
+            nextReviewDate: getLocalDateStr(),
+            reviewCount: 0,
+            createdAt: new Date().toISOString()
+          };
+          state.cards.unshift(newCard);
+          saveKey(STORAGE_KEYS.cards, state.cards);
+          state.cardsUI.subtab = type;
+          showToast('เพิ่มการ์ดใหม่แล้ว!');
+          if (type === 'error_log') {
+            runAutoErrorAnalyzer(newCard, 'error_log');
+          }
+        }
+        state.cardsUI.showAddForm = false;
+        state.cardsUI.editingCardId = null;
+        render();
+      });
+
+      document.querySelectorAll('[data-card-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cardsUI.editingCardId = btn.getAttribute('data-card-edit');
+          state.cardsUI.showAddForm = true;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-card-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-card-del');
+          state.cards = state.cards.filter(c => c.id !== id);
+          saveKey(STORAGE_KEYS.cards, state.cards);
+          showToast('ลบการ์ดแล้ว');
+          render();
+        });
+      });
+    }
+
+    /* ============================================================
+       13. VIEW 6: HISTORY, HEATMAP & SETTINGS
+       ============================================================ */
+    function renderHistorySettings() {
+      const today = getLocalDateStr();
+      const map = getMinutesByDateMap();
+      const weekStats = getWeeklyStats();
+      const s = state.settings;
+
+      // 56 days heatmap (8 weeks)
+      const heatDays = [];
+      for (let i = 55; i >= 0; i--) {
+        const dStr = addDays(today, -i);
+        const mins = map[dStr] || 0;
+        const level = mins === 0 ? 0 : mins <= 20 ? 1 : mins < 90 ? 2 : 3;
+        heatDays.push({ date: dStr, mins, level });
+      }
+
+      const selDate = state.selectedHeatDate;
+      const selLogs = selDate ? state.dailyLogs.filter(l => l.date === selDate) : [];
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">ประวัติการอ่าน & ตั้งค่า 🌿</h1>
+              <p class="page-sub">ดูความสม่ำเสมอ ตั้งค่า AI Automation, Obsidian และสำรองข้อมูลส่วนตัว</p>
+            </div>
+          </div>
+
+          <!-- Contribution Heatmap -->
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="section-title" style="margin:0;">ปฏิทินความสม่ำเสมอ (56 วันล่าสุด)</h2>
+                <div class="hint">แตะแต่ละช่องเพื่อดูบันทึกของวันนั้น (สีอ่อนสุด = Survival Mode ไม่เป็นศูนย์)</div>
+              </div>
+              <div class="row hint" style="gap:5px;">
+                <span>0</span>
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-0);display:inline-block;"></span>
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-1);display:inline-block;"></span>
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-2);display:inline-block;"></span>
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-3);display:inline-block;"></span>
+                <span>90น.+</span>
+              </div>
+            </div>
+
+            <div class="heatmap-grid">
+              ${heatDays.map(hd => `
+                <button class="heat-cell ${selDate === hd.date ? 'selected' : ''}"
+                  data-heat-date="${hd.date}" data-level="${hd.level}"
+                  title="${formatThaiShortDate(hd.date)}: ${formatHoursMin(hd.mins)}"></button>
+              `).join('')}
+            </div>
+
+            ${selDate ? `
+              <div style="background:var(--bg-soft);padding:12px 14px;border-radius:12px;">
+                <div class="row-between" style="margin-bottom:6px;">
+                  <strong>วันที่ ${formatThaiShortDate(selDate)}</strong>
+                  <span class="pill pill-green">${formatHoursMin(map[selDate] || 0)}</span>
+                </div>
+                ${selLogs.length === 0
+                  ? `<div class="hint">ไม่มีบันทึกในวันนี้</div>`
+                  : selLogs.map(l => `
+                      <div style="font-size:13.5px;padding:6px 0;border-top:1px solid var(--border);">
+                        <div class="row-between">
+                          <span><strong>${ENERGY_MODES[l.energyMode]?.label || l.energyMode}</strong> · ${formatHoursMin(l.minutes)}</span>
+                          <div class="row" style="gap:4px;">
+                            <button class="btn btn-ghost btn-sm" data-log-obs="${l.id}">${ICONS.link} Obsidian</button>
+                            <button class="btn btn-ghost btn-sm" data-log-del="${l.id}" style="color:var(--danger);">${ICONS.trash}</button>
+                          </div>
+                        </div>
+                        ${l.studiedSummary ? `<div class="hint" style="color:var(--text);margin-top:2px;">${escapeHtml(l.studiedSummary)}</div>` : ''}
+                      </div>
+                    `).join('')
+                }
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Weekly Summary Cards -->
+          <div class="grid-3">
+            <div class="card" style="padding:15px;">
+              <div class="hint">ชั่วโมงรวมสัปดาห์นี้</div>
+              <div style="font-size:22px;font-weight:700;color:var(--primary);margin-top:4px;">${weekStats.totalHours.toFixed(1)} ชม.</div>
+              <div class="hint">อ่านไปแล้ว ${weekStats.activeDays} วัน</div>
+            </div>
+            <div class="card" style="padding:15px;">
+              <div class="hint">โหมดที่ใช้บ่อยสุด</div>
+              <div style="font-size:19px;font-weight:700;margin-top:6px;">${escapeHtml(weekStats.topMode)}</div>
+            </div>
+            <div class="card" style="padding:15px;">
+              <div class="hint">อุปสรรคหลักที่ต้องระวัง</div>
+              <div style="font-size:16px;font-weight:700;color:var(--amber);margin-top:6px;">${escapeHtml(weekStats.topBlocker)}</div>
+            </div>
+          </div>
+
+          <!-- AI Automation & API Key Settings -->
+          <form class="card stack" id="ai-settings-form">
+            <div class="row-between">
+              <div>
+                <h2 class="section-title" style="margin:0;">${ICONS.sparkles} ตั้งค่า AI Automation & API Key</h2>
+                <div class="hint">คีย์ถูกเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ (localStorage) ไม่มีเซิร์ฟเวอร์กลาง</div>
+              </div>
+              <label class="row" style="gap:6px;cursor:pointer;font-size:13.5px;font-weight:600;">
+                <input type="checkbox" id="set-ai-enabled" ${s.aiAutoEnabled ? 'checked' : ''} />
+                เปิดใช้งานอัตโนมัติ
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="label">ค่าย AI (Provider)</label>
+                <select class="select" id="set-ai-provider">
+                  <option value="gemini" ${s.aiProvider === 'gemini' ? 'selected' : ''}>Google Gemini API</option>
+                  <option value="openai_compatible" ${s.aiProvider === 'openai_compatible' ? 'selected' : ''}>OpenAI-compatible (OpenAI / OpenRouter / Groq)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label">ชื่อโมเดล (Model)</label>
+                <input class="input" type="text" id="set-ai-model" value="${escapeHtml(s.aiModel)}" placeholder="gemini-3.8-flash หรือ gpt-4o-mini" />
+              </div>
+            </div>
+
+            ${s.aiProvider === 'openai_compatible' ? `
+              <div class="field">
+                <label class="label">Base URL</label>
+                <input class="input" type="url" id="set-ai-baseurl" value="${escapeHtml(s.aiBaseUrl)}" placeholder="https://api.openai.com/v1" />
+                <div class="row" style="margin-top:4px;">
+                  <button type="button" class="chip-btn" data-ai-preset="openai">OpenAI</button>
+                  <button type="button" class="chip-btn" data-ai-preset="openrouter">OpenRouter</button>
+                  <button type="button" class="chip-btn" data-ai-preset="groq">Groq</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="field">
+              <label class="label">API Key</label>
+              <input class="input" type="password" id="set-ai-key" value="${escapeHtml(s.aiApiKey)}" placeholder="วาง API Key ของคุณที่นี่ (เว้นว่างได้ แอปจะใช้ระบบ Auto ในเครื่องแทน)" autocomplete="off" />
+            </div>
+
+            <div style="background:var(--bg-soft);padding:12px 14px;border-radius:12px;" class="stack">
+              <div style="font-size:13px;font-weight:600;">เลือกระบบ AI ที่ให้ทำงานเองอัตโนมัติ (Zero-Prompt):</div>
+              <label class="row" style="font-size:13.5px;"><input type="checkbox" id="opt-mission" ${s.aiAutoOptions.autoDailyMission ? 'checked' : ''} /> Smart Daily Mission (จัดภารกิจทันทีที่เลือกโหมดพลัง)</label>
+              <label class="row" style="font-size:13.5px;"><input type="checkbox" id="opt-flashcard" ${s.aiAutoOptions.autoFlashcardSync ? 'checked' : ''} /> Auto-Flashcard & Roadmap Sync (สร้างการ์ดทวนหลังเช็กอิน)</label>
+              <label class="row" style="font-size:13.5px;"><input type="checkbox" id="opt-obsidian" ${s.aiAutoOptions.autoObsidianPlan ? 'checked' : ''} /> Obsidian Linked Note & Tomorrow Planner (เชื่อมคอนเซปต์ + วางแผนพรุ่งนี้)</label>
+              <label class="row" style="font-size:13.5px;"><input type="checkbox" id="opt-error" ${s.aiAutoOptions.autoErrorAnalyzer ? 'checked' : ''} /> Auto Error Analyzer (วิเคราะห์จุดหลอก สอวน. เมื่อเพิ่ม Error Log หรือกดลืม)</label>
+              <label class="row" style="font-size:13.5px;"><input type="checkbox" id="opt-blocker" ${s.aiAutoOptions.autoBlockerCoach ? 'checked' : ''} /> Auto Dorm Blocker Coach (วิเคราะห์สิ่งรบกวนในหอใน)</label>
+            </div>
+
+            <div class="row-between">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-test-ai" ${state.aiBusy.testConn ? 'disabled' : ''}>
+                ${state.aiBusy.testConn ? '<span class="spinner"></span> กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI'}
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm">บันทึกการตั้งค่า AI</button>
+            </div>
+          </form>
+
+          <!-- Obsidian & Dorm Buddy Settings -->
+          <form class="card stack" id="obsidian-buddy-form">
+            <h2 class="section-title" style="margin:0;">เชื่อมโยง Obsidian & เพื่อนตัวจิ๋วเดินเล่น</h2>
+            <div class="grid-2">
+              <div class="field">
+                <label class="label">ชื่อ Vault ใน Obsidian (เว้นว่าง = Vault ล่าสุด)</label>
+                <input class="input" type="text" id="set-obs-vault" value="${escapeHtml(s.obsidianVaultName)}" placeholder="เช่น MyBiologyVault" />
+              </div>
+              <div class="field">
+                <label class="label">โฟลเดอร์เก็บโน้ตรายวัน</label>
+                <input class="input" type="text" id="set-obs-folder" value="${escapeHtml(s.obsidianFolder)}" placeholder="POSN-Biology/Daily" />
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row-between">
+              <label class="row" style="font-size:14px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="set-buddy-on" ${s.buddyEnabled ? 'checked' : ''} /> แสดงเพื่อนตัวจิ๋วเดินเล่นบนหน้าแรก
+              </label>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="label">ชื่อเพื่อนตัวจิ๋ว (ใส่ชื่อเพื่อนสนิทได้เลย!)</label>
+                <input class="input" type="text" id="set-buddy-name" value="${escapeHtml(s.buddyName)}" placeholder="เช่น น้องใบไม้ หรือชื่อเพื่อน" />
+              </div>
+              <div class="field">
+                <label class="label">รูปแบบตัวละคร</label>
+                <select class="select" id="set-buddy-style">
+                  <option value="sprout" ${s.buddyStyle === 'sprout' ? 'selected' : ''}>🌱 น้องต้นกล้า</option>
+                  <option value="cat" ${s.buddyStyle === 'cat' ? 'selected' : ''}>🐱 แมวหอใน</option>
+                  <option value="frog" ${s.buddyStyle === 'frog' ? 'selected' : ''}>🐸 กบแล็บชีวะ</option>
+                  <option value="friend" ${s.buddyStyle === 'friend' ? 'selected' : ''}>🧑‍🎓 เพื่อนอ่านหนังสือ</option>
+                </select>
+              </div>
+            </div>
+            <div class="row" style="justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm">บันทึก Obsidian & ตัวละคร</button>
+            </div>
+          </form>
+
+          <!-- General Study Goals & Reminder Reference -->
+          <form class="card stack" id="general-settings-form">
+            <h2 class="section-title" style="margin:0;">ตั้งค่าวันสอบ เป้าหมาย และตารางเตือนใจ</h2>
+            <div class="grid-3">
+              <div class="field">
+                <label class="label">วันสอบ สอวน.ชีววิทยา</label>
+                <input class="input" type="date" id="set-exam-date" value="${escapeHtml(s.examDate)}" required />
+              </div>
+              <div class="field">
+                <label class="label">เป้าหลัก (ชม./สัปดาห์)</label>
+                <input class="input" type="number" id="set-target-h" min="1" max="100" value="${Number(s.weeklyTargetHours)}" required />
+              </div>
+              <div class="field">
+                <label class="label">Stretch Goal (ชม./สัปดาห์)</label>
+                <input class="input" type="number" id="set-stretch-h" min="2" max="120" value="${Number(s.weeklyStretchHours)}" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="label">ตารางเตือนใจ (วันธรรมดา)</label>
+                <input class="input" type="text" id="set-rem-wd" value="${escapeHtml(s.reminderWeekdayNote)}" />
+              </div>
+              <div class="field">
+                <label class="label">ตารางเตือนใจ (เสาร์–อาทิตย์)</label>
+                <input class="input" type="text" id="set-rem-we" value="${escapeHtml(s.reminderWeekendNote)}" />
+              </div>
+            </div>
+            <div class="card-soft" style="padding:12px 14px;font-size:13.5px;">
+              <strong>🔔 การ์ดอ้างอิงเวลาอ่านของฉัน:</strong> ${escapeHtml(s.reminderWeekdayNote)} · ${escapeHtml(s.reminderWeekendNote)}
+            </div>
+            <div class="row-between">
+              <button type="button" class="btn btn-outline btn-sm" id="set-toggle-theme">
+                ${s.theme === 'dark' ? `${ICONS.sun} เปลี่ยนเป็น Light Mode` : `${ICONS.moon} เปลี่ยนเป็น Dark Mode (อ่านในหอ)`}
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm">บันทึกเป้าหมาย</button>
+            </div>
+          </form>
+
+          <!-- Backup / Import / Reset -->
+          <div class="card stack">
+            <h2 class="section-title" style="margin:0;">สำรองข้อมูลและย้ายอุปกรณ์ (JSON)</h2>
+            <label class="row hint" style="cursor:pointer;">
+              <input type="checkbox" id="export-strip-key" checked /> ไม่รวม API Key ในไฟล์สำรอง (แนะนำเพื่อความปลอดภัย)
+            </label>
+            <div class="row">
+              <button class="btn btn-soft" id="btn-export-json">${ICONS.download} Export JSON</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                ${ICONS.upload} Import JSON
+                <input type="file" id="input-import-json" accept=".json,application/json" class="sr-only" />
+              </label>
+              <button class="btn btn-danger" id="btn-reset-all" style="margin-left:auto;">${ICONS.trash} Reset ข้อมูลทั้งหมด</button>
+            </div>
+          </div>
+
+          ${(state.aiState.activityFeed || []).length > 0 ? `
+            <div class="card stack">
+              <h2 class="section-title" style="margin:0;">บันทึกการทำงานอัตโนมัติล่าสุด</h2>
+              <div class="stack" style="gap:8px;">
+                ${state.aiState.activityFeed.slice(0, 5).map(a => `
+                  <div class="row-between" style="font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+                    <span><strong>${escapeHtml(a.title)}:</strong> ${escapeHtml(a.detail)}</span>
+                    <span class="hint">${new Date(a.at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function bindHistorySettingsEvents() {
+      document.querySelectorAll('[data-heat-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = btn.getAttribute('data-heat-date');
+          state.selectedHeatDate = state.selectedHeatDate === d ? null : d;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-log-obs]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const log = state.dailyLogs.find(l => l.id === btn.getAttribute('data-log-obs'));
+          if (log) openInObsidian(`${log.date}-POSN-Biology`, log.obsidianMarkdown || buildObsidianDailyMarkdown(log));
+        });
+      });
+
+      document.querySelectorAll('[data-log-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-log-del');
+          state.dailyLogs = state.dailyLogs.filter(l => l.id !== id);
+          saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+          showToast('ลบบันทึกวันนั้นเรียบร้อย');
+          render();
+        });
+      });
+
+      // AI provider change immediately updates UI fields
+      document.getElementById('set-ai-provider')?.addEventListener('change', (e) => {
+        const keyInput = document.getElementById('set-ai-key');
+        if (keyInput) state.settings.aiApiKey = keyInput.value.trim();
+        state.settings.aiProvider = e.target.value;
+        state.settings.aiModel = e.target.value === 'gemini' ? 'gemini-3.8-flash' : 'gpt-4o-mini';
+        render();
+      });
+
+      document.querySelectorAll('[data-ai-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-ai-preset');
+          if (p === 'openai') {
+            document.getElementById('set-ai-baseurl').value = 'https://api.openai.com/v1';
+            document.getElementById('set-ai-model').value = 'gpt-4o-mini';
+          } else if (p === 'openrouter') {
+            document.getElementById('set-ai-baseurl').value = 'https://openrouter.ai/api/v1';
+            document.getElementById('set-ai-model').value = 'openrouter/free';
+          } else if (p === 'groq') {
+            document.getElementById('set-ai-baseurl').value = 'https://api.groq.com/openai/v1';
+            document.getElementById('set-ai-model').value = 'qwen/qwen3.8-27b';
+          }
+          showToast(`ตั้งค่า Preset สำหรับ ${p.toUpperCase()} แล้ว อย่าลืมกดบันทึกนะ`);
+        });
+      });
+
+      const readAiFormIntoSettings = () => {
+        state.settings.aiAutoEnabled = Boolean(document.getElementById('set-ai-enabled')?.checked);
+        state.settings.aiProvider = document.getElementById('set-ai-provider')?.value || 'gemini';
+        state.settings.aiModel = (document.getElementById('set-ai-model')?.value || '').trim() || 'gemini-3.8-flash';
+        if (document.getElementById('set-ai-baseurl')) {
+          state.settings.aiBaseUrl = document.getElementById('set-ai-baseurl').value.trim() || 'https://api.openai.com/v1';
+        }
+        state.settings.aiApiKey = (document.getElementById('set-ai-key')?.value || '').trim();
+        state.settings.aiAutoOptions = {
+          autoDailyMission: Boolean(document.getElementById('opt-mission')?.checked),
+          autoFlashcardSync: Boolean(document.getElementById('opt-flashcard')?.checked),
+          autoObsidianPlan: Boolean(document.getElementById('opt-obsidian')?.checked),
+          autoErrorAnalyzer: Boolean(document.getElementById('opt-error')?.checked),
+          autoBlockerCoach: Boolean(document.getElementById('opt-blocker')?.checked)
+        };
+      };
+
+      document.getElementById('ai-settings-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        readAiFormIntoSettings();
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        showToast('บันทึกการตั้งค่า AI Automation แล้ว!');
+        render();
+      });
+
+      document.getElementById('btn-test-ai')?.addEventListener('click', async () => {
+        readAiFormIntoSettings();
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        if (!state.settings.aiApiKey) {
+          showToast('กรุณาวาง API Key ก่อนทดสอบการเชื่อมต่อนะ', 'amber');
+          return;
+        }
+        state.aiBusy.testConn = true;
+        render();
+        try {
+          const res = await callAIJson(
+            'ตอบกลับเป็น JSON ภาษาไทยสั้นๆ เท่านั้น: {"ok":true,"greeting":"ข้อความทักทายสั้นๆ"}',
+            'ทดสอบการเชื่อมต่อระบบ สอวน.ชีววิทยา'
+          );
+          showToast(`เชื่อมต่อ AI สำเร็จ! ${res?.greeting ? `(${res.greeting})` : ''}`);
+        } catch (err) {
+          showToast(`เชื่อมต่อไม่สำเร็จ: ${err.message.slice(0, 80)}`, 'error');
+        } finally {
+          state.aiBusy.testConn = false;
+          render();
+        }
+      });
+
+      document.getElementById('obsidian-buddy-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings.obsidianVaultName = (document.getElementById('set-obs-vault')?.value || '').trim();
+        state.settings.obsidianFolder = (document.getElementById('set-obs-folder')?.value || '').trim() || 'POSN-Biology/Daily';
+        state.settings.buddyEnabled = Boolean(document.getElementById('set-buddy-on')?.checked);
+        state.settings.buddyName = (document.getElementById('set-buddy-name')?.value || '').trim() || 'น้องใบไม้';
+        state.settings.buddyStyle = document.getElementById('set-buddy-style')?.value || 'sprout';
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        showToast('บันทึกการตั้งค่า Obsidian และเพื่อนตัวจิ๋วแล้ว!');
+        render();
+      });
+
+      document.getElementById('general-settings-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const examDate = document.getElementById('set-exam-date').value;
+        const targetH = Number(document.getElementById('set-target-h').value);
+        const stretchH = Number(document.getElementById('set-stretch-h').value);
+        if (isNaN(targetH) || targetH < 1 || isNaN(stretchH) || stretchH < 1) {
+          showToast('กรุณากรอกเป้าหมายชั่วโมงที่เป็นตัวเลขมากกว่า 0', 'error');
+          return;
+        }
+        if (stretchH < targetH) {
+          showToast('Stretch Goal ควรมากกว่าหรือเท่ากับเป้าหมายหลักนะ', 'amber');
+          return;
+        }
+        state.settings.examDate = examDate || DEFAULT_SETTINGS.examDate;
+        state.settings.weeklyTargetHours = targetH;
+        state.settings.weeklyStretchHours = stretchH;
+        state.settings.reminderWeekdayNote = document.getElementById('set-rem-wd').value.trim();
+        state.settings.reminderWeekendNote = document.getElementById('set-rem-we').value.trim();
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        showToast('บันทึกเป้าหมายและตารางเตือนใจเรียบร้อย!');
+        render();
+      });
+
+      document.getElementById('set-toggle-theme')?.addEventListener('click', () => {
+        applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
+        render();
+      });
+
+      // Export JSON
+      document.getElementById('btn-export-json')?.addEventListener('click', () => {
+        const stripKey = Boolean(document.getElementById('export-strip-key')?.checked);
+        const settingsCopy = { ...state.settings };
+        if (stripKey) settingsCopy.aiApiKey = '';
+        const payload = {
+          app: 'posn-biology-companion',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          settings: settingsCopy,
+          dailyLogs: state.dailyLogs,
+          topics: state.topics,
+          cards: state.cards,
+          aiState: state.aiState
+        };
+        downloadTextFile(`posn-biology-backup-${getLocalDateStr()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        showToast('ส่งออกไฟล์สำรอง .json เรียบร้อยแล้ว!');
+      });
+
+      // Import JSON with strict validation
+      document.getElementById('input-import-json')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed !== 'object') {
+              throw new Error('ไฟล์ไม่ใช่โครงสร้าง JSON ที่ถูกต้อง');
+            }
+            if (!Array.isArray(parsed.topics) || !Array.isArray(parsed.dailyLogs) || !Array.isArray(parsed.cards)) {
+              throw new Error('โครงสร้างข้อมูลไม่ครบ (ต้องมี topics, dailyLogs และ cards)');
+            }
+            // Validate topics shape
+            const validTopics = parsed.topics.every(t => t && typeof t.id === 'string' && typeof t.title === 'string');
+            if (!validTopics) {
+              throw new Error('ข้อมูลหัวข้อบทเรียน (topics) ในไฟล์ไม่ถูกต้อง');
+            }
+            const validLogs = parsed.dailyLogs.every(l => l && typeof l.date === 'string' && typeof l.minutes === 'number' && l.minutes >= 0);
+            if (!validLogs) {
+              throw new Error('ข้อมูลบันทึกการอ่าน (dailyLogs) ในไฟล์มีค่าไม่ถูกต้อง');
+            }
+
+            const preservedKey = state.settings.aiApiKey;
+            state.settings = {
+              ...DEFAULT_SETTINGS,
+              ...(parsed.settings || {}),
+              aiApiKey: parsed.settings?.aiApiKey || preservedKey,
+              aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions, ...(parsed.settings?.aiAutoOptions || {}) }
+            };
+            state.topics = parsed.topics;
+            state.dailyLogs = parsed.dailyLogs;
+            state.cards = parsed.cards;
+            state.aiState = { ...DEFAULT_AI_STATE, ...(parsed.aiState || {}) };
+
+            saveKey(STORAGE_KEYS.settings, state.settings);
+            saveKey(STORAGE_KEYS.topics, state.topics);
+            saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs);
+            saveKey(STORAGE_KEYS.cards, state.cards);
+            saveKey(STORAGE_KEYS.aiState, state.aiState);
+            applyTheme(state.settings.theme);
+            showToast('นำเข้าข้อมูลจากไฟล์ JSON สำเร็จแล้ว! 🎉');
+            render();
+          } catch (err) {
+            showToast(`นำเข้าไฟล์ไม่สำเร็จ: ${err.message}`, 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset all data with confirmation modal
+      document.getElementById('btn-reset-all')?.addEventListener('click', () => {
+        openModal(`
+          <div class="stack">
+            <h3 style="margin:0;color:var(--danger);">ยืนยันล้างข้อมูลทั้งหมด?</h3>
+            <p class="hint" style="margin:0;line-height:1.55;">
+              บันทึกการอ่านรายวัน, โน้ตใน Roadmap, Flashcards และค่าตั้งต้นทั้งหมดจะถูกรีเซ็ตกลับเป็นค่าเริ่มต้น (แนะนำให้กด Export JSON สำรองไว้ก่อน)
+            </p>
+            <div class="row" style="justify-content:flex-end;margin-top:8px;">
+              <button class="btn btn-outline" id="reset-cancel">ยกเลิก</button>
+              <button class="btn btn-danger" id="reset-confirm">ยืนยัน Reset ข้อมูล</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('reset-cancel')?.addEventListener('click', closeModal);
+        document.getElementById('reset-confirm')?.addEventListener('click', () => {
+          Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+          state.lastSavedLogId = null;
+          state.selectedHeatDate = null;
+          initData();
+          closeModal();
+          showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อย');
+          render();
+        });
+      });
+    }
+
+    /* ============================================================
+       14. MASTER RENDER & BOOTSTRAP
+       ============================================================ */
+    function render() {
+      renderNavigation();
+      const root = document.getElementById('app-root');
+      if (state.activeTab === 'dashboard') {
+        root.innerHTML = renderDashboard();
+        bindDashboardEvents();
+      } else if (state.activeTab === 'timer') {
+        root.innerHTML = renderTimer();
+        bindTimerEvents();
+      } else if (state.activeTab === 'checkin') {
+        root.innerHTML = renderCheckin();
+        bindCheckinEvents();
+      } else if (state.activeTab === 'roadmap') {
+        root.innerHTML = renderRoadmap();
+        bindRoadmapEvents();
+      } else if (state.activeTab === 'cards') {
+        root.innerHTML = renderCards();
+        bindCardsEvents();
+      } else {
+        root.innerHTML = renderHistorySettings();
+        bindHistorySettingsEvents();
+      }
+    }
+
+    function bootstrap() {
+      document.getElementById('brand-leaf-desktop').innerHTML = ICONS.leaf;
+      document.getElementById('brand-leaf-mobile').innerHTML = ICONS.leaf;
+
+      const toggleTheme = () => {
+        applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
+        render();
+      };
+      document.getElementById('desktop-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('mobile-theme-btn').addEventListener('click', toggleTheme);
+
+      initData();
+      render();
+    }
+
+    bootstrap();
+  })();
+  </script>
+</body>
+</html>
