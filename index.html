@@ -1257,7 +1257,8 @@
         errorAnalyzer: false,
         blockerCoach: false,
         testConn: false
-      }
+      },
+      aiTestResult: null
     };
 
     function safeLoad(key, fallback) {
@@ -1628,8 +1629,9 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
     }
 
     function extractJsonFromText(text) {
-      if (!text) throw new Error('คำตอบว่างเปล่า');
-      const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      if (!text) throw new Error('โมเดลส่งคำตอบว่างเปล่า');
+      const noThink = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '');
+      const cleaned = noThink.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
       const firstBrace = cleaned.indexOf('{');
       const lastBrace = cleaned.lastIndexOf('}');
       if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
@@ -1638,13 +1640,23 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
       return JSON.parse(cleaned);
     }
 
-    async function callAIJson(systemPrompt, userPrompt) {
+    function parseApiErrorMessage(status, rawText) {
+      try {
+        const j = JSON.parse(rawText);
+        const msg = j?.error?.message || j?.message || rawText;
+        return `HTTP ${status}: ${String(msg).slice(0, 220)}`;
+      } catch (e) {
+        return `HTTP ${status}: ${String(rawText || 'Unknown error').slice(0, 220)}`;
+      }
+    }
+
+    async function callAIJson(systemPrompt, userPrompt, overrideModel = null) {
       const { aiProvider, aiApiKey, aiModel, aiBaseUrl } = state.settings;
       const key = (aiApiKey || '').trim();
       if (!key) throw new Error('ยังไม่ได้ใส่ API Key');
 
       if (aiProvider === 'gemini') {
-        const model = (aiModel || 'gemini-3.8-flash').trim();
+        const model = String(overrideModel || aiModel || 'gemini-3.8-flash').trim().replace(/^models\//, '');
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
         const res = await fetch(url, {
           method: 'POST',
@@ -1653,30 +1665,37 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
             generationConfig: {
-              temperature: 0.4,
               responseMimeType: 'application/json'
             }
           })
         });
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
-          throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 140)}`);
+          const err = new Error(`Gemini (${model}) ${parseApiErrorMessage(res.status, errText)}`);
+          err.status = res.status;
+          throw err;
         }
         const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        return extractJsonFromText(rawText);
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const answerText = parts.filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text).join('\n').trim()
+          || parts.map(p => p?.text || '').join('\n').trim();
+        return extractJsonFromText(answerText);
       } else {
         const base = (aiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
-        const model = (aiModel || 'gpt-4o-mini').trim();
+        const model = String(overrideModel || aiModel || 'gpt-4o-mini').trim();
+        const headers = {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${key}`
+        };
+        if (base.includes('openrouter.ai')) {
+          headers['HTTP-Referer'] = window.location.origin || 'https://zenku10893-arch.github.io';
+          headers['X-Title'] = 'POSN Biology Companion';
+        }
         const res = await fetch(`${base}/chat/completions`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${key}`
-          },
+          headers,
           body: JSON.stringify({
             model,
-            temperature: 0.4,
             messages: [
               { role: 'system', content: systemPrompt },
               { role: 'user', content: userPrompt }
@@ -1685,11 +1704,36 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
         });
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
-          throw new Error(`API HTTP ${res.status}: ${errText.slice(0, 140)}`);
+          const err = new Error(`API (${model}) ${parseApiErrorMessage(res.status, errText)}`);
+          err.status = res.status;
+          throw err;
         }
         const data = await res.json();
         const rawText = data?.choices?.[0]?.message?.content || '';
         return extractJsonFromText(rawText);
+      }
+    }
+
+    async function discoverGeminiFallbackModels(key) {
+      const defaults = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-helium', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (!res.ok) return defaults;
+        const data = await res.json();
+        const names = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => String(m.name || '').replace(/^models\//, ''))
+          .filter(n => /gemini/i.test(n) && !/embedding|imagen|veo|tts|transcribe|live|image|robotics/i.test(n));
+        const preferred = [];
+        for (const d of defaults) {
+          if (names.includes(d)) preferred.push(d);
+        }
+        for (const n of names) {
+          if (!preferred.includes(n) && /flash|helium|hydrogen/i.test(n)) preferred.push(n);
+        }
+        return preferred.length > 0 ? preferred.slice(0, 6) : defaults;
+      } catch (e) {
+        return defaults;
       }
     }
 
@@ -3787,7 +3831,14 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
               </div>
             </div>
 
-            ${s.aiProvider === 'openai_compatible' ? `
+            ${s.aiProvider === 'gemini' ? `
+              <div class="row" style="gap:6px;">
+                <span class="hint">เลือกโมเดลฟรีด่วน:</span>
+                ${['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-helium', 'gemini-2.5-flash-lite'].map(m => `
+                  <button type="button" class="chip-btn ${s.aiModel === m ? 'selected' : ''}" data-gemini-model="${m}">${m}</button>
+                `).join('')}
+              </div>
+            ` : `
               <div class="field">
                 <label class="label">Base URL</label>
                 <input class="input" type="url" id="set-ai-baseurl" value="${escapeHtml(s.aiBaseUrl)}" placeholder="https://api.openai.com/v1" />
@@ -3797,7 +3848,7 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
                   <button type="button" class="chip-btn" data-ai-preset="groq">Groq</button>
                 </div>
               </div>
-            ` : ''}
+            `}
 
             <div class="field">
               <label class="label">API Key</label>
@@ -3815,10 +3866,18 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
 
             <div class="row-between">
               <button type="button" class="btn btn-outline btn-sm" id="btn-test-ai" ${state.aiBusy.testConn ? 'disabled' : ''}>
-                ${state.aiBusy.testConn ? '<span class="spinner"></span> กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI'}
+                ${state.aiBusy.testConn ? '<span class="spinner"></span> กำลังทดสอบและค้นหาโมเดล...' : 'ทดสอบการเชื่อมต่อ AI'}
               </button>
               <button type="submit" class="btn btn-primary btn-sm">บันทึกการตั้งค่า AI</button>
             </div>
+
+            ${state.aiTestResult ? `
+              <div style="padding:12px 14px;border-radius:12px;font-size:13px;background:${state.aiTestResult.ok ? 'var(--primary-soft)' : 'var(--danger-soft)'};color:${state.aiTestResult.ok ? 'var(--primary)' : 'var(--danger)'};word-break:break-word;">
+                <div style="font-weight:700;margin-bottom:3px;">${state.aiTestResult.ok ? '✅ เชื่อมต่อสำเร็จ' : '❌ เชื่อมต่อไม่สำเร็จ'}</div>
+                <div>${escapeHtml(state.aiTestResult.message)}</div>
+                ${state.aiTestResult.hint ? `<div style="margin-top:6px;color:var(--text);font-weight:500;">💡 ${escapeHtml(state.aiTestResult.hint)}</div>` : ''}
+              </div>
+            ` : ''}
           </form>
 
           <!-- Obsidian & Dorm Buddy Settings -->
@@ -3962,8 +4021,21 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
         const keyInput = document.getElementById('set-ai-key');
         if (keyInput) state.settings.aiApiKey = keyInput.value.trim();
         state.settings.aiProvider = e.target.value;
-        state.settings.aiModel = e.target.value === 'gemini' ? 'gemini-3.8-flash' : 'gpt-4o-mini';
+        state.settings.aiModel = e.target.value === 'gemini' ? 'gemini-3.8-flash' : 'openrouter/free';
+        state.aiTestResult = null;
         render();
+      });
+
+      document.querySelectorAll('[data-gemini-model]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-gemini-model');
+          const keyInput = document.getElementById('set-ai-key');
+          if (keyInput) state.settings.aiApiKey = keyInput.value.trim();
+          state.settings.aiModel = m;
+          saveKey(STORAGE_KEYS.settings, state.settings);
+          showToast(`เลือกโมเดล ${m} แล้ว`);
+          render();
+        });
       });
 
       document.querySelectorAll('[data-ai-preset]').forEach(btn => {
@@ -4010,21 +4082,80 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
 
       document.getElementById('btn-test-ai')?.addEventListener('click', async () => {
         readAiFormIntoSettings();
-        saveKey(STORAGE_KEYS.settings, state.settings);
-        if (!state.settings.aiApiKey) {
+        const key = state.settings.aiApiKey;
+        if (!key) {
           showToast('กรุณาวาง API Key ก่อนทดสอบการเชื่อมต่อนะ', 'amber');
           return;
         }
+        // Auto-detect provider if user pasted a known key prefix under the wrong provider
+        let autoSwitchedNote = '';
+        if (key.startsWith('gsk_') && state.settings.aiProvider !== 'openai_compatible') {
+          state.settings.aiProvider = 'openai_compatible';
+          state.settings.aiBaseUrl = 'https://api.groq.com/openai/v1';
+          state.settings.aiModel = 'qwen/qwen3.8-27b';
+          autoSwitchedNote = ' (ตรวจพบคีย์ของ Groq เลยสลับค่าให้ให้อัตโนมัติ)';
+        } else if (key.startsWith('sk-or-') && state.settings.aiProvider !== 'openai_compatible') {
+          state.settings.aiProvider = 'openai_compatible';
+          state.settings.aiBaseUrl = 'https://openrouter.ai/api/v1';
+          state.settings.aiModel = 'openrouter/free';
+          autoSwitchedNote = ' (ตรวจพบคีย์ของ OpenRouter เลยสลับค่าให้ให้อัตโนมัติ)';
+        } else if (key.startsWith('AIza') && state.settings.aiProvider !== 'gemini') {
+          state.settings.aiProvider = 'gemini';
+          state.settings.aiModel = 'gemini-3.8-flash';
+          autoSwitchedNote = ' (ตรวจพบคีย์ของ Google Gemini เลยสลับค่าให้ให้อัตโนมัติ)';
+        }
+
+        saveKey(STORAGE_KEYS.settings, state.settings);
         state.aiBusy.testConn = true;
+        state.aiTestResult = null;
         render();
+
+        const testSys = 'ตอบกลับเป็น JSON ภาษาไทยสั้นๆ เท่านั้น: {"ok":true,"greeting":"ข้อความทักทายสั้นๆ"}';
+        const testPrompt = 'ทดสอบการเชื่อมต่อระบบ สอวน.ชีววิทยา';
         try {
-          const res = await callAIJson(
-            'ตอบกลับเป็น JSON ภาษาไทยสั้นๆ เท่านั้น: {"ok":true,"greeting":"ข้อความทักทายสั้นๆ"}',
-            'ทดสอบการเชื่อมต่อระบบ สอวน.ชีววิทยา'
-          );
-          showToast(`เชื่อมต่อ AI สำเร็จ! ${res?.greeting ? `(${res.greeting})` : ''}`);
-        } catch (err) {
-          showToast(`เชื่อมต่อไม่สำเร็จ: ${err.message.slice(0, 80)}`, 'error');
+          const res = await callAIJson(testSys, testPrompt);
+          state.aiTestResult = {
+            ok: true,
+            message: `ใช้งานโมเดล ${state.settings.aiModel} ได้ปกติ!${res?.greeting ? ` — "${res.greeting}"` : ''}${autoSwitchedNote}`,
+            hint: ''
+          };
+          showToast(`เชื่อมต่อ AI สำเร็จ! (${state.settings.aiModel})`);
+        } catch (firstErr) {
+          // If Gemini failed due to model/400/404/429, try auto-discovering a working free model
+          let recovered = false;
+          if (state.settings.aiProvider === 'gemini' && firstErr.status !== 401 && firstErr.status !== 403) {
+            const candidates = (await discoverGeminiFallbackModels(key)).filter(m => m !== state.settings.aiModel);
+            for (const cand of candidates.slice(0, 4)) {
+              try {
+                const res2 = await callAIJson(testSys, testPrompt, cand);
+                state.settings.aiModel = cand;
+                saveKey(STORAGE_KEYS.settings, state.settings);
+                state.aiTestResult = {
+                  ok: true,
+                  message: `เปลี่ยนมาใช้โมเดล ${cand} ที่รองรับกับคีย์นี้ให้โดยอัตโนมัติแล้ว!${res2?.greeting ? ` — "${res2.greeting}"` : ''}`,
+                  hint: ''
+                };
+                showToast(`เชื่อมต่อสำเร็จด้วยโมเดล ${cand}!`);
+                recovered = true;
+                break;
+              } catch (e2) {
+                // try next candidate
+              }
+            }
+          }
+          if (!recovered) {
+            const msg = String(firstErr.message || firstErr);
+            let hint = 'ลองตรวจสอบว่าวาง API Key ครบไม่มีเว้นวรรค หรือลองสลับชื่อโมเดลด้านบนแล้วกดทดสอบอีกครั้ง';
+            if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
+              hint = 'เบราว์เซอร์ไม่สามารถส่งคำขอออกเน็ตได้ (อาจเกิดจากเปิดในหน้าพรีวิวแชต, เน็ตหอพักบล็อก หรือส่วนขยายบล็อกโฆษณา) ลองเปิดผ่าน Chrome/Safari โดยตรงที่ลิงก์ GitHub Pages';
+            } else if (/401|403|API_KEY_INVALID|API key not valid|Blocked/i.test(msg)) {
+              hint = 'API Key ไม่ถูกต้องหรือถูกปิดใช้งาน ลองสร้างคีย์ใหม่ที่ Google AI Studio (aistudio.google.com/apikey) หรือ Groq (console.groq.com/keys)';
+            } else if (/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) {
+              hint = 'โควตาของโมเดลนี้เต็มชั่วคราว ลองกดเลือกโมเดลฟรีตัวอื่นด้านบน (เช่น gemini-3.5-flash-lite) หรือรอ 1 นาทีแล้วลองใหม่';
+            }
+            state.aiTestResult = { ok: false, message: msg, hint };
+            showToast('เชื่อมต่อ AI ไม่สำเร็จ ดูรายละเอียดในกล่องสีแดงด้านล่างนะ', 'error');
+          }
         } finally {
           state.aiBusy.testConn = false;
           render();
