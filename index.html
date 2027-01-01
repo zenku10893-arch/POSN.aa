@@ -1583,14 +1583,19 @@ ${tomorrowPlanText || '- ทวน Flashcard ที่ถึงกำหนด 3
     function openInObsidian(filename, content) {
       const folder = (state.settings.obsidianFolder || 'POSN-Biology/Daily').replace(/^\/+|\/+$/g, '');
       const fullPath = folder ? `${folder}/${filename}` : filename;
-      const params = new URLSearchParams();
+      const parts = [];
       if (state.settings.obsidianVaultName && state.settings.obsidianVaultName.trim()) {
-        params.set('vault', state.settings.obsidianVaultName.trim());
+        parts.push(`vault=${encodeURIComponent(state.settings.obsidianVaultName.trim())}`);
       }
-      params.set('file', fullPath);
-      params.set('content', content);
-      const uri = `obsidian://new?${params.toString()}`;
-      window.open(uri, '_self');
+      parts.push(`file=${encodeURIComponent(fullPath)}`);
+      parts.push(`content=${encodeURIComponent(content)}`);
+      const uri = `obsidian://new?${parts.join('&')}`;
+      const a = document.createElement('a');
+      a.href = uri;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       showToast('กำลังส่งโน้ตไปยังแอป Obsidian...');
     }
 
