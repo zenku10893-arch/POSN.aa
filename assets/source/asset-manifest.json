@@ -1,0 +1,57 @@
+{
+  "sheet": "posn_companion_sheet.jpg",
+  "assets": [
+    {
+      "filename": "companion-welcome.png",
+      "source_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "dimensions": "256x256",
+      "transparent": true,
+      "purpose": "Dashboard welcome hero & greeting",
+      "bytes": 47066
+    },
+    {
+      "filename": "companion-focus.png",
+      "source_cell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "dimensions": "256x256",
+      "transparent": true,
+      "purpose": "Focus timer & empty today state",
+      "bytes": 61954
+    },
+    {
+      "filename": "companion-success.png",
+      "source_cell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "dimensions": "256x256",
+      "transparent": true,
+      "purpose": "Task / check-in / quiz completion feedback",
+      "bytes": 54865
+    },
+    {
+      "filename": "companion-rest.png",
+      "source_cell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "dimensions": "256x256",
+      "transparent": true,
+      "purpose": "Survival mode & shame-free reschedule state",
+      "bytes": 53477
+    }
+  ]
+}
