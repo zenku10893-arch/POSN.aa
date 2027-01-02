@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'posn-bio-pwa-v1';
+const CACHE_NAME = 'posn-bio-pwa-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',

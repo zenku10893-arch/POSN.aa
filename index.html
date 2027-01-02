@@ -1505,6 +1505,370 @@
       flex-shrink: 0;
     }
 
+    /* ============================================================
+       DESKTOP MATE STAGE, SPRITES & BUBBLES
+       ============================================================ */
+    .top-mate-btn { position: relative; }
+    .mate-on-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--primary);
+      border: 1.5px solid var(--card);
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .mate-on-dot { background: var(--primary); }
+
+    @media (max-width: 420px) {
+      .top-bar {
+        padding-left: calc(10px + env(safe-area-inset-left, 0px));
+        padding-right: calc(10px + env(safe-area-inset-right, 0px));
+        gap: 6px;
+      }
+      .top-bar-left { gap: 7px; }
+      .top-bar-avatar { width: 32px !important; height: 32px !important; border-radius: 9px !important; }
+      .top-bar-avatar img { width: 26px !important; height: 26px !important; }
+      .top-bar:has(.install-chip) .top-bar-avatar { display: none; }
+      .top-bar-title { font-size: 18px; }
+      .top-bar-actions { gap: 4px; }
+      .install-chip-btn { padding: 0; width: 44px; justify-content: center; }
+      .install-chip-label { display: none; }
+      .install-chip-close { width: 44px; }
+    }
+
+    .mate-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+      bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+      z-index: 32;
+      overflow: hidden;
+    }
+    @media (min-width: 960px) {
+      .mate-stage { bottom: 0; }
+    }
+
+    .mate-entity {
+      --mate-size: 64px;
+      --mate-accent: #14753A;
+      --dir: 1;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: var(--mate-size);
+      height: calc(var(--mate-size) + 8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: grab;
+      will-change: transform;
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+    .mate-entity.size-sm { --mate-size: 52px; }
+    .mate-entity.size-md { --mate-size: 64px; }
+    .mate-entity.size-lg { --mate-size: 78px; }
+    .mate-entity.is-dragging {
+      cursor: grabbing;
+      z-index: 40;
+    }
+    .mate-entity:active .mate-anim-box { transform: scale(0.95); }
+
+    .mate-sprite-wrap {
+      width: var(--mate-size);
+      height: var(--mate-size);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform: scaleX(var(--dir, 1));
+      position: relative;
+    }
+    .mate-anim-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: center bottom;
+      position: relative;
+    }
+
+    .mate-mascot-img,
+    .mate-sticker-img {
+      width: var(--mate-size);
+      height: var(--mate-size);
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(19, 37, 27, 0.2));
+    }
+
+    /* Chibi Photo Character */
+    .mate-chibi {
+      width: var(--mate-size);
+      height: var(--mate-size);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(19, 37, 27, 0.2));
+    }
+    .mate-chibi-head {
+      width: 60%;
+      height: 60%;
+      border-radius: 50%;
+      border: 2.5px solid var(--mate-accent);
+      background: var(--card);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      margin-bottom: -6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mate-chibi-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mate-chibi-initial {
+      font-weight: 800;
+      font-size: calc(var(--mate-size) * 0.28);
+      color: var(--mate-accent);
+      line-height: 1;
+    }
+    .mate-chibi-body-svg {
+      width: 68%;
+      height: 46%;
+      display: block;
+      overflow: visible;
+      z-index: 1;
+    }
+    .mate-chibi-headphones {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 52%;
+      z-index: 3;
+      color: #13251B;
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .mate-chibi-headphones { color: #EEF7F1; }
+
+    .mate-study-badge {
+      position: absolute;
+      bottom: 2px;
+      right: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--primary-soft-text);
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      z-index: 4;
+      transform: scaleX(var(--dir, 1));
+    }
+
+    .mate-zzz {
+      position: absolute;
+      top: -10px;
+      right: 2px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-soft-text);
+      opacity: 0;
+      pointer-events: none;
+      transform: scaleX(var(--dir, 1));
+    }
+    .mate-entity[data-state="sleep"] .mate-zzz {
+      animation: mateZzzFloat 2.1s ease-in-out infinite;
+    }
+    .mate-entity[data-state="sleep"] .mate-anim-box {
+      transform: rotate(-7deg) translateY(3px) scaleY(0.95);
+    }
+
+    .mate-entity[data-state="walk"] .mate-anim-box {
+      animation: mateWalkBob 0.44s ease-in-out infinite;
+    }
+    .mate-entity[data-state="walk"] .mate-leg-l {
+      transform-origin: 18px 20px;
+      animation: mateLegSwingL 0.44s ease-in-out infinite;
+    }
+    .mate-entity[data-state="walk"] .mate-leg-r {
+      transform-origin: 30px 20px;
+      animation: mateLegSwingR 0.44s ease-in-out infinite;
+    }
+    .mate-entity[data-state="idle"] .mate-anim-box,
+    .mate-entity[data-state="sit"] .mate-anim-box,
+    .mate-entity[data-state="study"] .mate-anim-box {
+      animation: mateIdleBreathe 2.8s ease-in-out infinite;
+    }
+    .mate-entity[data-state="celebrate"] .mate-anim-box {
+      animation: mateCelebrateHop 0.55s ease-in-out infinite;
+    }
+    .mate-entity[data-state="land"] .mate-anim-box {
+      animation: mateLandSquash 0.24s ease-out 1;
+    }
+    .mate-entity[data-state="drag"] .mate-anim-box {
+      transform: scale(1.06) rotate(-4deg);
+    }
+
+    @keyframes mateWalkBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    @keyframes mateIdleBreathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(0.97) scaleX(1.02); }
+    }
+    @keyframes mateCelebrateHop {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      45% { transform: translateY(-12px) scaleY(1.06); }
+      85% { transform: translateY(0) scaleY(0.93) scaleX(1.05); }
+    }
+    @keyframes mateLandSquash {
+      0% { transform: scaleY(0.84) scaleX(1.12); }
+      55% { transform: scaleY(1.06) scaleX(0.96); }
+      100% { transform: scaleY(1) scaleX(1); }
+    }
+    @keyframes mateLegSwingL {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes mateLegSwingR {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes mateZzzFloat {
+      0% { opacity: 0; transform: scaleX(var(--dir, 1)) translate(0, 6px) scale(0.85); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: scaleX(var(--dir, 1)) translate(8px, -16px) scale(1.1); }
+    }
+
+    .mate-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .mate-particle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      color: var(--danger);
+      animation: mateParticlePop 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes mateParticlePop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--px, 0px)), -28px) scale(1.15); }
+    }
+
+    .mate-bubble {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 92px;
+      max-width: 196px;
+      width: max-content;
+      padding: 7px 11px;
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 4px 12px rgba(19, 37, 27, 0.16);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      word-break: break-word;
+      pointer-events: none;
+      z-index: 42;
+      animation: fadeSlide 0.18s ease-out;
+    }
+    .mate-bubble.align-left { left: 0; transform: translateX(0); }
+    .mate-bubble.align-right { left: auto; right: 0; transform: translateX(0); }
+    .mate-bubble-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-soft-text);
+      margin-bottom: 1px;
+    }
+
+    /* Mate Manager Sheet & Swatches */
+    .mate-preview-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 108px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      padding: 10px;
+    }
+    .mate-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+    }
+    .mate-row-avatar {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      --mate-size: 46px;
+    }
+    .color-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(44px, 1fr));
+      gap: 8px;
+    }
+    .color-swatch {
+      width: 100%;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      border: 2.5px solid transparent;
+      transition: transform var(--ease-fast);
+    }
+    .color-swatch:active { transform: scale(0.92); }
+    .color-swatch.selected {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px var(--card) inset;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1548,6 +1912,8 @@
       </main>
 
       <div id="fab-root"></div>
+
+      <div id="mate-stage" class="mate-stage" aria-label="เพื่อนเดินเล่น"></div>
 
       <nav class="bottom-nav" id="mobile-nav" aria-label="เมนูหลัก"></nav>
     </div>
@@ -1832,8 +2198,88 @@
       obsidianVaultName: '',
       obsidianFolder: 'POSN-Biology/Daily',
       buddyEnabled: true,
-      buddyName: 'น้องใบไม้'
+      buddyName: 'น้องใบไม้',
+      desktopMateEnabled: true,
+      desktopMateFocusQuiet: true,
+      desktopMateSize: 'md',
+      desktopMates: null
     };
+
+    const MATE_COLORS = [
+      { id: '#14753A', label: 'เขียวใบไม้' },
+      { id: '#1D4ED8', label: 'น้ำเงิน' },
+      { id: '#D97706', label: 'ส้มอำพัน' },
+      { id: '#C62828', label: 'แดง' },
+      { id: '#7C3AED', label: 'ม่วง' },
+      { id: '#0F766E', label: 'เขียวมิ้นต์' }
+    ];
+    const MAX_ACTIVE_MATES = 5;
+    const MAX_TOTAL_MATES = 12;
+    const MAX_GIF_BYTES = 320 * 1024;
+    const DEFAULT_MATE_PHRASES = [
+      'เริ่มแค่ 2 นาทีก็ได้นะ',
+      'พักดื่มน้ำหน่อยไหม',
+      'ค่อยๆ เก็บทีละบท เก่งมาก',
+      'วางมือถือห่างตัวแป๊บเดียว',
+      'วันนี้ไม่เป็นศูนย์ก็ชนะแล้ว'
+    ];
+    const DEFAULT_FRIEND_PHRASES = [
+      'อ่านบทไหนอยู่ สู้ๆ นะ',
+      'ทำได้แน่นอน ไปต่อเลย',
+      'พักสายตาแป๊บ แล้วลุยต่อ'
+    ];
+
+    function getDefaultDesktopMates(buddyName) {
+      return [{
+        id: 'mate_leaf',
+        name: (buddyName || 'น้องใบไม้').trim() || 'น้องใบไม้',
+        kind: 'mascot',
+        avatarDataUrl: '',
+        accentColor: '#14753A',
+        phrases: [...DEFAULT_MATE_PHRASES],
+        active: true,
+        isDefault: true
+      }];
+    }
+
+    function normalizeDesktopMates(rawList, buddyName) {
+      const validKinds = new Set(['mascot', 'chibi_photo', 'sticker']);
+      const validColors = new Set(MATE_COLORS.map(c => c.id));
+      let list = Array.isArray(rawList) ? rawList.filter(x => x && typeof x === 'object').map((m) => {
+        const kind = validKinds.has(m.kind) ? m.kind : 'mascot';
+        const phrases = Array.isArray(m.phrases)
+          ? m.phrases.map(p => String(p || '').trim()).filter(Boolean).slice(0, 12)
+          : [];
+        return {
+          id: String(m.id || uid('mate')),
+          name: String(m.name || '').trim().slice(0, 16) || 'เพื่อน',
+          kind,
+          avatarDataUrl: typeof m.avatarDataUrl === 'string' && m.avatarDataUrl.startsWith('data:image/') ? m.avatarDataUrl : '',
+          accentColor: validColors.has(m.accentColor) ? m.accentColor : '#14753A',
+          phrases: phrases.length > 0 ? phrases : [...DEFAULT_FRIEND_PHRASES],
+          active: Boolean(m.active),
+          isDefault: Boolean(m.isDefault || m.id === 'mate_leaf')
+        };
+      }) : [];
+
+      let def = list.find(m => m.id === 'mate_leaf');
+      if (!def) {
+        def = getDefaultDesktopMates(buddyName)[0];
+        list.unshift(def);
+      } else {
+        def.isDefault = true;
+      }
+
+      if (list.length > MAX_TOTAL_MATES) list = list.slice(0, MAX_TOTAL_MATES);
+      let activeCount = 0;
+      for (const m of list) {
+        if (m.active) {
+          if (activeCount < MAX_ACTIVE_MATES) activeCount++;
+          else m.active = false;
+        }
+      }
+      return list;
+    }
 
     const DEFAULT_AI_STATE = {
       dailyMission: null,
@@ -1886,7 +2332,13 @@
       search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
       checkCircle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
       xCircle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
-      leaf: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+      leaf: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+      mate: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 6c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5Z"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M9.5 16c1.2 1 3.8 1 5 0"/></svg>',
+      image: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
+      heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+      bookMini: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+      eyeOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>'
     };
 
     /* ============================================================
@@ -1986,8 +2438,14 @@
     }
 
     function saveKey(key, data) {
-      try { localStorage.setItem(key, JSON.stringify(data)); }
-      catch (e) { showToast('บันทึกข้อมูลไม่สำเร็จ', 'error'); }
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+      } catch (e) {
+        const isQuota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22);
+        showToast(isQuota ? 'พื้นที่เก็บข้อมูลเต็ม ลองลบรูปที่ไม่ได้ใช้' : 'บันทึกข้อมูลไม่สำเร็จ', 'error');
+        return false;
+      }
     }
 
     function computeDefaultExpandedUnits() {
@@ -2007,6 +2465,8 @@
       state.settings = ls
         ? { ...DEFAULT_SETTINGS, ...ls, aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions, ...(ls.aiAutoOptions || {}) } }
         : { ...DEFAULT_SETTINGS, aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions } };
+      state.settings.desktopMateSize = ['sm', 'md', 'lg'].includes(state.settings.desktopMateSize) ? state.settings.desktopMateSize : 'md';
+      state.settings.desktopMates = normalizeDesktopMates(state.settings.desktopMates, state.settings.buddyName);
 
       const lt = safeLoad(STORAGE_KEYS.topics, null);
       state.topics = Array.isArray(lt) && lt.length > 0 ? lt : SEED_TOPICS.map(t => ({ ...t }));
@@ -2068,6 +2528,7 @@
 
     function showToast(message, type = 'normal', undoCallback = null) {
       const root = document.getElementById('toast-root');
+      while (root.children.length > 0) root.firstChild.remove();
       const el = document.createElement('div');
       const cls = type === 'error' ? 'toast-error' : type === 'amber' ? 'toast-amber' : type === 'success' ? 'toast-success' : '';
       el.className = `toast ${cls}`;
@@ -2974,6 +3435,7 @@
       task.completedAt = task.done ? new Date().toISOString() : null;
       saveKey(STORAGE_KEYS.tasks, state.tasks);
       if (task.done) {
+        notifyMatesEvent('celebrate', 'เสร็จอีกข้อแล้ว เก่งมาก');
         const short = task.title.length > 26 ? task.title.slice(0, 26).trim() + '…' : task.title;
         showToast(`เสร็จ "${short}"`, 'success', () => {
           task.done = prevDone;
@@ -3119,6 +3581,7 @@
       if (t.intervalId) clearInterval(t.intervalId);
       t.intervalId = setInterval(syncTimerFromClock, 250);
       requestWakeLock();
+      notifyMatesEvent('focus_start');
       render();
     }
 
@@ -3136,11 +3599,15 @@
       t.endAtMs = null;
       if (t.intervalId) { clearInterval(t.intervalId); t.intervalId = null; }
       releaseWakeLock();
-      if (shouldRender) render();
+      if (shouldRender) {
+        notifyMatesEvent('focus_end');
+        render();
+      }
     }
 
     function resetTimer() {
       pauseTimer(false);
+      notifyMatesEvent('focus_end');
       state.timer.remainingSec = state.timer.durationSec;
       state.timer.remainingAtStartSec = state.timer.durationSec;
       state.timer.accumulatedSec = 0;
@@ -3164,6 +3631,7 @@
 
     function onTimerFinished() {
       pauseTimer(false);
+      notifyMatesEvent('celebrate', 'โฟกัสครบเวลาแล้ว สุดยอด');
       if (state.timer.mode === 'ignition') {
         openModal(`
           <div class="stack" style="text-align:center;align-items:center;">
@@ -3257,11 +3725,972 @@
       settings: 'ตั้งค่า'
     };
 
+    /* ============================================================
+       9B. DESKTOP MATE ENGINE ("เพื่อนเดินเล่น")
+       ============================================================ */
+    const mateMotionMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const mateRuntime = {
+      actors: [],
+      rafId: null,
+      lastTs: 0,
+      reducedMotion: Boolean(mateMotionMq && mateMotionMq.matches),
+      lastPairChatMs: 0,
+      initialized: false
+    };
+
+    const MATE_DROP_LINES = ['ลงจอดเรียบร้อย', 'ว้าย ลอยได้ด้วย', 'จับได้แล้ว'];
+    const MATE_KIND_LABELS = { mascot: 'มาสคอต', chibi_photo: 'ตัวจิ๋ว', sticker: 'สติกเกอร์' };
+
+    function getMatePixelSize() {
+      const sz = state.settings?.desktopMateSize || 'md';
+      return sz === 'sm' ? 52 : sz === 'lg' ? 78 : 64;
+    }
+
+    function getMateStageMetrics() {
+      const stage = document.getElementById('mate-stage');
+      const stageW = stage ? stage.clientWidth : window.innerWidth;
+      const stageH = stage ? stage.clientHeight : Math.max(240, window.innerHeight - 120);
+      const size = getMatePixelSize();
+      const fabGuardRight = state.activeTab === 'dashboard' ? 124 : 10;
+      const maxWalkX = Math.max(12, stageW - size - fabGuardRight);
+      const maxDragX = Math.max(8, stageW - size - 8);
+      const maxDragY = Math.max(0, stageH - size - 20);
+      return { stage, stageW, stageH, size, maxWalkX, maxDragX, maxDragY };
+    }
+
+    function getVisualMoodForActor(actorState) {
+      if (actorState === 'study') return 'study';
+      if (actorState === 'sleep') return 'sleep';
+      if (actorState === 'celebrate') return 'celebrate';
+      return 'normal';
+    }
+
+    function buildMateSpriteHtml(mate, mood = 'normal', isPreview = false) {
+      const safeName = escapeHtml(mate.name || 'เพื่อน');
+      const initial = escapeHtml((mate.name || 'พ').trim().charAt(0).toUpperCase());
+      const accent = escapeHtml(mate.accentColor || '#14753A');
+      const isStudy = mood === 'study';
+
+      if (mate.kind === 'mascot') {
+        let src = MASCOT_ASSETS.welcome;
+        if (mood === 'study') src = MASCOT_ASSETS.focus;
+        else if (mood === 'sleep') src = MASCOT_ASSETS.rest;
+        else if (mood === 'celebrate') src = MASCOT_ASSETS.success;
+        return `<img src="${src}" alt="" class="mate-mascot-img" draggable="false" />`;
+      }
+
+      if (mate.kind === 'sticker' && mate.avatarDataUrl) {
+        return `
+          <img src="${mate.avatarDataUrl}" alt="${safeName}" class="mate-sticker-img" draggable="false" />
+          ${isStudy && !isPreview ? `<span class="mate-study-badge" aria-hidden="true">${ICONS.bookMini}</span>` : ''}
+        `;
+      }
+
+      return `
+        <div class="mate-chibi" style="--mate-accent:${accent};">
+          ${isStudy ? `
+            <svg class="mate-chibi-headphones" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+              <path d="M12 28C12 14 21 6 32 6C43 6 52 14 52 28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="6" y="21" width="9" height="16" rx="4.5" fill="currentColor"/>
+              <rect x="49" y="21" width="9" height="16" rx="4.5" fill="currentColor"/>
+            </svg>
+          ` : ''}
+          <div class="mate-chibi-head">
+            ${mate.avatarDataUrl
+              ? `<img src="${mate.avatarDataUrl}" alt="${safeName}" class="mate-chibi-photo" draggable="false" />`
+              : `<span class="mate-chibi-initial">${initial}</span>`}
+          </div>
+          <svg class="mate-chibi-body-svg" viewBox="0 0 48 30" aria-hidden="true">
+            <rect class="mate-leg-l" x="14" y="19" width="8" height="10" rx="4" fill="#1F2937"/>
+            <rect class="mate-leg-r" x="26" y="19" width="8" height="10" rx="4" fill="#1F2937"/>
+            <path d="M10 10C10 5.5 14 3 24 3C34 3 38 5.5 38 10L40 21C40 22.7 38.7 24 37 24H11C9.3 24 8 22.7 8 21L10 10Z" fill="${accent}" stroke="rgba(19,37,27,0.32)" stroke-width="1.5"/>
+            <path d="M19 4C19 7 29 7 29 4" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="4" y="9" width="6.5" height="11" rx="3.2" fill="${accent}" stroke="rgba(19,37,27,0.28)" stroke-width="1.2"/>
+            <rect x="37.5" y="9" width="6.5" height="11" rx="3.2" fill="${accent}" stroke="rgba(19,37,27,0.28)" stroke-width="1.2"/>
+          </svg>
+          ${isStudy && !isPreview ? `<span class="mate-study-badge" aria-hidden="true">${ICONS.bookMini}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function showActorBubble(actor, text, durationMs = 3200) {
+      if (!actor || !actor.bubbleEl || !text) return;
+      actor.bubbleEl.innerHTML = `<span class="mate-bubble-name">${escapeHtml(actor.mate.name)}</span>${escapeHtml(text)}`;
+      actor.bubbleEl.hidden = false;
+      actor.bubbleUntilMs = Date.now() + durationMs;
+      updateActorBubbleAlignment(actor, getMateStageMetrics());
+    }
+
+    function updateActorBubbleAlignment(actor, metrics) {
+      if (!actor.bubbleEl) return;
+      actor.bubbleEl.classList.remove('align-left', 'align-right');
+      if (actor.x < 92) actor.bubbleEl.classList.add('align-left');
+      else if (actor.x > metrics.stageW - metrics.size - 92) actor.bubbleEl.classList.add('align-right');
+    }
+
+    function spawnActorParticles(actor, count = 2) {
+      if (!actor.particlesEl || mateRuntime.reducedMotion) return;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'mate-particle';
+        span.style.setProperty('--px', `${(i === 0 ? -12 : 12) + (Math.random() * 6 - 3)}px`);
+        span.style.color = i % 2 === 0 ? 'var(--danger)' : 'var(--amber)';
+        span.innerHTML = i % 2 === 0 ? ICONS.heart : ICONS.sparkles;
+        actor.particlesEl.appendChild(span);
+        setTimeout(() => span.remove(), 700);
+      }
+    }
+
+    function applyActorVisuals(actor) {
+      const szClass = `size-${state.settings?.desktopMateSize || 'md'}`;
+      actor.el.classList.remove('size-sm', 'size-md', 'size-lg');
+      actor.el.classList.add(szClass);
+      actor.el.style.setProperty('--dir', String(actor.dir));
+      actor.el.style.setProperty('--mate-accent', actor.mate.accentColor || '#14753A');
+      actor.el.setAttribute('data-state', actor.state);
+      actor.el.style.transform = `translate3d(${actor.x.toFixed(1)}px, ${(-actor.y).toFixed(1)}px, 0)`;
+
+      const mood = getVisualMoodForActor(actor.state);
+      if (actor.lastMood !== mood) {
+        actor.lastMood = mood;
+        actor.animBoxEl.innerHTML = buildMateSpriteHtml(actor.mate, mood, false);
+      }
+    }
+
+    function isFocusQuietActive() {
+      return Boolean(state.timer.running && state.settings.desktopMateFocusQuiet);
+    }
+
+    function triggerMateTap(actor) {
+      const quiet = isFocusQuietActive();
+      const phrases = Array.isArray(actor.mate.phrases) && actor.mate.phrases.length > 0 ? actor.mate.phrases : DEFAULT_FRIEND_PHRASES;
+      const msg = quiet ? 'โฟกัสอยู่นะ สู้ๆ' : phrases[actor.phraseIdx % phrases.length];
+      actor.phraseIdx = (actor.phraseIdx + 1) % phrases.length;
+      showActorBubble(actor, msg, quiet ? 2400 : 3200);
+      spawnActorParticles(actor, quiet ? 1 : 2);
+      if (!quiet && actor.state !== 'drag' && actor.state !== 'fall') {
+        actor.state = 'celebrate';
+        actor.stateTimer = 1.6;
+        applyActorVisuals(actor);
+      }
+    }
+
+    function bindActorPointerEvents(actor) {
+      let dragPointerId = null;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startX = 0;
+      let startY = 0;
+      let moved = false;
+
+      actor.el.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        dragPointerId = e.pointerId;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startX = actor.x;
+        startY = actor.y;
+        moved = false;
+        try { actor.el.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      actor.el.addEventListener('pointermove', (e) => {
+        if (dragPointerId !== e.pointerId) return;
+        const dx = e.clientX - startClientX;
+        const dy = e.clientY - startClientY;
+        if (!moved && Math.hypot(dx, dy) > 6) {
+          moved = true;
+          actor.state = 'drag';
+          actor.vx = 0;
+          actor.vy = 0;
+          actor.el.classList.add('is-dragging');
+        }
+        if (moved) {
+          const metrics = getMateStageMetrics();
+          actor.x = Math.max(8, Math.min(metrics.maxDragX, startX + dx));
+          actor.y = Math.max(0, Math.min(metrics.maxDragY, startY - dy));
+          actor.dir = dx < -2 ? -1 : dx > 2 ? 1 : actor.dir;
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (dragPointerId !== e.pointerId) return;
+        try { actor.el.releasePointerCapture(e.pointerId); } catch (err) {}
+        dragPointerId = null;
+        actor.el.classList.remove('is-dragging');
+        if (!moved) {
+          triggerMateTap(actor);
+        } else if (actor.y > 4) {
+          actor.state = 'fall';
+          actor.vy = 0;
+          applyActorVisuals(actor);
+        } else {
+          actor.y = 0;
+          actor.state = isFocusQuietActive() ? 'study' : 'land';
+          actor.stateTimer = isFocusQuietActive() ? 999 : 0.28;
+          showActorBubble(actor, MATE_DROP_LINES[Math.floor(Math.random() * MATE_DROP_LINES.length)], 2200);
+          applyActorVisuals(actor);
+        }
+      };
+
+      actor.el.addEventListener('pointerup', finishPointer);
+      actor.el.addEventListener('pointercancel', finishPointer);
+      actor.el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerMateTap(actor);
+        }
+      });
+    }
+
+    function createActorDom(mate, x, idx) {
+      const el = document.createElement('div');
+      el.className = `mate-entity size-${state.settings?.desktopMateSize || 'md'}`;
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('data-mate-id', mate.id);
+      el.setAttribute('data-state', 'idle');
+      el.setAttribute('aria-label', `คุยกับ ${mate.name}`);
+
+      const bubbleEl = document.createElement('div');
+      bubbleEl.className = 'mate-bubble';
+      bubbleEl.hidden = true;
+
+      const particlesEl = document.createElement('div');
+      particlesEl.className = 'mate-particles';
+      particlesEl.setAttribute('aria-hidden', 'true');
+
+      const zzzEl = document.createElement('span');
+      zzzEl.className = 'mate-zzz';
+      zzzEl.setAttribute('aria-hidden', 'true');
+      zzzEl.textContent = 'z';
+
+      const spriteWrapEl = document.createElement('div');
+      spriteWrapEl.className = 'mate-sprite-wrap';
+
+      const animBoxEl = document.createElement('div');
+      animBoxEl.className = 'mate-anim-box';
+
+      spriteWrapEl.appendChild(animBoxEl);
+      spriteWrapEl.appendChild(zzzEl);
+      el.appendChild(bubbleEl);
+      el.appendChild(particlesEl);
+      el.appendChild(spriteWrapEl);
+
+      const actor = {
+        id: mate.id,
+        mate,
+        el,
+        bubbleEl,
+        particlesEl,
+        animBoxEl,
+        x,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        dir: idx % 2 === 0 ? 1 : -1,
+        state: isFocusQuietActive() ? 'study' : (state.selectedEnergy === 'survival' ? 'sleep' : (mateRuntime.reducedMotion ? 'idle' : 'walk')),
+        stateTimer: 2 + Math.random() * 3,
+        bubbleUntilMs: 0,
+        phraseIdx: 0,
+        lastMood: null
+      };
+      if (actor.state === 'walk') actor.vx = actor.dir * (28 + Math.random() * 14);
+      bindActorPointerEvents(actor);
+      applyActorVisuals(actor);
+      return actor;
+    }
+
+    function stopMateLoop() {
+      if (mateRuntime.rafId !== null) {
+        cancelAnimationFrame(mateRuntime.rafId);
+        mateRuntime.rafId = null;
+      }
+      mateRuntime.lastTs = 0;
+    }
+
+    function ensureMateLoop() {
+      if (document.hidden || !state.settings?.desktopMateEnabled || mateRuntime.actors.length === 0) {
+        stopMateLoop();
+        return;
+      }
+      if (mateRuntime.rafId === null) {
+        mateRuntime.lastTs = performance.now();
+        mateRuntime.rafId = requestAnimationFrame(stepMateLoop);
+      }
+    }
+
+    function syncMateStageRoster() {
+      const stage = document.getElementById('mate-stage');
+      if (!stage) return;
+
+      if (!state.settings?.desktopMateEnabled) {
+        stopMateLoop();
+        mateRuntime.actors = [];
+        stage.innerHTML = '';
+        return;
+      }
+
+      const activeMates = (state.settings.desktopMates || []).filter(m => m.active).slice(0, MAX_ACTIVE_MATES);
+      if (activeMates.length === 0) {
+        stopMateLoop();
+        mateRuntime.actors = [];
+        stage.innerHTML = '';
+        return;
+      }
+
+      const metrics = getMateStageMetrics();
+      const prevMap = new Map(mateRuntime.actors.map(a => [a.id, a]));
+      const nextActors = [];
+
+      activeMates.forEach((mate, idx) => {
+        const existing = prevMap.get(mate.id);
+        if (existing) {
+          prevMap.delete(mate.id);
+          existing.mate = mate;
+          existing.el.setAttribute('aria-label', `คุยกับ ${mate.name}`);
+          existing.x = Math.max(8, Math.min(metrics.maxDragX, existing.x));
+          existing.lastMood = null; // Force sprite refresh after edits
+          applyActorVisuals(existing);
+          nextActors.push(existing);
+        } else {
+          const slotSpread = Math.max(58, metrics.size + 14);
+          const spawnX = Math.max(8, Math.min(metrics.maxWalkX, 16 + idx * slotSpread));
+          const created = createActorDom(mate, spawnX, idx);
+          stage.appendChild(created.el);
+          nextActors.push(created);
+        }
+      });
+
+      for (const stale of prevMap.values()) {
+        stale.el.remove();
+      }
+
+      mateRuntime.actors = nextActors;
+      ensureMateLoop();
+    }
+
+    function notifyMatesEvent(eventType, customText = '') {
+      if (!state.settings?.desktopMateEnabled || mateRuntime.actors.length === 0) return;
+      if (eventType === 'celebrate') {
+        mateRuntime.actors.forEach((actor, idx) => {
+          if (actor.state === 'drag' || actor.state === 'fall') return;
+          actor.state = 'celebrate';
+          actor.stateTimer = 3.0;
+          actor.vx = 0;
+          applyActorVisuals(actor);
+          if (idx === 0 && customText) {
+            showActorBubble(actor, customText, 3400);
+            spawnActorParticles(actor, 3);
+          } else {
+            spawnActorParticles(actor, 1);
+          }
+        });
+      } else if (eventType === 'focus_start') {
+        if (!state.settings.desktopMateFocusQuiet) return;
+        mateRuntime.actors.forEach((actor, idx) => {
+          if (actor.state === 'drag' || actor.state === 'fall') return;
+          actor.state = 'study';
+          actor.vx = 0;
+          actor.dir = 1;
+          applyActorVisuals(actor);
+          if (idx === 0) showActorBubble(actor, 'นั่งอ่านด้วยกันเงียบๆ นะ', 2600);
+        });
+      } else if (eventType === 'focus_end') {
+        mateRuntime.actors.forEach((actor) => {
+          if (actor.state === 'study') {
+            actor.state = state.selectedEnergy === 'survival' ? 'sleep' : (mateRuntime.reducedMotion ? 'idle' : 'walk');
+            actor.vx = actor.state === 'walk' ? actor.dir * (28 + Math.random() * 14) : 0;
+            actor.stateTimer = 2.5 + Math.random() * 2.5;
+            applyActorVisuals(actor);
+          }
+        });
+      } else if (eventType === 'sleep') {
+        mateRuntime.actors.forEach((actor, idx) => {
+          if (actor.state === 'drag' || actor.state === 'fall' || isFocusQuietActive()) return;
+          actor.state = 'sleep';
+          actor.vx = 0;
+          applyActorVisuals(actor);
+          if (idx === 0 && customText) showActorBubble(actor, customText, 3200);
+        });
+      } else if (eventType === 'wake') {
+        mateRuntime.actors.forEach((actor) => {
+          if (actor.state === 'sleep' && !isFocusQuietActive()) {
+            actor.state = mateRuntime.reducedMotion ? 'idle' : 'walk';
+            actor.vx = actor.state === 'walk' ? actor.dir * (28 + Math.random() * 14) : 0;
+            actor.stateTimer = 2.5 + Math.random() * 2.5;
+            applyActorVisuals(actor);
+          }
+        });
+      } else if (eventType === 'greet') {
+        const msg = customText || 'มาเชียร์แล้ว สู้ๆ นะ';
+        mateRuntime.actors.forEach((actor, idx) => {
+          if (actor.state === 'drag' || actor.state === 'fall') return;
+          if (!isFocusQuietActive()) {
+            actor.state = 'celebrate';
+            actor.stateTimer = 2.4;
+          }
+          applyActorVisuals(actor);
+          spawnActorParticles(actor, 2);
+          if (idx === 0) showActorBubble(actor, msg, 3000);
+        });
+      }
+    }
+
+    function stepMateLoop(ts) {
+      if (document.hidden || !state.settings?.desktopMateEnabled || mateRuntime.actors.length === 0) {
+        stopMateLoop();
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (ts - (mateRuntime.lastTs || ts)) / 1000));
+      mateRuntime.lastTs = ts;
+      const nowMs = Date.now();
+      const metrics = getMateStageMetrics();
+      const quiet = isFocusQuietActive();
+
+      mateRuntime.actors.forEach((actor, idx) => {
+        if (actor.bubbleEl && !actor.bubbleEl.hidden && nowMs >= actor.bubbleUntilMs) {
+          actor.bubbleEl.hidden = true;
+        }
+
+        if (actor.state === 'drag') return;
+
+        if (actor.state === 'fall') {
+          actor.vy -= 1100 * dt;
+          actor.y += actor.vy * dt;
+          if (actor.y <= 0) {
+            actor.y = 0;
+            actor.vy = 0;
+            actor.state = quiet ? 'study' : 'land';
+            actor.stateTimer = quiet ? 999 : 0.28;
+            if (!quiet) showActorBubble(actor, MATE_DROP_LINES[Math.floor(Math.random() * MATE_DROP_LINES.length)], 2200);
+          }
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+          return;
+        }
+
+        if (actor.state === 'land') {
+          actor.stateTimer -= dt;
+          if (actor.stateTimer <= 0) {
+            actor.state = quiet ? 'study' : (state.selectedEnergy === 'survival' ? 'sleep' : (mateRuntime.reducedMotion ? 'idle' : 'walk'));
+            actor.vx = actor.state === 'walk' ? actor.dir * (28 + Math.random() * 14) : 0;
+            actor.stateTimer = 2.5 + Math.random() * 3;
+          }
+          applyActorVisuals(actor);
+          return;
+        }
+
+        if (actor.state === 'celebrate') {
+          actor.stateTimer -= dt;
+          if (actor.stateTimer <= 0) {
+            actor.state = quiet ? 'study' : (state.selectedEnergy === 'survival' ? 'sleep' : (mateRuntime.reducedMotion ? 'idle' : 'walk'));
+            actor.vx = actor.state === 'walk' ? actor.dir * (28 + Math.random() * 14) : 0;
+            actor.stateTimer = 2.5 + Math.random() * 3;
+          }
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+          return;
+        }
+
+        if (quiet) {
+          const targetX = Math.max(8, Math.min(metrics.maxDragX, 12 + idx * (metrics.size + 10)));
+          const diff = targetX - actor.x;
+          actor.state = 'study';
+          if (Math.abs(diff) > 1.5 && !mateRuntime.reducedMotion) {
+            actor.dir = diff >= 0 ? 1 : -1;
+            actor.x += Math.sign(diff) * Math.min(Math.abs(diff), 180 * dt);
+          } else {
+            actor.x = targetX;
+            actor.dir = 1;
+          }
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+          return;
+        }
+
+        if (actor.state === 'sleep') {
+          actor.x = Math.max(8, Math.min(metrics.maxDragX, actor.x));
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+          return;
+        }
+
+        if (mateRuntime.reducedMotion) {
+          actor.state = 'idle';
+          actor.vx = 0;
+          actor.x = Math.max(8, Math.min(metrics.maxWalkX, actor.x));
+          applyActorVisuals(actor);
+          updateActorBubbleAlignment(actor, metrics);
+          return;
+        }
+
+        if (actor.state === 'walk') {
+          if (actor.x > metrics.maxWalkX) {
+            actor.dir = -1;
+            actor.vx = -Math.max(30, Math.abs(actor.vx));
+          }
+          actor.x += actor.vx * dt;
+          if (actor.x <= 8) {
+            actor.x = 8;
+            actor.dir = 1;
+            actor.vx = Math.abs(actor.vx || 32);
+          } else if (actor.x >= metrics.maxWalkX && actor.vx > 0) {
+            actor.x = metrics.maxWalkX;
+            actor.dir = -1;
+            actor.vx = -Math.abs(actor.vx || 32);
+          }
+          actor.stateTimer -= dt;
+          if (actor.stateTimer <= 0) {
+            actor.state = Math.random() < 0.55 ? 'idle' : 'sit';
+            actor.vx = 0;
+            actor.stateTimer = 2.5 + Math.random() * 4.5;
+          }
+        } else {
+          actor.stateTimer -= dt;
+          if (actor.stateTimer <= 0) {
+            if (state.selectedEnergy === 'survival' && Math.random() < 0.55) {
+              actor.state = 'sleep';
+              actor.vx = 0;
+            } else {
+              actor.state = 'walk';
+              actor.dir = Math.random() < 0.5 ? -1 : 1;
+              actor.vx = actor.dir * (28 + Math.random() * 16);
+              actor.stateTimer = 2.6 + Math.random() * 3.6;
+            }
+          }
+        }
+
+        applyActorVisuals(actor);
+        updateActorBubbleAlignment(actor, metrics);
+      });
+
+      // Friend-to-friend gentle greeting when 2+ mates meet (cooldown 28s)
+      if (!quiet && !mateRuntime.reducedMotion && mateRuntime.actors.length >= 2 && nowMs - mateRuntime.lastPairChatMs > 28000) {
+        for (let i = 0; i < mateRuntime.actors.length; i++) {
+          for (let j = i + 1; j < mateRuntime.actors.length; j++) {
+            const a = mateRuntime.actors[i];
+            const b = mateRuntime.actors[j];
+            if ((a.state === 'walk' || a.state === 'idle') && (b.state === 'walk' || b.state === 'idle')) {
+              if (Math.abs(a.x - b.x) < Math.min(64, metrics.size + 6)) {
+                mateRuntime.lastPairChatMs = nowMs;
+                a.state = 'idle'; b.state = 'idle';
+                a.vx = 0; b.vx = 0;
+                a.stateTimer = 2.8; b.stateTimer = 2.8;
+                a.dir = b.x >= a.x ? 1 : -1;
+                b.dir = a.x >= b.x ? 1 : -1;
+                const pairLines = [
+                  `สู้ๆ นะ ${b.mate.name}`,
+                  `อ่านบทไหนอยู่ ${b.mate.name}`,
+                  `วันนี้เก็บด้วยกันนะ ${b.mate.name}`
+                ];
+                showActorBubble(a, pairLines[Math.floor(Math.random() * pairLines.length)], 3000);
+                applyActorVisuals(a);
+                applyActorVisuals(b);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      mateRuntime.rafId = requestAnimationFrame(stepMateLoop);
+    }
+
+    function processMateImageFile(file, kind) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('เลือกไฟล์รูปภาพเท่านั้น'));
+          return;
+        }
+        if (file.type === 'image/gif' && kind === 'sticker') {
+          if (file.size > MAX_GIF_BYTES) {
+            reject(new Error('ไฟล์ GIF ใหญ่เกิน 320 KB ลองใช้รูปเล็กกว่านี้'));
+            return;
+          }
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result || ''));
+          r.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+          r.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('โหลดรูปภาพไม่สำเร็จ'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            if (kind === 'chibi_photo') {
+              const target = 160;
+              canvas.width = target;
+              canvas.height = target;
+              const side = Math.min(img.width, img.height);
+              const sx = (img.width - side) / 2;
+              const sy = (img.height - side) / 2;
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, target, target);
+              let out = canvas.toDataURL('image/webp', 0.82);
+              if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.82);
+              resolve(out);
+            } else {
+              const maxDim = 192;
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              let out = canvas.toDataURL('image/webp', 0.86);
+              if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/png');
+              resolve(out);
+            }
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openMateManagerSheet(openerEl = null) {
+      const s = state.settings;
+      const mates = normalizeDesktopMates(s.desktopMates, s.buddyName);
+      s.desktopMates = mates;
+      const activeCount = mates.filter(m => m.active).length;
+
+      openModal(`
+        <div class="stack-sm">
+          <div class="row-between">
+            <h3 style="margin:0;font-size:18px;display:flex;align-items:center;gap:7px;">${ICONS.mate} เพื่อนเดินเล่น</h3>
+            <button type="button" class="icon-btn-plain" id="mm-close" aria-label="ปิด">${ICONS.close}</button>
+          </div>
+
+          <div class="stack-xs" style="background:var(--bg-subtle);border:2px solid var(--border);border-radius:14px;padding:6px 12px;">
+            <label class="check-label"><input type="checkbox" id="mm-enabled" ${s.desktopMateEnabled ? 'checked' : ''} /> เปิดเพื่อนเดินเล่น</label>
+            <label class="check-label"><input type="checkbox" id="mm-focus-quiet" ${s.desktopMateFocusQuiet ? 'checked' : ''} /> นั่งอ่านเงียบตอนจับเวลาโฟกัส</label>
+          </div>
+
+          <div class="row-between" style="gap:8px;">
+            <div class="subtabs" role="group" aria-label="ขนาดตัวละคร">
+              <button type="button" class="subtab ${s.desktopMateSize === 'sm' ? 'active' : ''}" data-mm-size="sm">เล็ก</button>
+              <button type="button" class="subtab ${s.desktopMateSize === 'md' ? 'active' : ''}" data-mm-size="md">กลาง</button>
+              <button type="button" class="subtab ${s.desktopMateSize === 'lg' ? 'active' : ''}" data-mm-size="lg">ใหญ่</button>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="mm-greet">${ICONS.sparkles}<span>เรียกทักทาย</span></button>
+          </div>
+
+          <div class="row-between">
+            <span class="hint" style="font-weight:700;">เพื่อน ${activeCount}/${MAX_ACTIVE_MATES}</span>
+            <button type="button" class="btn btn-primary btn-sm" id="mm-add">${ICONS.plus}<span>เพิ่มเพื่อน</span></button>
+          </div>
+
+          <div class="stack-xs">
+            ${mates.map(m => `
+              <div class="mate-row">
+                <div class="mate-row-avatar">${buildMateSpriteHtml(m, 'normal', true)}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name)}</div>
+                  <div class="row" style="gap:5px;margin-top:2px;">
+                    <span class="pill">${MATE_KIND_LABELS[m.kind] || 'ตัวจิ๋ว'}</span>
+                    ${m.isDefault ? `<span class="pill pill-green">เริ่มต้น</span>` : ''}
+                  </div>
+                </div>
+                <div class="row-nowrap" style="gap:2px;">
+                  <button type="button" class="btn ${m.active ? 'btn-soft' : 'btn-outline'} btn-sm" data-mm-toggle="${escapeHtml(m.id)}" aria-pressed="${m.active}" aria-label="${m.active ? 'ซ่อน' : 'แสดง'} ${escapeHtml(m.name)}">${m.active ? 'แสดง' : 'ซ่อน'}</button>
+                  <button type="button" class="icon-btn-plain" data-mm-edit="${escapeHtml(m.id)}" aria-label="แก้ไข ${escapeHtml(m.name)}">${ICONS.edit}</button>
+                  ${!m.isDefault ? `<button type="button" class="icon-btn-plain icon-btn-danger" data-mm-del="${escapeHtml(m.id)}" aria-label="ลบ ${escapeHtml(m.name)}">${ICONS.trash}</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `, openerEl);
+
+      document.getElementById('mm-close')?.addEventListener('click', () => closeModal(false));
+      document.getElementById('mm-enabled')?.addEventListener('change', (e) => {
+        state.settings.desktopMateEnabled = Boolean(e.target.checked);
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        syncMateStageRoster();
+        renderTopBar();
+        if (state.activeTab === 'settings') render();
+      });
+      document.getElementById('mm-focus-quiet')?.addEventListener('change', (e) => {
+        state.settings.desktopMateFocusQuiet = Boolean(e.target.checked);
+        saveKey(STORAGE_KEYS.settings, state.settings);
+        if (state.timer.running) notifyMatesEvent(state.settings.desktopMateFocusQuiet ? 'focus_start' : 'focus_end');
+      });
+      document.querySelectorAll('[data-mm-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.desktopMateSize = btn.getAttribute('data-mm-size');
+          saveKey(STORAGE_KEYS.settings, state.settings);
+          syncMateStageRoster();
+          openMateManagerSheet();
+        });
+      });
+      document.getElementById('mm-greet')?.addEventListener('click', () => {
+        if (!state.settings.desktopMateEnabled) {
+          state.settings.desktopMateEnabled = true;
+          saveKey(STORAGE_KEYS.settings, state.settings);
+          syncMateStageRoster();
+          renderTopBar();
+        }
+        notifyMatesEvent('greet', 'มาอยู่เป็นเพื่อนแล้วนะ');
+        showToast('เรียกเพื่อนแล้ว');
+      });
+      document.getElementById('mm-add')?.addEventListener('click', () => {
+        if (state.settings.desktopMates.length >= MAX_TOTAL_MATES) {
+          showToast(`เพิ่มได้สูงสุด ${MAX_TOTAL_MATES} ตัว`, 'amber');
+          return;
+        }
+        openMateFormModal(null);
+      });
+      document.querySelectorAll('[data-mm-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-mm-toggle');
+          const m = state.settings.desktopMates.find(x => x.id === id);
+          if (!m) return;
+          if (!m.active && state.settings.desktopMates.filter(x => x.active).length >= MAX_ACTIVE_MATES) {
+            showToast(`แสดงพร้อมกันได้สูงสุด ${MAX_ACTIVE_MATES} ตัว`, 'amber');
+            return;
+          }
+          m.active = !m.active;
+          saveKey(STORAGE_KEYS.settings, state.settings);
+          syncMateStageRoster();
+          if (state.activeTab === 'settings') render();
+          openMateManagerSheet();
+        });
+      });
+      document.querySelectorAll('[data-mm-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = state.settings.desktopMates.find(x => x.id === btn.getAttribute('data-mm-edit'));
+          if (m) openMateFormModal(m);
+        });
+      });
+      document.querySelectorAll('[data-mm-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-mm-del');
+          const idx = state.settings.desktopMates.findIndex(x => x.id === id && !x.isDefault);
+          if (idx === -1) return;
+          const [removed] = state.settings.desktopMates.splice(idx, 1);
+          saveKey(STORAGE_KEYS.settings, state.settings);
+          syncMateStageRoster();
+          if (state.activeTab === 'settings') render();
+          showToast(`ลบ ${removed.name} แล้ว`, 'normal', () => {
+            state.settings.desktopMates.splice(idx, 0, removed);
+            state.settings.desktopMates = normalizeDesktopMates(state.settings.desktopMates, state.settings.buddyName);
+            saveKey(STORAGE_KEYS.settings, state.settings);
+            syncMateStageRoster();
+            if (state.activeTab === 'settings') render();
+          });
+          openMateManagerSheet();
+        });
+      });
+    }
+
+    function openMateFormModal(editMate = null, openerEl = null) {
+      const draft = {
+        name: editMate ? editMate.name : '',
+        kind: editMate ? editMate.kind : 'chibi_photo',
+        avatarDataUrl: editMate ? editMate.avatarDataUrl : '',
+        accentColor: editMate ? editMate.accentColor : '#1D4ED8',
+        phrasesText: editMate ? (editMate.phrases || []).join('\n') : DEFAULT_FRIEND_PHRASES.join('\n'),
+        active: editMate ? Boolean(editMate.active) : state.settings.desktopMates.filter(m => m.active).length < MAX_ACTIVE_MATES
+      };
+
+      const renderFormInner = () => {
+        const previewMate = {
+          name: draft.name || 'เพื่อน',
+          kind: draft.kind,
+          avatarDataUrl: draft.avatarDataUrl,
+          accentColor: draft.accentColor
+        };
+        const previewBox = document.getElementById('mate-form-preview');
+        if (previewBox) previewBox.innerHTML = `<div style="--mate-size:78px;">${buildMateSpriteHtml(previewMate, 'normal', true)}</div>`;
+      };
+
+      openModal(`
+        <form class="stack-sm" id="mate-form">
+          <div class="row-between">
+            <h3 style="margin:0;font-size:18px;">${editMate ? 'แก้ไขเพื่อน' : 'เพิ่มเพื่อน'}</h3>
+            <button type="button" class="icon-btn-plain" id="mf-close" aria-label="ปิด">${ICONS.close}</button>
+          </div>
+
+          <div class="mate-preview-box" id="mate-form-preview">
+            <div style="--mate-size:78px;">${buildMateSpriteHtml({ name: draft.name || 'เพื่อน', kind: draft.kind, avatarDataUrl: draft.avatarDataUrl, accentColor: draft.accentColor }, 'normal', true)}</div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="mf-name">ชื่อเพื่อน</label>
+            <input class="input" type="text" id="mf-name" maxlength="16" placeholder="เช่น มิน, เตย" value="${escapeHtml(draft.name)}" required />
+          </div>
+
+          <div class="field">
+            <span class="label">รูปแบบ</span>
+            <div class="grid-3" style="gap:6px;">
+              <button type="button" class="btn ${draft.kind === 'chibi_photo' ? 'btn-primary' : 'btn-outline'} btn-sm" data-mf-kind="chibi_photo">ตัวจิ๋วใส่รูป</button>
+              <button type="button" class="btn ${draft.kind === 'sticker' ? 'btn-primary' : 'btn-outline'} btn-sm" data-mf-kind="sticker">สติกเกอร์</button>
+              <button type="button" class="btn ${draft.kind === 'mascot' ? 'btn-primary' : 'btn-outline'} btn-sm" data-mf-kind="mascot">น้องใบไม้</button>
+            </div>
+          </div>
+
+          <div class="field" id="mf-upload-wrap" ${draft.kind === 'mascot' ? 'hidden' : ''}>
+            <span class="label">รูปเพื่อน</span>
+            <div class="row" style="gap:8px;">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">${ICONS.image}<span>เลือกรูปจากเครื่อง</span><input type="file" id="mf-file" accept="image/*" class="sr-only" /></label>
+              <button type="button" class="btn btn-outline btn-sm" id="mf-clear-img" ${draft.avatarDataUrl ? '' : 'hidden'}>${ICONS.trash}<span>ลบรูป</span></button>
+            </div>
+            <div class="hint">รองรับ PNG, JPG, WebP และ GIF ไม่เกิน 320 KB</div>
+          </div>
+
+          <div class="field" id="mf-color-wrap" ${draft.kind !== 'chibi_photo' ? 'hidden' : ''}>
+            <span class="label">สีเสื้อ</span>
+            <div class="color-swatch-grid">
+              ${MATE_COLORS.map(c => `
+                <button type="button" class="color-swatch ${draft.accentColor === c.id ? 'selected' : ''}" data-mf-color="${c.id}" style="background:${c.id};" aria-label="${c.label}" aria-pressed="${draft.accentColor === c.id}">
+                  ${draft.accentColor === c.id ? ICONS.check : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="mf-phrases">คำพูดประจำตัว</label>
+            <textarea class="textarea" id="mf-phrases" placeholder="พิมพ์ 1 บรรทัดต่อ 1 ประโยค">${escapeHtml(draft.phrasesText)}</textarea>
+          </div>
+
+          <label class="check-label"><input type="checkbox" id="mf-active" ${draft.active ? 'checked' : ''} /> แสดงเดินเล่นตอนนี้</label>
+
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" id="mf-back">กลับ</button>
+            <button type="submit" class="btn btn-primary">บันทึก</button>
+          </div>
+        </form>
+      `, openerEl);
+
+      document.getElementById('mf-close')?.addEventListener('click', () => closeModal(false));
+      document.getElementById('mf-back')?.addEventListener('click', () => openMateManagerSheet());
+      document.getElementById('mf-name')?.addEventListener('input', (e) => {
+        draft.name = e.target.value;
+        renderFormInner();
+      });
+
+      document.querySelectorAll('[data-mf-kind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draft.kind = btn.getAttribute('data-mf-kind');
+          document.querySelectorAll('[data-mf-kind]').forEach(b => {
+            const sel = b.getAttribute('data-mf-kind') === draft.kind;
+            b.classList.toggle('btn-primary', sel);
+            b.classList.toggle('btn-outline', !sel);
+          });
+          document.getElementById('mf-upload-wrap')?.toggleAttribute('hidden', draft.kind === 'mascot');
+          document.getElementById('mf-color-wrap')?.toggleAttribute('hidden', draft.kind !== 'chibi_photo');
+          renderFormInner();
+        });
+      });
+
+      document.querySelectorAll('[data-mf-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draft.accentColor = btn.getAttribute('data-mf-color');
+          document.querySelectorAll('[data-mf-color]').forEach(b => {
+            const sel = b.getAttribute('data-mf-color') === draft.accentColor;
+            b.classList.toggle('selected', sel);
+            b.setAttribute('aria-pressed', String(sel));
+            b.innerHTML = sel ? ICONS.check : '';
+          });
+          renderFormInner();
+        });
+      });
+
+      document.getElementById('mf-file')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          draft.avatarDataUrl = await processMateImageFile(file, draft.kind);
+          document.getElementById('mf-clear-img')?.removeAttribute('hidden');
+          renderFormInner();
+          showToast('อัปโหลดรูปแล้ว', 'success');
+        } catch (err) {
+          showToast(err.message || 'โหลดรูปไม่สำเร็จ', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('mf-clear-img')?.addEventListener('click', () => {
+        draft.avatarDataUrl = '';
+        document.getElementById('mf-clear-img')?.setAttribute('hidden', '');
+        renderFormInner();
+      });
+
+      document.getElementById('mate-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('mf-name')?.value || '').trim().slice(0, 16);
+        if (!name) { showToast('ใส่ชื่อเพื่อนก่อนนะ', 'amber'); return; }
+        const phrases = (document.getElementById('mf-phrases')?.value || '')
+          .split('\n')
+          .map(p => p.trim())
+          .filter(Boolean)
+          .slice(0, 12);
+        const wantActive = Boolean(document.getElementById('mf-active')?.checked);
+
+        const prevSnapshot = JSON.stringify(state.settings.desktopMates);
+        const prevBuddyName = state.settings.buddyName;
+        const nextList = state.settings.desktopMates.map(x => ({ ...x, phrases: [...(x.phrases || [])] }));
+
+        if (editMate) {
+          const target = nextList.find(x => x.id === editMate.id);
+          if (target) {
+            const otherActive = nextList.filter(x => x.id !== target.id && x.active).length;
+            if (wantActive && otherActive >= MAX_ACTIVE_MATES) {
+              showToast(`แสดงพร้อมกันได้สูงสุด ${MAX_ACTIVE_MATES} ตัว`, 'amber');
+              target.active = false;
+            } else {
+              target.active = wantActive;
+            }
+            target.name = name;
+            target.kind = draft.kind;
+            target.avatarDataUrl = draft.kind === 'mascot' ? '' : draft.avatarDataUrl;
+            target.accentColor = draft.accentColor;
+            target.phrases = phrases.length > 0 ? phrases : [...DEFAULT_FRIEND_PHRASES];
+            if (target.isDefault) state.settings.buddyName = name;
+          }
+        } else {
+          const activeNow = nextList.filter(x => x.active).length;
+          const canActivate = wantActive && activeNow < MAX_ACTIVE_MATES;
+          if (wantActive && !canActivate) showToast(`บันทึกแล้ว แต่แสดงพร้อมกันได้สูงสุด ${MAX_ACTIVE_MATES} ตัว`, 'amber');
+          nextList.push({
+            id: uid('mate'),
+            name,
+            kind: draft.kind,
+            avatarDataUrl: draft.kind === 'mascot' ? '' : draft.avatarDataUrl,
+            accentColor: draft.accentColor,
+            phrases: phrases.length > 0 ? phrases : [...DEFAULT_FRIEND_PHRASES],
+            active: canActivate,
+            isDefault: false
+          });
+        }
+
+        state.settings.desktopMates = nextList;
+        if (!saveKey(STORAGE_KEYS.settings, state.settings)) {
+          state.settings.desktopMates = JSON.parse(prevSnapshot);
+          state.settings.buddyName = prevBuddyName;
+          return;
+        }
+        syncMateStageRoster();
+        if (state.activeTab === 'settings') render();
+        showToast(editMate ? 'แก้ไขเพื่อนแล้ว' : `เพิ่ม ${name} แล้ว`, 'success');
+        openMateManagerSheet();
+      });
+    }
+
     function renderTopBar() {
       const titleEl = document.getElementById('top-bar-title');
       if (titleEl) titleEl.textContent = PAGE_TITLES[state.activeTab] || 'วันนี้';
 
       const isDark = state.settings.theme === 'dark';
+      const mateOn = Boolean(state.settings.desktopMateEnabled);
       const actionsEl = document.getElementById('top-bar-actions');
       if (!actionsEl) return;
 
@@ -3273,10 +4702,14 @@
         ` : ''}
         ${shouldShowInstallChip() ? `
           <div class="install-chip" id="install-banner-chip">
-            <button type="button" class="install-chip-btn" id="btn-install-app">${ICONS.download}<span>ติดตั้ง</span></button>
+            <button type="button" class="install-chip-btn" id="btn-install-app" aria-label="ติดตั้งแอป">${ICONS.download}<span class="install-chip-label">ติดตั้ง</span></button>
             <button type="button" class="install-chip-close" id="btn-dismiss-install" aria-label="ปิดปุ่มติดตั้ง">${ICONS.close}</button>
           </div>
         ` : ''}
+        <button type="button" class="icon-btn top-mate-btn" id="top-mate-btn" aria-label="เพื่อนเดินเล่น" aria-pressed="${mateOn}">
+          ${ICONS.mate}
+          ${mateOn ? '<span class="mate-on-dot" aria-hidden="true"></span>' : ''}
+        </button>
         <button type="button" class="icon-btn" id="top-theme-btn" aria-label="${isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}">
           ${isDark ? ICONS.sun : ICONS.moon}
         </button>
@@ -3288,6 +4721,7 @@
       document.getElementById('btn-sw-update')?.addEventListener('click', applyServiceWorkerUpdate);
       document.getElementById('btn-install-app')?.addEventListener('click', (e) => triggerInstall(e.currentTarget));
       document.getElementById('btn-dismiss-install')?.addEventListener('click', dismissInstallChip);
+      document.getElementById('top-mate-btn')?.addEventListener('click', (e) => openMateManagerSheet(e.currentTarget));
       document.getElementById('top-theme-btn')?.addEventListener('click', () => {
         applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
         render();
@@ -3652,6 +5086,8 @@
       document.querySelectorAll('[data-energy]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedEnergy = btn.getAttribute('data-energy');
+          if (state.selectedEnergy === 'survival') notifyMatesEvent('sleep', 'เหนื่อยก็พักนะ แค่ 5 นาทีก็เก่งแล้ว');
+          else notifyMatesEvent('wake');
           runAutoDailyMission(state.selectedEnergy, false);
         });
       });
@@ -4054,6 +5490,7 @@
         state.lastSavedLogId = newLog.id;
         state.checkinDraft = { date: getLocalDateStr(), minutes: 30, energyMode: 'standard', studiedSummary: '', blockerTags: [], blockerNote: '', topicIds: [], distractionCount: 0, topicSearch: '' };
         showToast('บันทึกเช็กอินแล้ว', 'success');
+        notifyMatesEvent('celebrate', 'เช็กอินแล้ว วันนี้ไม่เป็นศูนย์');
         runPostCheckinAutomations(newLog);
         runAutoBlockerCoach(state.blockerRangeDays, false);
       });
@@ -4462,6 +5899,7 @@
         state.cardsUI.quizDoneSummary = { count: state.cardsUI.quizQueue.length };
         state.cardsUI.quizActive = false;
         showToast('ทวนครบแล้ว', 'success');
+        notifyMatesEvent('celebrate', 'ทวนครบแล้ว จำแม่นขึ้นแน่');
         render();
       }
     }
@@ -4830,7 +6268,12 @@
                 <input class="input" type="text" id="set-buddy-name" aria-label="ชื่อเพื่อนคู่ใจ" value="${escapeHtml(s.buddyName)}" />
               </div>
             </div>
-            <div class="row" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">บันทึก</button></div>
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-open-mate-manager">
+                ${ICONS.mate}<span>จัดการเพื่อนเดินเล่น (${s.desktopMateEnabled ? `${(s.desktopMates || []).filter(m => m.active).length} ตัว` : 'ซ่อนอยู่'})</span>
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
+            </div>
           </form>
 
           <!-- Goals & Theme -->
@@ -4978,13 +6421,17 @@
         } finally { state.aiBusy.testConn = false; render(); }
       });
 
+      document.getElementById('btn-open-mate-manager')?.addEventListener('click', (e) => openMateManagerSheet(e.currentTarget));
+
       document.getElementById('obsidian-buddy-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         state.settings.obsidianVaultName = (document.getElementById('set-obs-vault')?.value || '').trim();
         state.settings.obsidianFolder = (document.getElementById('set-obs-folder')?.value || '').trim() || 'POSN-Biology/Daily';
         state.settings.buddyEnabled = Boolean(document.getElementById('set-buddy-on')?.checked);
         state.settings.buddyName = (document.getElementById('set-buddy-name')?.value || '').trim() || 'น้องใบไม้';
-        saveKey(STORAGE_KEYS.settings, state.settings); showToast('บันทึกแล้ว', 'success'); render();
+        const defMate = (state.settings.desktopMates || []).find(m => m.id === 'mate_leaf');
+        if (defMate) defMate.name = state.settings.buddyName;
+        saveKey(STORAGE_KEYS.settings, state.settings); syncMateStageRoster(); showToast('บันทึกแล้ว', 'success'); render();
       });
 
       document.getElementById('general-settings-form')?.addEventListener('submit', (e) => {
@@ -5024,6 +6471,8 @@
             }
             const preservedKey = state.settings.aiApiKey;
             state.settings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}), aiApiKey: parsed.settings?.aiApiKey || preservedKey, aiAutoOptions: { ...DEFAULT_SETTINGS.aiAutoOptions, ...(parsed.settings?.aiAutoOptions || {}) } };
+            state.settings.desktopMateSize = ['sm', 'md', 'lg'].includes(state.settings.desktopMateSize) ? state.settings.desktopMateSize : 'md';
+            state.settings.desktopMates = normalizeDesktopMates(state.settings.desktopMates, state.settings.buddyName);
             state.topics = parsed.topics; state.dailyLogs = parsed.dailyLogs; state.cards = parsed.cards;
             if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
             state.aiState = { ...DEFAULT_AI_STATE, ...(parsed.aiState || {}) };
@@ -5031,7 +6480,7 @@
             saveKey(STORAGE_KEYS.settings, state.settings); saveKey(STORAGE_KEYS.topics, state.topics);
             saveKey(STORAGE_KEYS.dailyLogs, state.dailyLogs); saveKey(STORAGE_KEYS.cards, state.cards);
             saveKey(STORAGE_KEYS.tasks, state.tasks); saveKey(STORAGE_KEYS.aiState, state.aiState);
-            applyTheme(state.settings.theme); showToast('นำเข้าข้อมูลแล้ว', 'success'); render();
+            applyTheme(state.settings.theme); syncMateStageRoster(); showToast('นำเข้าข้อมูลแล้ว', 'success'); render();
           } catch (err) { showToast(`นำเข้าไม่สำเร็จ: ${err.message}`, 'error'); } finally { e.target.value = ''; }
         };
         reader.readAsText(file);
@@ -5057,6 +6506,7 @@
           Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
           state.lastSavedLogId = null; state.selectedHeatDate = null; state.aiTestResult = null;
           initData();
+          syncMateStageRoster();
           closeModal(false);
           showToast('ล้างข้อมูลแล้ว');
           render();
@@ -5142,8 +6592,27 @@
         renderTopBar();
       });
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopMateLoop();
+        else ensureMateLoop();
+      });
+      window.addEventListener('resize', () => {
+        const metrics = getMateStageMetrics();
+        mateRuntime.actors.forEach(a => {
+          a.x = Math.max(8, Math.min(metrics.maxDragX, a.x));
+          applyActorVisuals(a);
+          updateActorBubbleAlignment(a, metrics);
+        });
+      });
+      if (mateMotionMq) {
+        const onMotionChange = (ev) => { mateRuntime.reducedMotion = ev.matches; };
+        if (mateMotionMq.addEventListener) mateMotionMq.addEventListener('change', onMotionChange);
+        else if (mateMotionMq.addListener) mateMotionMq.addListener(onMotionChange);
+      }
+
       registerServiceWorker();
       render({ preserveScroll: false, restoreFocus: false });
+      syncMateStageRoster();
     }
 
     bootstrap();
